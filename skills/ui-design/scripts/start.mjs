@@ -18,59 +18,59 @@ const specimens = readdirSync(join(root, 'specimens'), { withFileTypes: true }).
   .flatMap((d) => readdirSync(join(root, 'specimens', d.name)).filter((f) => f.endsWith('.html')).map((f) => `${d.name}/${f.slice(0, -5)}`));
 
 if (!page) {
-  console.log(`用法: node start.mjs <页面.html> --from=<起始页> [--look=<样子>] [--accent=<颜色>] [--dark] [--wallpaper=<背景>]
+  console.log(`Usage: node start.mjs <page.html> --from=<starter> [--look=<look>] [--accent=<color>] [--dark] [--wallpaper=<bg>]
 
-默认不会覆盖页面或附属文件。--force 允许覆盖整套普通文件。样张默认移除远程字体，--allow-network 保留；--offline 也禁止中国色查询。
+Existing files are never overwritten by default. Pass --force to overwrite a full set of regular files. Specimens strip remote fonts unless --allow-network is passed; --offline also disables zhongguose.com color lookups.
 
-起始页
-  admin     后台：概览、列表、逐条处理（审批）、设置四种页面，带侧栏、图表、票面、命令面板
-  landing   产品介绍页，苹果官网的排法
-  glass     照片铺满的展示页，浮着液态玻璃的导航和控件，适合民宿、旅行、户外、音乐
-  phone     手机应用：底部页签、一个主操作、快速记录面板、按天列表、统计
-  blank     只带组件库和主题的空页面
-  样张       ${specimens.join('  ')}
+Starters
+  admin     Dashboard with overview, order list, split review queue, and settings (sidebar, charts, receipt card, command palette)
+  landing   Product showcase landing page with Apple-style editorial rhythm
+  glass     Full-bleed photo showcase with floating liquid-glass nav and controls
+  phone     Mobile app shell with bottom tabbar, primary action, quick-entry sheet, daily list, and stats
+  blank     Minimal blank page wired with the component library and theme
+  Specimens ${specimens.join('  ')}
 
-样子（admin、phone、blank 用）
-${Object.entries(looks).map(([k, v]) => `  ${k.padEnd(5, '　')}  ${v.note}`).join('\n')}
+Looks (for admin, phone, and blank)
+${Object.entries(looks).map(([k, v]) => `  ${k.padEnd(14)} ${v.note}`).join('\n')}
 
-颜色（可选，换掉主色）
+Accent colors (optional override for the primary color)
   ${Object.keys(palette.accent).join(' ')}
-  也可以写品牌色，比如 --accent=#0f6c86，或中国传统颜色的名字，比如 --accent=玫瑰紫。名字用 color.mjs 查
+  Or pass a hex value like --accent=#0f6c86, or a color name/pinyin from zhongguose.com (see color.mjs)
 
-背景照片（毛玻璃、液态玻璃用，也可以写自己图片的路径）
+Wallpapers (for frosted-glass and liquid-glass, or pass a path to your own image)
   ${walls.join(' ')}`);
   process.exit(0);
 }
 
 const from = opt('from');
-if (!from) stop('要用 --from= 指定起始页，不带参数运行可以看清单');
+if (!from) stop('Specify a starter with --from=<name>. Run without arguments to list available starters.');
 const warnIgnored = (allowed = []) => {
   const skipped = ['look', 'accent', 'wallpaper'].filter((k) => !allowed.includes(k) && opt(k)).map((k) => `--${k}`);
   if (!allowed.includes('dark') && args.includes('--dark')) skipped.push('--dark');
-  if (skipped.length) console.log(`提示：--from=${from} 自带独立布局与配色，已忽略 ${skipped.join('、')}。`);
+  if (skipped.length) console.log(`Note: --from=${from} uses its own layout and palette; ignored ${skipped.join(', ')}.`);
 };
 const file = resolve(page);
 const force = args.includes('--force');
 const assets = new Map();
 const offline = args.includes('--offline');
-if (offline && args.includes('--allow-network')) stop('--offline 与 --allow-network 不可同时使用');
+if (offline && args.includes('--allow-network')) stop('--offline and --allow-network cannot be used together');
 // Validate every source and destination before creating even the first asset.
 function generate(html) {
   const dirs = new Set([dirname(file)]);
   for (const [dest, src] of assets) {
-    if (!statSync(src, { throwIfNoEntry: false })?.isFile()) stop('资源缺失或不是文件：' + src);
+    if (!statSync(src, { throwIfNoEntry: false })?.isFile()) stop('Missing or invalid asset: ' + src);
     dirs.add(dirname(dest));
   }
   for (const dir of dirs) {
     const info = lstatSync(dir, { throwIfNoEntry: false });
-    if (info && !info.isDirectory()) stop('拒绝写入软链或非目录：' + dir);
+    if (info && !info.isDirectory()) stop('Refusing to write into symlink or non-directory: ' + dir);
   }
-  if (dirs.has(file) || assets.has(file)) stop('页面名与资源路径冲突：' + file);
+  if (dirs.has(file) || assets.has(file)) stop('Page path conflicts with asset path: ' + file);
   for (const target of [file, ...assets.keys()]) {
     const info = lstatSync(target, { throwIfNoEntry: false });
     if (!info) continue;
-    if (!info.isFile() || info.nlink > 1) stop('拒绝覆盖链接或特殊文件：' + target);
-    if (!force) stop(target + ' 已存在。换新目录，或确认整套输出均可覆盖后加 --force');
+    if (!info.isFile() || info.nlink > 1) stop('Refusing to overwrite symlink or special file: ' + target);
+    if (!force) stop(target + ' already exists. Choose a new directory or pass --force to overwrite the full output set.');
   }
   for (const dir of dirs) mkdirSync(dir, { recursive: true });
   for (const [dest, src] of assets) copyFileSync(src, dest, force ? 0 : constants.COPYFILE_EXCL);
@@ -79,25 +79,25 @@ function generate(html) {
 
 if (from.includes('/')) {
   const name = specimens.find((s) => s === from) ?? specimens.find((s) => s.startsWith(`${from}-`));
-  if (!name) stop(`没有样张 ${from}`);
+  if (!name) stop(`Unknown specimen: ${from}`);
   const html = readFileSync(join(root, 'specimens', `${name}.html`), 'utf8')
     .replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">')
     .replace(/<link\b[^>]*\bhref\s*=\s*["'](?:https?:)?\/\/[^>]*>/gi, link => args.includes('--allow-network') ? link : '')
     .replace(/html,\s*body\s*\{[^}]*\}/, (rule) => rule.replace(/(^|[{;])\s*(width|height|overflow):[^;}]*/g, '$1'));
   generate(html);
-  console.log(`已生成 ${page}，来自样张 ${name}。
-原来的样子：${join(root, 'specimens', `${name}.jpg`)}
-${name.startsWith('app/') ? '样张里并排放着几台手机，适合拿来当宣传图。要做能用的应用，从 --from=phone 开始，照这张图换颜色、圆角和图形。\n' : ''}样张是 1200×750 的一屏，坐标都写死了。先把它改成能适应屏幕的首屏：外层 min-height: 100svh，左右位置用栅格和百分比，大字用 clamp() 配 vw，再加 760px 以下的排法。
-然后换掉文字、颜色和主角图形，接着写下面的几屏。`);
+  console.log(`Generated ${page} from specimen ${name}.
+Reference image: ${join(root, 'specimens', `${name}.jpg`)}
+${name.startsWith('app/') ? 'This specimen shows phones side by side for marketing visuals. To build a usable app, start from --from=phone and borrow its palette, radii, and artwork.\n' : ''}Specimens are fixed 1200x750 frames. Convert the layout to a responsive hero first: min-height: 100svh, fluid grid/percentage columns, clamp() with vw for display type, and a <760px mobile layout.
+Then replace the copy, palette, and focal visual before building lower sections.`);
   warnIgnored();
   process.exit(0);
 }
 
 const starter = join(root, 'starters', `${from}.html`);
-if (!existsSync(starter)) stop(`没有起始页 ${from}`);
+if (!existsSync(starter)) stop(`Unknown starter: ${from}`);
 const wallpaper = (name, dir) => {
   const src = walls.includes(name) ? join(vendor, 'wallpapers', `${name}.jpg`) : resolve(name);
-  if (!existsSync(src)) stop(`没有这张背景：${name}。可选：${walls.join(' ')}，或写图片的路径`);
+  if (!existsSync(src)) stop(`Unknown wallpaper: ${name}. Available: ${walls.join(' ')}, or pass an image path.`);
   assets.set(join(dir, 'wallpaper.jpg'), src);
 };
 if (from === 'glass') {
@@ -105,32 +105,35 @@ if (from === 'glass') {
   for (const f of ['glass.css', 'liquid-glass.js']) assets.set(join(ui, f), join(vendor, f));
   for (const w of ['mist', 'hills', 'dunes']) assets.set(join(img, `${w}.jpg`), join(vendor, 'wallpapers', `${w}.jpg`));
   generate(readFileSync(starter, 'utf8'));
-  console.log(`已生成 ${page}。img/ 里的三张照片用 photo.mjs 换成你的题材，再把文字、价格和选项换掉。玻璃的用法见 references/glass.md。`);
+  console.log(`Generated ${page}. Replace the three photos in img/ using photo.mjs, then update copy, pricing, and options. See references/glass.md for glass usage.`);
   warnIgnored();
   process.exit(0);
 }
 if (from === 'landing') {
   generate(readFileSync(starter, 'utf8'));
-  console.log(`已生成 ${page}。用 photo.mjs 找两张照片存成 ${join(dirname(page), 'img/hero.jpg')} 和 img/detail.jpg，再把文字、规格和产品图换成你的。`);
+  console.log(`Generated ${page}. Use photo.mjs to save two photos as ${join(dirname(page), 'img/hero.jpg')} and img/detail.jpg, then replace copy, specs, and product artwork.`);
   warnIgnored();
   process.exit(0);
 }
-const look = looks[opt('look') ?? '简约'] ?? stop(`没有这种样子：${opt('look')}。可选：${Object.keys(looks).join('、')}`);
+const lookName = opt('look') ?? 'minimal';
+const look = looks[lookName] ?? stop(`Unknown look: ${opt('look')}. Available: ${Object.keys(looks).join(', ')}`);
 const accent = opt('accent');
 let accentNote = '';
 if (accent && !palette.accent[accent]) {
   let hex = /^#[0-9a-f]{6}$/i.test(accent) ? accent.toLowerCase() : '';
-  if (!hex && /[\u4e00-\u9fff]/.test(accent)) {
-    if (offline) stop('离线模式不能查询中国色，请使用内置色名或 #rrggbb');
-    hex = (await chinese().catch((e) => stop(`查不到中国色：${e.message}。可以直接写色值，比如 --accent=#126e82`))).find((c) => c.name === accent)?.hex;
-    accentNote = `\n${credit}`;
+  if (!hex) {
+    if (offline) stop('Offline mode cannot look up traditional colors; use a built-in color name or #rrggbb.');
+    const list = await chinese().catch((e) => stop(`Color lookup failed: ${e.message}. Pass a hex value directly, e.g. --accent=#126e82`));
+    const q = accent.toLowerCase();
+    hex = list.find((c) => c.name === accent || c.pinyin.toLowerCase() === q)?.hex;
+    if (hex) accentNote = `\n${credit}`;
   }
-  if (!hex) stop(`没有这个颜色：${accent}。可以写 #0f6c86 这样的色值，中国传统颜色的名字，或 ${Object.keys(palette.accent).join(' ')}`);
+  if (!hex) stop(`Unknown color: ${accent}. Pass a hex value like #0f6c86, a color name or pinyin from zhongguose.com, or one of: ${Object.keys(palette.accent).join(' ')}`);
   const set = palette.accent[accent] = accentFrom(hex);
-  if (set.light !== hex) accentNote = `\n${accent}（${hex}）上面放白字看不清，对比度只有 ${contrast(hex, '#ffffff').toFixed(1)}，按钮压深成了 ${set.light}。原色可以用在大色块和插图上，配黑字。${accentNote}`;
+  if (set.light !== hex) accentNote = `\nWhite text is hard to read on ${accent} (${hex}) (contrast ratio ${contrast(hex, '#ffffff').toFixed(1)}:1). Darkened the button fill to ${set.light}. You can still use the original color for large blocks or illustrations with dark text.${accentNote}`;
 }
 
-// 灰阶每一级的用途照 Radix Colors：2 侧栏底，3 浅底，4 选中，5 分隔线，7 控件描边，11 次要文字，12 正文。
+// Gray scale steps follow Radix Colors: 2 sidebar bg, 3 subtle surface, 4 selected, 5 hairline border, 7 control border, 11 muted text, 12 body text.
 const brand = (name, dark) => { const c = palette.accent[name]; return dark ? { primary: c.dark, 'primary-foreground': c['dark-on'], 'chart-1': c.line } : { primary: c.light, 'primary-foreground': '#ffffff' }; };
 const vars = (mode) => {
   const dark = mode === 'dark', g = [null, ...palette.gray[look.gray][mode]], page = dark ? g[2] : '#ffffff';
@@ -157,7 +160,7 @@ if (look.shell === 'glass') {
   wallpaper(opt('wallpaper') ?? look.wallpaper, ui);
 }
 
-// 默认用系统字体，数字和中文是一套。另配的字体只管英文和数字，中文标点仍归中文字体。
+// Defaults to system fonts. Bundled webfonts apply only to Latin and numerals so CJK punctuation falls back to system CJK fonts.
 const files = { Figtree: 'figtree.woff2', 'IBM Plex Sans': 'plex-sans.woff2', 'Geist Mono': 'geist-mono.woff2', 'Source Serif 4': 'source-serif.woff2' };
 const extra = [look.font, look.digits, look.heading].filter(Boolean);
 for (const f of extra) assets.set(join(ui, files[f]), join(vendor, files[f]));
@@ -202,9 +205,9 @@ body:has(.queue:not([hidden])) .toaster { bottom: 5rem; }
 <script src="ui/basecoat-chart.js" defer></script>
 <script src="ui/kit.js" defer></script>${look.shell === 'glass' ? '\n<link rel="stylesheet" href="ui/glass.css">\n<script src="ui/liquid-glass.js" defer></script>' : ''}`;
 let html = readFileSync(starter, 'utf8').replace('{{head}}', () => head);
-if (args.includes('--dark') || look.mode === 'dark') html = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" class="dark">');
+if (args.includes('--dark') || look.mode === 'dark') html = html.replace('<html lang="en">', '<html lang="en" class="dark">');
 html = html.replace('<body', `<body data-shell="${look.shell}"`);
-if (look.liquid) html = html.replace('<div data-bar>', '<div data-bar data-liquid>').replace('id="add"', 'id="add" data-liquid="tint"').replace('<nav aria-label="主菜单">', '<nav aria-label="主菜单" data-liquid>');
+if (look.liquid) html = html.replace('<div data-bar>', '<div data-bar data-liquid>').replace('id="add"', 'id="add" data-liquid="tint"').replace('<nav aria-label="Main menu">', '<nav aria-label="Main menu" data-liquid>');
 generate(html);
-console.log(`已生成 ${page}（${from}，${opt('look') ?? '简约'}${accent ? `，${accent}` : ''}），用到的文件在旁边的 ui/ 目录。
-里面写着“样例”的内容和数据全部换成你的，不需要的区块整段删掉。${look.shell === 'glass' ? '背景照片是 ui/wallpaper.jpg，玻璃的用法见 references/glass.md。' : ''}${accentNote}`);
+console.log(`Generated ${page} (${from}, ${lookName}${accent ? `, ${accent}` : ''}) with assets in the adjacent ui/ directory.
+Replace all sample copy, [Sample ...] placeholders, and data with your own, and remove unused sections.${look.shell === 'glass' ? ' The wallpaper is ui/wallpaper.jpg; see references/glass.md for glass usage.' : ''}${accentNote}`);

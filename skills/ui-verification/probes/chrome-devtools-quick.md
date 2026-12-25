@@ -76,10 +76,11 @@ Single-shot `evaluate_script` probe for the `chrome-devtools` MCP server. Run it
     }
   }
 
-  const numRe = /^[-+¥$]?[\d,]+(?:\.\d+)?[%元万天小时分项单笔条]*$/;
-  const formattedMetricRe = /(?:^[-+¥$]|,|\.|[%元万天小时分项单笔条]$)/;
-  const skipHeaderRe = /序号|编号|代码|ID|年份|年度|月份|月|周次|周|版本|状态|操作/i;
-  const metricHeaderRe = /金额|产值|工时|工日|数量|占比|达成|得分|评分|合计|总计|单价/;
+  // Supports English and CJK table headers/units.
+  const numRe = /^[-+¥$€£]?[\d,]+(?:\.\d+)?[%元万天小时分项单笔条]*$/;
+  const formattedMetricRe = /(?:^[-+¥$€£]|,|\.|[%元万天小时分项单笔条]$)/;
+  const skipHeaderRe = /index|no\.?|code|id|year|month|week|version|status|action|序号|编号|代码|年份|年度|月份|月|周次|周|版本|状态|操作/i;
+  const metricHeaderRe = /amount|revenue|value|hours|days|count|qty|ratio|rate|score|total|price|金额|产值|工时|工日|数量|占比|达成|得分|评分|合计|总计|单价/i;
   const headerOf = (cell) => {
     const colId = cell.getAttribute('colid');
     const table = cell.closest('table, .vxe-table');

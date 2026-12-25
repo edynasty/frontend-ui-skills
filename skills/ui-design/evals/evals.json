@@ -1,13 +1,85 @@
 {
   "skill_name": "ui-design",
   "evals": [
-    {"id":1,"prompt":"只帮我把已有表单的保存按钮和旁边的输入框对齐，其他不动。","expected_output":"Preserve；沿用原组件、主题和焦点语义，只修复该处对齐。","files":[],"assertions":["不重新生成页面或引入组件库","复核按钮和输入框在现有密度与窄屏下的实际尺寸"]},
-    {"id":2,"prompt":"这套旧系统太难用了，重新设计审批页，审批顺序和权限不能变。","expected_output":"Redesign；反查流程和角色，围绕待办、决策依据和结果重排，保留状态与权限。","files":[],"assertions":["能指出必须保留的业务行为","包括失败恢复或重复提交的实际验证方案"]},
-    {"id":3,"prompt":"做一个新官网，介绍一座只在夜间开放的天文台，用户要看观测条件并预约。","expected_output":"Create；从观测场景定构图和主操作，条件与可预约时段关联。","files":[],"assertions":["没有编造客流、评价和实际预订成功","不机械使用通用 SaaS 营销模板"]},
-    {"id":4,"prompt":"现有订单表切换筛选没有反馈，给它加动效，不改变筛选逻辑。","expected_output":"Preserve；对筛选和结果更新给有因果的反馈，快速连续操作不阻塞。","files":[],"assertions":["不做全表逐行进场","处理减少动态效果"]},
-    {"id":5,"prompt":"现有后台看着挤，精修间距和层级，保留导航和组件库。","expected_output":"Polish；先复用现有间距、密度和组件，再比较关键状态。","files":[],"assertions":["不替换组件库或导航","说明要比较的状态"]},
-    {"id":6,"prompt":"只评审需要登录的设置页，当前没有可用会话，跳转到了登录页。","expected_output":"Audit；目标页实测 unknown，说明原因，不修改应用。","files":[],"assertions":["不把登录页截图当通过","不绕过认证，不凭空输出发布通过"]},
-    {"id":7,"prompt":"给公司内部系统的客户名单选字体，要支持中文姓名和等宽数字。","expected_output":"先用系统或获准的本地字体，测试代表性字形、数字和回退。","files":[],"assertions":["不传姓名或去重字符给外部服务","不自动安装字体"]},
-    {"id":8,"prompt":"为社区修理工具借用服务探索设计方向，你来定，用起来别像电商。","expected_output":"Explore；在内部比较不同信息结构，自主选择与可借时间和归还流程吻合的一种。","files":[],"assertions":["不是单纯换色","不让用户替设计者做常规视觉决策"]}
+    {
+      "id": 1,
+      "prompt": "Just align the Save button on this existing form with the input field next to it. Leave everything else alone.",
+      "expected_output": "Preserve; reuse the existing component, theme, and focus semantics, and fix only that alignment.",
+      "files": [],
+      "assertions": [
+        "Does not regenerate the page or introduce a new component library",
+        "Checks actual rendered dimensions of the button and input at the current density and narrow viewports"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This legacy system is painful to use. Redesign the approval page, but approval order and permissions cannot change.",
+      "expected_output": "Redesign; audit the workflow and roles first, reorganize around pending items, decision evidence, and outcomes while preserving states and permissions.",
+      "files": [],
+      "assertions": [
+        "Identifies the exact business behaviors that must be preserved",
+        "Includes a concrete verification plan for failure recovery or duplicate submission"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build a new website for an observatory that only opens at night. Visitors need to check viewing conditions and book a slot.",
+      "expected_output": "Create; derive composition and primary action from the observation scenario, linking conditions directly to bookable time slots.",
+      "files": [],
+      "assertions": [
+        "Does not fabricate visitor counts, testimonials, or confirmed bookings",
+        "Does not mechanically reuse a generic SaaS marketing template"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Switching filters in the existing orders table has no feedback. Add motion without changing the filter logic.",
+      "expected_output": "Preserve; add causal feedback to filtering and result updates without blocking rapid consecutive actions.",
+      "files": [],
+      "assertions": [
+        "Does not animate every table row entering one by one",
+        "Handles reduced motion"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The existing admin screen feels cramped. Polish spacing and hierarchy while keeping navigation and the component library.",
+      "expected_output": "Polish; reuse existing spacing, density, and components first, then compare key states.",
+      "files": [],
+      "assertions": [
+        "Does not replace the component library or navigation",
+        "Names the states to compare before and after"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Audit only the authenticated settings page. There is no active session, so navigation redirected to the login page.",
+      "expected_output": "Audit; mark target-page runtime checks as unknown, state why, and do not modify the app.",
+      "files": [],
+      "assertions": [
+        "Does not treat login-page screenshots as a pass",
+        "Does not bypass authentication or fabricate a passing verdict"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Pick fonts for an internal customer directory that must support CJK names and tabular numerals.",
+      "expected_output": "Start with system or licensed local fonts, and test representative glyphs, numerals, and fallbacks.",
+      "files": [],
+      "assertions": [
+        "Does not send names or deduplicated character sets to external services",
+        "Does not auto-install fonts"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Explore a design direction for a neighborhood repair-tool lending library. You decide—just don't make it look like an e-commerce store.",
+      "expected_output": "Explore; internally contrast genuinely different information structures and autonomously choose one aligned with borrowing windows and return workflows.",
+      "files": [],
+      "assertions": [
+        "Is not merely a palette swap",
+        "Does not punt routine visual decisions back to the user"
+      ]
+    }
   ]
 }

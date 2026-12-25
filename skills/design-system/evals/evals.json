@@ -3,24 +3,34 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "结账和续费的主按钮、帮助链接现在都直接用 blue.600。深色下只要链接变亮。项目已有 action.primary.fill，主题在源配置维护后生成各端资源。怎么统一？",
-      "expected_output": "复用主按钮角色，链接独立按主题映射，从源配置迁移并核对无关消费者。",
+      "prompt": "Primary buttons on checkout and renewal plus help links currently reference blue.600 directly. In dark mode, only the links should become lighter. The project already defines action.primary.fill and generates platform assets from a source theme config. How should we unify this?",
+      "expected_output": "Reuses the primary button role, gives links an independent theme-aware mapping, migrates from the source config, and checks unaffected consumers.",
       "files": [],
-      "assertions": ["两处主按钮复用 action.primary.fill，不为每页另建角色", "链接按独立语义映射，不直接改共享 blue.600 或借用按钮填充色", "改动指向源配置而非手改生成物，核对深色链接对比度及按钮保持不变"]
+      "assertions": [
+        "Reuses action.primary.fill for both primary buttons instead of creating per-page roles",
+        "Maps links through an independent semantic role without changing shared blue.600 or borrowing the button fill token",
+        "Edits the source config rather than hand-editing generated outputs, and verifies dark-mode link contrast while buttons stay unchanged"
+      ]
     },
     {
       "id": 2,
-      "prompt": "手头只有两张截图，列表行和对话框看起来都留了 12 像素。能认定它们用同一个 spacing token 吗？",
-      "expected_output": "把测得的相似性与共享规则区分开，说明还缺什么证据。",
+      "prompt": "We only have two screenshots, and both a list row and a dialog look like they have 12px padding. Can we conclude they share the same spacing token?",
+      "expected_output": "Distinguishes visually measured similarity from a shared semantic rule and identifies missing evidence.",
       "files": [],
-      "assertions": ["不声称已确认变量名或真实源值", "说明需核对组件、主题映射或紧凑模式下是否联动，不因数值相同强行合并"]
+      "assertions": [
+        "Does not claim verified variable names or actual source values",
+        "Explains that component/theme/compact-mode coupling must be checked instead of merging solely because the pixel value matches"
+      ]
     },
     {
       "id": 3,
-      "prompt": "只把活动页的报名按钮换成组件库现成的主按钮，其他页面别动。",
-      "expected_output": "局部使用现有组件即可。",
+      "prompt": "Only swap the signup button on the campaign page to the library's existing primary button; leave every other page alone.",
+      "expected_output": "Applies the existing component locally without expanding scope.",
       "files": [],
-      "assertions": ["不新增全局 token 或变体", "不扩展到全站迁移或生成设计规范"]
+      "assertions": [
+        "Does not add global tokens or new variants",
+        "Does not expand into a site-wide migration or generate a design system doc"
+      ]
     }
   ]
 }

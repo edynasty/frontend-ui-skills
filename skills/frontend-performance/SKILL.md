@@ -1,27 +1,27 @@
 ---
 name: frontend-performance
-description: 定位和优化 Web 首屏慢、输入卡顿、滚动掉帧、重复渲染或布局偏移；用性能轨迹、现场指标或源码判断该改哪里、如何量化收益。纯样式与布局设计用 ui-design，单纯浏览器复测和出报告用 ui-verification；不处理纯后端调优。
+description: Diagnose and optimize slow web initial load, input lag, scrolling jank, redundant renders, or layout shifts using traces, field metrics, or source code to decide what to change and how to measure gains. Use ui-design for styling/layout and ui-verification for browser re-testing and reports; do not use for pure backend tuning.
 metadata:
   version: "1.0.0"
 ---
 
-# 前端性能
+# Frontend Performance
 
-界面任务先读 `ui-design`。这里负责选指标、解释瓶颈、修改实现；需要操作浏览器采样或出验收报告时交给 `ui-verification`，复用已有证据，不另做一轮全站审计。
+Read `ui-design` first for UI tasks. This skill selects metrics, attributes bottlenecks, and implements targeted fixes; delegate live browser sampling or verification reports to `ui-verification` and reuse existing evidence instead of launching another full-site audit.
 
-## 把「慢」限定为一个动作
+## Scope "Slow" to One User Action
 
-记录入口、数据量、触发动作和用户等到的结果。区分「按键到输入框回显」与「按键到正确结果可用」；只让加载提示提前不算后者变快。沿用用户给出的慢例和项目预算，没数据就写明待验证的假设及能推翻它的观测。
+Record the entry point, data volume, trigger action, and the outcome the user is waiting for. Separate "keypress to input echo" from "keypress to usable accurate results"; showing a spinner earlier does not make the latter faster. Use the user's reported slow case and project budgets; without measurements, state testable hypotheses and the exact observation that would falsify them.
 
-| 现象 | 先看哪段时间 | 据此选择改动 |
+| Symptom | Inspect first | Targeted fix |
 |---|---|---|
-| 首屏内容迟到 | 找实际 LCP 元素，区分首字节、资源发现、传输、渲染延迟 | 主图发现晚才提前声明、解除懒加载；下载慢选匹配尺寸；资源已到但仍空白则查阻塞脚本和渲染条件。首字节占主导时先交代服务端或网络证据 |
-| 点击或输入停顿 | 将交互拆成排队、事件处理、到下一帧呈现；对照主线程任务和组件提交 | 前一任务挡住输入就拆分非紧急工作；每次按键全量计算就缩小依赖或复用索引；仅请求过密才考虑防抖，保持输入即时并防过期响应覆盖 |
-| 长列表滚动掉帧 | 对照帧间隔、脚本、布局和绘制，区分反复测量与节点过多 | 交错读写布局时先合并读写；挂载量主导才考虑窗口化，核对行高、焦点、选中和滚动锚点 |
-| 加载时内容跳动 | 从布局偏移记录找被推开的节点，再找前面改变尺寸的源头 | 为异步媒体或插入区预留正确尺寸；区分可见跳动与实际计入 CLS 的偏移 |
+| Slow initial content | Find the real LCP element and split TTFB, resource discovery, transfer, and render delay | Preload or stop lazy-loading late-discovered hero media; serve right-sized images; if downloaded early but blank, inspect render-blocking scripts and gating conditions. When TTFB dominates, report server or network evidence first |
+| Click or typing lag | Split interaction into input delay, event handling, and presentation delay; correlate with main-thread tasks and component commits | Split non-urgent work blocking input; narrow dependencies or reuse indexes instead of recomputing per keystroke; debounce only when request volume is excessive, keeping input responsive and guarding against stale responses |
+| Long-list scroll jank | Inspect frame intervals, scripting, layout, and paint; separate layout thrashing from DOM node count | Batch DOM reads and writes when interleaved; consider virtualization only when mount count dominates, verifying row height, focus, selection, and scroll anchoring |
+| Content jumping on load | Trace shifted nodes in layout-shift records back to the element that changed size | Reserve explicit dimensions for async media or injected slots; distinguish visible jumps from shifts counted in CLS |
 
-## 如何判定收益
+## Prove the Gain
 
-一次优先改耗时占比高且有证据的一段，说明改动会减少什么工作、代价是什么。固定构建模式、设备、数据和操作路径，冷暖缓存分开；复测时对照同一指标，给出样本数、中位数和波动。差异落在噪声内就说收益未证实。检查结果正确性和被转移的成本，例如索引的首建时间与常驻内存。
+Change one high-share, evidence-backed segment at a time, stating what work it removes and what cost it shifts. Hold build mode, device, dataset, and action path constant, keeping cold and warm caches separate. Re-measure the same metric and report sample count, median, and spread. If the difference falls within noise, say the gain is unconfirmed. Verify correctness and shifted costs such as initial index build time and resident memory.
 
-现场数据按页面、设备和时间窗对比 p75；单次点击到下一帧不是现场 INP，滚动流畅度也不用 INP 衡量。只读过源码时交付「证据 → 假设 → 最小改动 → 复测动作」，不报虚构的提速数字。
+Compare field data at p75 across matching page, device, and time windows; a single click-to-next-frame trace is not field INP, and INP does not measure scroll smoothness. When you have only read source code, deliver **evidence -> hypothesis -> smallest change -> re-measurement step** without inventing speedup numbers.

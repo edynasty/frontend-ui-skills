@@ -1,36 +1,36 @@
 ---
 name: data-visualization
-description: 为报表、看板或分析结果选择和审查图表，核对指标口径、比较证据、视觉编码及无障碍替代。用于判断数据该怎么画、图是否误导或图表如何降级；不用于纯计算、纯查询、只调页面外观或查询图表库语法。
+description: Select and review charts for reports, dashboards, and analytics while verifying metric definitions, comparison validity, visual encoding, and accessible alternatives. Use to decide how data should be visualized, catch misleading charts, or design fallbacks; do not use for pure math, raw queries, visual styling alone, or chart-library API syntax lookups.
 metadata:
   version: "1.0.0"
 ---
 
-# 让图表回答一个问题
+# Make Every Chart Answer One Question
 
-界面任务由 `ui-design` 统筹，这里不反向调度。沿用项目指标定义、格式化规则、图表库和主题。只问选型就回答图形、理由及限制，不默认生成页面或文档。
+`ui-design` coordinates overall UI work; this skill does not route back to it. Reuse the project's metric definitions, formatting rules, chart library, and theme. When asked only for chart selection, answer with the recommended chart type, rationale, and caveats — do not generate a page or document by default.
 
-## 先核对证据
+## Verify the Evidence First
 
-先补全一句话：**谁要比较什么、以什么为基准、看完做什么决定？** 从真实字段和指标定义核对每行代表什么、时间范围与时区、筛选范围、单位、聚合方式和分母。标出来源与更新截止点；缺关键口径就说明影响，别编数或替用户下结论。
+Finish this sentence before picking a chart: **Who is comparing what, against which baseline, to make what decision?** From real fields and metric definitions, verify what each row represents, the time window and timezone, active filters, units, aggregation method, and denominator. Note the source and data cutoff; when a critical definition is missing, explain the impact rather than fabricating numbers or conclusions.
 
-- 同口径再比较。今天截至 10 点对昨天同期，不对昨天全天；无法对齐就标明未完结。比例从 20% 到 25% 是增加 5 个百分点，相对增长 25%。基数为零不报相对增幅。
-- 汇总率用同口径且可相加的分子、分母重算，不能平均各组百分比；跨组可能重复的人数先核对去重范围。库存快照不能按日相加当月末库存。
-- 真实零值画零，缺测留缺口，分母为零标“不适用”，受限数据不披露。估计、预测和实际分开，只有来源提供或可可靠计算时才画不确定区间。
+- Compare like with like. Compare today through 10:00 against yesterday through 10:00 — not all of yesterday; mark incomplete periods clearly. A rate moving from 20% to 25% is +5 percentage points and +25% relative growth. Never report relative percentage growth from a zero baseline.
+- Recompute aggregate rates from additive numerators and denominators under the same scope — never average group percentages. Check deduplication before summing headcounts across groups. Do not sum daily inventory snapshots to claim an end-of-month balance.
+- Plot true zeros as zero, leave missing measurements as gaps, label zero-denominator ratios as "N/A", and withhold restricted data. Separate estimates, forecasts, and actuals; draw uncertainty intervals only when supplied by the source or reliably computable.
 
-## 问题决定图形
+## Let the Question Choose the Chart
 
-| 想知道 | 首选与边界 |
+| Question | Recommended form & boundaries |
 |---|---|
-| 精确查数、同时核对多列 | 直接用带单位和表头的表格。只有一个值时给数字与有依据的比较对象。 |
-| 谁高谁低、差多少 | 排序条形图，长度从零起；有自然顺序则保留。只看细微差异可用点图，清楚标尺。 |
-| 何时发生变化 | 连续时间用折线，分期总量可用柱；时间间隔按实际跨度，缺测不连线。折线局部放大须标清范围。 |
-| 各部分占多少 | 仅在类别互斥、整体明确时用占比条或百分比堆叠，比较各组时附总量。多选题用独立条形，别硬凑 100%。 |
-| 分布或关联 | 分布用直方图并说明分箱；两变量关系用散点，标单位、样本范围，不把相关写成因果。 |
+| Exact lookup or comparing many columns | Use a table with units and clear headers. For a single metric, show the figure with a grounded comparison baseline. |
+| Who is higher/lower, and by how much | Sorted bar chart starting at zero (keep natural order if one exists). For subtle differences, a dot plot with clear axis limits may work. |
+| When did change happen | Line chart for continuous time; bar/column chart for discrete period totals. Space timestamps accurately and never bridge missing gaps with a line. Label zoomed y-axis ranges explicitly. |
+| How parts make up a whole | Stacked percentage bar or composition bar only when categories are mutually exclusive and the whole is well-defined; show totals when comparing groups. Use separate bars for multi-select data instead of forcing 100%. |
+| Distribution or relationship | Histogram with documented bin widths for distribution; scatter plot with units and sample scope for correlation — never imply causation. |
 
-比较多个对象时保持同量纲、同刻度和稳定的系列标识。单位不同优先上下分图共用时间轴，不靠双轴缩放制造同步。排名截取前几名时注明范围，其余项能合并才算“其他”。
+Keep units, scales, and series identities consistent across compared objects. When units differ, stack synchronized panels sharing a time axis instead of using dual axes to imply false correlation. When truncating rankings to Top N, state the scope and combine remaining items into "Other" only when mathematically valid.
 
-## 图看不见时仍能完成任务
+## Keep the Task Completable Without Seeing the Chart
 
-标题说清对象与时间，结论能回到具体值、基准和明细。颜色之外用直接标签、线型或形状；悬停信息也能通过键盘和触摸获取。密集点位不必逐点停焦，提供可导航的等价数据表，包含单位、时间、系列和缺失说明。窄屏减少刻度而非悄悄删数据；图形加载失败但数据可用时保留文字摘要和表格。
+Make titles name the subject and time window, and tie takeaways back to exact values, baselines, and breakdowns. Pair color with direct labels, line styles, or marker shapes; make hover details reachable by keyboard and touch. Avoid making users tab through every dense data point — provide a navigable equivalent data table with units, timestamps, series, and missing-data notes. On narrow screens, thin axis ticks rather than silently dropping data. If chart rendering fails while data is available, keep the text summary and table.
 
-用同一筛选结果生成图、摘要与替代内容，切换或下钻时同步更新并保留返回路径。抽查一个原始点、一处汇总和一个边界值，确认图、表、提示与结论一致。数据请求失败要给恢复办法，不显示成“本期为零”。
+Drive the chart, summary, and accessible fallback from the same filtered dataset; update them together on filter or drill-down and preserve the back path. Spot-check one raw point, one aggregate, and one edge case to confirm chart, table, tooltip, and narrative agree. On fetch failure, show a recovery path — never render it as "0 for this period".

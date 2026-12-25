@@ -237,7 +237,7 @@ Use only the section relevant to the question. Native mobile targets and safe ar
 
 ### Icons & Visual Elements
 
-先查现有设计系统的图标。仅当用户要比较图标时才把目录里的备选作为建议。
+Check the existing design system's icons first. Only suggest catalog alternatives when the user explicitly wants to compare icons.
 
 | Rule | Standard | Avoid | Why It Matters |
 |------|----------|--------|----------------|

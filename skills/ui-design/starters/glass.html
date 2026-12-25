@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>样例营地</title>
+<title>Sample Camp</title>
 <link rel="stylesheet" href="ui/glass.css">
 <script src="ui/liquid-glass.js" defer></script>
 <style>
-/* 照片是主角，玻璃只有三处：浮着的导航、照片上的切换、照片上的滑块。订位面板字多，用磨砂 */
+/* Photos lead the layout; only three liquid-glass controls appear: floating nav, photo switcher, and daylight slider. The booking panel has denser text, so it uses frosted glass. */
 :root { --ink: #1d1d1f; --ink-2: #5c5c62; --line: rgb(0 0 0 / 0.12); --accent: #1d1d1f; --side: max(24px, calc((100vw - 1200px) / 2)); --spring: linear(0, 0.36 12%, 0.86 28%, 1.03 42%, 1.04 52%, 1 78%, 1); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { background: #fff; color: var(--ink); font: 400 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: #fff; color: var(--ink); font: 400 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(40px, 5.4vw, 76px); }
 h2 { font-size: clamp(32px, 4vw, 52px); }
@@ -28,7 +28,7 @@ button { border: 0; background: none; cursor: pointer; }
 .go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 22px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; transition: background 160ms; }
 .go:hover { background: #3a3a3d; }
 
-/* 首屏：三张照片叠着，切换时交叉淡入 */
+/* Hero: three stacked photos cross-fade when switching camps */
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 372px; align-items: end; gap: 48px; min-height: 100svh; padding: 110px var(--side) 48px; color: #fff; isolation: isolate; overflow: hidden; }
 .photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
 .hero .photo { opacity: 0; transition: opacity 700ms ease; }
@@ -37,7 +37,7 @@ button { border: 0; background: none; cursor: pointer; }
 .hero h1 { max-width: 11em; }
 .hero .lede { margin-top: 16px; font-size: 20px; }
 
-/* 照片上的切换：一块清透玻璃，里面的滑块只是一层浅色，不再叠玻璃 */
+/* Switcher over photo: clear glass container with a simple translucent active pill (no nested glass) */
 .places { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; padding: 4px; border: 0; border-radius: 28px; }
 .places::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border-radius: 24px; background: rgb(255 255 255 / 0.18); translate: calc(var(--at, 0) * 100%); transition: translate 420ms var(--spring); }
 .places label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 0 26px; border-radius: 24px; cursor: pointer; }
@@ -50,21 +50,21 @@ button { border: 0; background: none; cursor: pointer; }
 .step button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--on-glass); font-size: 20px; line-height: 1; transition: background 120ms; }
 .step button:hover:not(:disabled) { background: rgb(0 0 0 / 0.1); }
 .step button:disabled { opacity: 0.35; cursor: default; }
-.step output { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.step output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
 .book .sum { margin-top: 10px; border: 0; }
 .book .sum strong { font-size: 32px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .book .sum span, .book .note { color: var(--glass-ink-2); font-size: 15px; }
 .book .go { width: 100%; min-height: 52px; border-radius: 26px; font-size: 17px; }
 .book .note { min-height: 1.6em; margin-top: 10px; text-align: center; }
 
-/* 正文不用玻璃 */
+/* Body copy bands stay flat without glass */
 .band { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); padding: clamp(80px, 10vw, 144px) var(--side); }
 .facts div { display: grid; grid-template-columns: 7em 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
 .facts div:last-child { border-bottom: 1px solid var(--line); }
 .facts dt { font-weight: 600; }
 .facts dd { color: var(--ink-2); }
 
-/* 拖动时间，照片的光线跟着变 */
+/* Scrubbing the slider shifts the ambient daylight tint over the photo */
 .day { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; justify-items: center; min-height: 100svh; padding: 112px var(--side) 56px; color: #fff; text-align: center; isolation: isolate; overflow: hidden; }
 .light { position: absolute; inset: 0; z-index: -1; background: var(--light); mix-blend-mode: multiply; }
 .day .shade { background: linear-gradient(to bottom, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.4) 32%, transparent 60%, rgb(0 0 0 / 0.2)); }
@@ -98,27 +98,27 @@ footer { padding: 32px var(--side) 48px; border-top: 1px solid var(--line); colo
 <body>
 
 <header class="nav" data-liquid>
-  <b>样例营地</b>
-  <a href="#site">营地</a><a href="#day">一天</a><a href="#way">怎么来</a>
-  <a class="go" href="#book">订帐篷</a>
+  <b>Sample Camp</b>
+  <a href="#site">Sites</a><a href="#day">A day here</a><a href="#way">Getting here</a>
+  <a class="go" href="#book">Reserve</a>
 </header>
 
 <section class="hero">
-  <img class="photo on" src="img/dunes.jpg" alt="傍晚的沙丘，远处是被照成粉色的山">
-  <img class="photo" src="img/hills.jpg" alt="日出时起伏的绿色丘陵">
-  <img class="photo" src="img/mist.jpg" alt="清晨起雾的河湾，两岸是芦苇">
+  <img class="photo on" src="img/dunes.jpg" alt="Evening dunes with pink-lit ridges in the distance">
+  <img class="photo" src="img/hills.jpg" alt="Rolling green hills at sunrise">
+  <img class="photo" src="img/mist.jpg" alt="Misty river bend lined with reeds at dawn">
   <div class="shade"></div>
   <div>
-    <h1>帐篷搭好了，<br>带衣服来就行。</h1>
+    <h1>Tents are pitched.<br>Just pack a bag.</h1>
     <p class="lede" id="line"></p>
-    <fieldset class="places" data-liquid="clear"><legend class="sr">选营地</legend></fieldset>
+    <fieldset class="places" data-liquid="clear"><legend class="sr">Choose a site</legend></fieldset>
   </div>
   <form class="book frost" id="book">
-    <div><label for="from">哪天来</label><input type="date" id="from" required></div>
-    <div><span>住几晚</span><span class="step"><button type="button" data-step="-1" aria-label="少一晚">−</button><output id="nights"></output><button type="button" data-step="1" aria-label="多一晚">+</button></span></div>
+    <div><label for="from">Check-in</label><input type="date" id="from" required></div>
+    <div><span>Nights</span><span class="step"><button type="button" data-step="-1" aria-label="One fewer night">−</button><output id="nights"></output><button type="button" data-step="1" aria-label="One more night">+</button></span></div>
     <div class="sum"><span id="how"></span><strong id="total" aria-live="polite"></strong></div>
-    <button class="go">先留位，到了再付</button>
-    <p class="note" id="note" role="status">提前一天可以免费取消</p>
+    <button class="go">Hold site, pay on arrival</button>
+    <p class="note" id="note" role="status">Free cancellation up to 1 day before check-in</p>
   </form>
 </section>
 
@@ -128,36 +128,36 @@ footer { padding: 32px var(--side) 48px; border-top: 1px solid var(--line); colo
 </section>
 
 <section class="day" id="day">
-  <img class="photo" src="img/hills.jpg" alt="从营地看出去的丘陵">
+  <img class="photo" src="img/hills.jpg" alt="Green hills overlooking the camp">
   <div class="light"></div><div class="shade"></div>
   <div><h2 id="clock"></h2><p id="doing"></p></div>
-  <label class="time" data-liquid="clear"><span>05:00</span><input type="range" id="hour" min="300" max="1320" step="10" value="1060" aria-label="一天里的时间"><span>22:00</span></label>
+  <label class="time" data-liquid="clear"><span>05:00</span><input type="range" id="hour" min="300" max="1320" step="10" value="1060" aria-label="Time of day"><span>22:00</span></label>
 </section>
 
 <section class="band" id="way">
-  <h2>从市区开车 2 小时 10 分</h2>
+  <h2>2 hr 10 min from downtown</h2>
   <dl class="facts">
-    <div><dt>自己开车</dt><dd>导航到“样例营地停车场”，停车不收费，最后 3 公里是石子路，轿车能走。</dd></div>
-    <div><dt>坐高铁</dt><dd>每天 14:30 和 16:30 有车在高铁站出站口等，不用预约。</dd></div>
-    <div><dt>下雨</dt><dd>帐篷防雨，照常开放。六级以上大风会关营，全额退款。</dd></div>
+    <div><dt>Driving</dt><dd>Navigate to Sample Camp Trailhead Parking. Free parking; the last 2 miles are packed gravel and sedan-friendly.</dd></div>
+    <div><dt>By train</dt><dd>Daily shuttles wait outside the rail station exit at 14:30 and 16:30. No reservation needed.</dd></div>
+    <div><dt>Rain policy</dt><dd>Tents are waterproof and stay open in rain. Winds above 25 mph close camp with a full refund.</dd></div>
   </dl>
 </section>
 
-<footer>照片署名写在这里</footer>
+<footer>Photo credits go here</footer>
 
 <script>
 const $ = (s) => document.querySelector(s);
-// ---- 内容：整段换成你的 ----
+// ---- Sample content: replace this block with your own ----
 const places = [
-  { name: '沙丘', price: 680, line: '沙丘，海拔 1,400 米，傍晚 6 点以后不热。', title: '沙丘营地有 12 顶帐篷', facts: [['帐篷', '直径 5 米，一张 1.8 米的床，两张可以加的行军床'], ['洗澡', '热水从 17:00 供到 23:00，走过去 60 米'], ['吃饭', '含早饭。晚饭 98 元一位，18:30 开始'], ['带什么', '夜里只有 8 度，带一件厚外套']] },
-  { name: '丘上', price: 560, line: '丘上，朝东，不用出帐篷就能看日出。', title: '丘上营地有 20 顶帐篷', facts: [['帐篷', '直径 4 米，一张 1.5 米的床，门朝东'], ['洗澡', '热水全天有，每 4 顶帐篷共用一间'], ['吃饭', '含早饭。可以租炉子自己做，60 元一天'], ['带什么', '草里有露水，带一双能湿的鞋']] },
-  { name: '河湾', price: 620, line: '河湾，离水 20 米，早上 7 点前有雾。', title: '河湾营地有 8 顶帐篷', facts: [['帐篷', '架在木台上，直径 5 米，一张 1.8 米的床'], ['洗澡', '每顶帐篷后面有自己的浴室'], ['吃饭', '含早饭。可以借桨板，早饭前后都行'], ['带什么', '水边有蚊子，前台有驱蚊水']] },
+  { name: 'Dunes', price: 140, line: 'Dunes at 4,600 ft — cool breeze after 6 PM.', title: '12 canvas tents at Dunes', facts: [['Tent', '16 ft bell tent with a queen bed and two folding cots'], ['Showers', 'Hot water from 17:00 to 23:00, a 60 yd walk away'], ['Meals', 'Breakfast included. Dinner is $18 per guest at 18:30'], ['Pack', 'Nights drop to 46°F; bring a warm jacket']] },
+  { name: 'Hills', price: 115, line: 'Hills facing east — watch sunrise from inside your tent.', title: '20 canvas tents at Hills', facts: [['Tent', '13 ft bell tent with a full bed facing east'], ['Showers', 'Hot water all day, shared between 4 tents'], ['Meals', 'Breakfast included. Camp stove rentals are $12/day'], ['Pack', 'Morning dew in the grass; bring waterproof shoes']] },
+  { name: 'River', price: 130, line: 'River bend, 20 yd from the water with fog until 7 AM.', title: '8 platform tents at River', facts: [['Tent', 'Raised wood deck, 16 ft bell tent with a queen bed'], ['Showers', 'Private bathhouse behind each tent'], ['Meals', 'Breakfast included. Free paddleboards before and after breakfast'], ['Pack', 'Mosquitoes near the bank; repellent is at the desk']] },
 ];
-const moments = [[300, '天还没亮，星星最清楚的时候。'], [390, '日出，早饭 7 点开始。'], [600, '太阳高了，适合去河边。'], [780, '最热的两个小时，帐篷里有风扇。'], [1020, '光线变黄，走上山坡刚好赶上日落。'], [1130, '篝火点起来，晚饭 18:30 开始。'], [1230, '营地只留脚灯，10 点以后请小声。']];
+const moments = [[300, 'Before dawn — the clearest view of the stars.'], [390, 'Sunrise over the ridge. Breakfast starts at 07:00.'], [600, 'Sun is high; good time to head to the river.'], [780, 'Warmest two hours of the day. Fans are inside each tent.'], [1020, 'Golden hour — walk up the slope for sunset.'], [1130, 'Firepit lights up and dinner begins at 18:30.'], [1230, 'Path lights stay low. Quiet hours begin at 22:00.']];
 const light = [[300, [58, 78, 138]], [390, [214, 176, 178]], [540, [255, 250, 238]], [900, [255, 250, 238]], [1060, [255, 206, 150]], [1150, [186, 122, 128]], [1230, [66, 74, 128]], [1320, [40, 48, 92]]];
 
 let at = 0, nights = 2;
-const yuan = (n) => `${n.toLocaleString('zh-CN')} 元`;
+const usd = (n) => `$${n.toLocaleString('en-US')}`;
 const row = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
 const box = $('.places');
 box.insertAdjacentHTML('beforeend', places.map((p, i) => `<label><input class="sr" type="radio" name="place" value="${i}" ${i ? '' : 'checked'}>${p.name}</label>`).join(''));
@@ -168,18 +168,18 @@ const draw = () => {
   $('#line').textContent = p.line;
   $('#site-title').textContent = p.title;
   $('#facts').innerHTML = p.facts.map(row).join('');
-  $('#nights').textContent = `${nights} 晚`;
-  $('#how').textContent = `${p.name}，${yuan(p.price)}一晚`;
-  $('#total').textContent = yuan(p.price * nights);
+  $('#nights').textContent = `${nights} ${nights === 1 ? 'night' : 'nights'}`;
+  $('#how').textContent = `${p.name}, ${usd(p.price)}/night`;
+  $('#total').textContent = usd(p.price * nights);
   $('[data-step="-1"]').disabled = nights === 1;
   $('[data-step="1"]').disabled = nights === 7;
-  $('#note').textContent = '提前一天可以免费取消';
+  $('#note').textContent = 'Free cancellation up to 1 day before check-in';
 };
 box.onchange = (e) => { at = +e.target.value; draw(); };
 for (const b of document.querySelectorAll('[data-step]')) b.onclick = () => { nights += +b.dataset.step; draw(); };
 const soon = new Date(Date.now() + 7 * 864e5), day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 Object.assign($('#from'), { value: day(soon), min: day(new Date()) });
-$('#book').onsubmit = (e) => { e.preventDefault(); const [, m, d] = $('#from').value.split('-'); $('#note').textContent = `已留位：${+m} 月 ${+d} 日，${places[at].name} ${nights} 晚`; };
+$('#book').onsubmit = (e) => { e.preventDefault(); const [, m, d] = $('#from').value.split('-'); $('#note').textContent = `Held for ${+m}/${+d}: ${places[at].name}, ${nights} ${nights === 1 ? 'night' : 'nights'}`; };
 
 const hour = $('#hour');
 const shine = () => {

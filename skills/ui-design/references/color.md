@@ -1,24 +1,25 @@
-# 中国传统颜色
+# Traditional Chinese Colors
 
-色值来自[中国色](https://zhongguose.com/ai)，一共 526 个。名字都是具体的东西，比如荷叶绿、景泰蓝、赭石，适合从题材里取颜色。
+Color values come from [zhongguose.com](https://zhongguose.com/ai), totaling 526 traditional Chinese colors. Each color is named after a concrete material or object—such as lotus green, cloisonne blue, or ochre—making it easy to derive palettes from the subject matter.
 
 ```bash
-node <本 skill 目录>/scripts/color.mjs 蓝        # 红 橙 棕 黄 绿 青 蓝 紫 粉 底色，也可以写名字或拼音的一部分
-node <本 skill 目录>/scripts/start.mjs index.html --from=admin --look=苹果 --accent=玫瑰紫
+node <skill-dir>/scripts/color.mjs blue       # Filter by family, pinyin fragment, or name
+node <skill-dir>/scripts/start.mjs index.html --from=admin --look=apple --accent=indigo
+node <skill-dir>/scripts/start.mjs index.html --from=admin --look=apple --accent=#0f6c86
 ```
 
-结果按能放在哪里分组：页面底色；按钮、标题、大色块，配白字；大色块，配黑字；插图和图表，上面不放字。选定的颜色上面放白字看不清时，`start.mjs` 会把按钮压深一档，并告诉你压成了什么。深色模式的颜色也会一起算好。
+Results are grouped by safe surface role: page backgrounds; buttons, headings, and large fills with white text; large fills with dark text; and illustrations or charts with no text overlaid. If white text lacks sufficient contrast on the selected accent, `start.mjs` darkens the button shade one step and prints the adjusted color. Dark-mode counterparts are calculated alongside it.
 
-## 怎么搭
+## Pairing Guidelines
 
-- **后台和工具页只换主色。** 灰阶、分隔线、底色都不动。主色只出现在主按钮、当前项和图表主线上。
-- **后台的主色避开红色。** 红色已经用来表示出错、驳回、删除。品牌就是红色时，主按钮用“简约”的黑色，红色只放在标志上。
-- **展示页最多四个：** 一个底色，一个深色写字，一个主色，一个点缀。点缀的面积不超过主色的五分之一。
-- **主色和点缀隔开色相。** 蓝配橙、绿配红这类对着的颜色，一个浓一个淡；两个都浓会打架。
-- **底色优先用白，或很淡的雪白、月白、汉白玉。** 乳白、粉白、淡米粉已经是米色，再配赭石、朱红或深绿，就是最常见的 AI 配色。
-- **不要把一个颜色从浅到深铺满整页。** 网站上的示例是演示色板用的，不是界面的排法。
-- **用传统颜色不等于做成古风。** 祥云、印章、毛笔字只在题材本身需要时才用。
+- **Back-office and tool views swap only the accent color.** Leave neutrals, dividers, and page backgrounds untouched. Reserve the accent for primary buttons, active states, and the primary chart line.
+- **Avoid red accents for back-office tools.** Red already signals errors, rejections, and deletions. If the brand itself is red, use the `minimal` look's black for primary buttons and keep red strictly in the logo.
+- **Showcase pages use at most four colors:** one background, one dark ink for text, one primary color, and one accent. Keep accent area under one-fifth of the primary color area.
+- **Separate primary and accent hues.** For complementary pairs like blue/orange or green/red, keep one rich and one muted; two saturated hues fight each other.
+- **Prefer pure white or very pale tints** (snow white, moon white, white marble). Creamy or dusty off-whites paired with ochre, vermilion, or deep green quickly fall into generic AI-generated palettes.
+- **Do not wash an entire page in a single hue from light to dark.** Ramp previews on the reference site demonstrate swatches, not interface layouts.
+- **Traditional colors do not imply antique styling.** Clouds, seals, and brush calligraphy belong only when the subject matter calls for them.
 
-## 许可
+## Licensing
 
-个人非商用免费，要在页面上写“数据来自中国色”。公司和商业项目要先在[授权中心](https://zhongguose.com/ai/color-license-hub)买授权。用了这里的颜色，交付时把这件事告诉用户。用户没有买授权的商业项目，用 `--accent=` 自带的色名，或用户自己的品牌色。
+Free for personal, non-commercial use with attribution to `zhongguose.com` on the page (for Chinese-language pages, include the exact Chinese attribution text required by the site). Companies and commercial projects must purchase a license from the [License Hub](https://zhongguose.com/ai/color-license-hub) before use. Whenever you use colors from this catalog, notify the user of this licensing requirement at delivery. For commercial projects without a license, use a built-in `--accent=` color name or hex value, or the project's own brand color.

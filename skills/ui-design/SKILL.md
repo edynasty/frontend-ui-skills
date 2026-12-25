@@ -1,86 +1,86 @@
 ---
 name: ui-design
-description: 跨项目界面设计入口。处理新页面、已有组件修改、精修、改版、视觉方向探索和 UI 评审，按任务范围选择工作方式。界面涉及交互、布局、配色、动效时先读此入口；只查一个资料项、跑测试或做纯后端工作时不接管任务。
+description: Cross-project UI design entry point. Handles new pages, existing component edits, polish, redesigns, visual direction exploration, and UI audits by selecting the right workflow for the task scope. Read this entry first when UI work involves interaction, layout, color, or motion; do not take over single-reference lookups, test runs, or pure backend work.
 metadata:
   version: "6.0.0"
 ---
 
-# 界面设计：先定任务，再定形式
+# UI Design: Scope the Task Before Choosing the Form
 
-先看用户实际要办的事、目标使用场合和已有界面。**局部问题局部解决**。用户意图和明确的项目约束优先于这里的默认偏好；已有产品复用组件、令牌、主题与导航，不另装一套 UI。未知的普通视觉细节依据证据自行决定；只有会改变业务语义、数据安全或交付范围的分歧才询问。
+Start from what the user is actually trying to accomplish, the target context, and any existing interface. **Solve local problems locally.** User intent and explicit project constraints override defaults here; in existing products, reuse their components, tokens, themes, and navigation instead of introducing a second UI kit. Decide routine visual details from evidence; ask only when ambiguity changes business semantics, data safety, or delivery scope.
 
-## 选择工作方式
+## Choose a Mode
 
-明确指定的模式优先。否则先判断是否只评审，再看有没有要保留的界面、允许改到哪一层。模式用于决策，不要求输出仪式化过程或新建文档。
+An explicitly requested mode takes precedence. Otherwise decide first whether this is audit-only, then what must be preserved and how deep changes may go. Modes guide decisions rather than requiring ceremonial output or new documents.
 
-| 模式 | 何时使用 | 动作与边界 |
+| Mode | When to use | Actions and boundaries |
 |---|---|---|
-| **Preserve 保持** | 修一个按钮、加一个字段、单点动效或修交互 | 找到同类组件和直接调用处，保留其他区域、文案与业务行为；无需生成模板 |
-| **Polish 精修** | 已有页面拥挤、视觉层级不清、要求美化但未授权改流程 | 找出最影响理解的两三处关系，分组、对齐、字重和反馈优先；同状态对比前后，不改导航结构 |
-| **Redesign 改版** | 明确要重做或重排工作流 | 先盘点角色、入口、数据、权限、提交后果、返回与异常恢复；可重排信息与控件，业务约束逐项保留，关键路径逐条验证 |
-| **Create 新建** | 新功能、新产品或独立原型 | 明确用户第一步与完成标志，从内容和使用频率决定结构与材质；新页面在老产品内仍沿用其设计系统 |
-| **Explore 探索** | 方向开放、风格不确定或明确要比较 | 内部对比两种真正不同的信息结构、图形或操作路径，按任务与品牌取舍并自主选定；用户只要方案就不写代码，要落地才转入 Create 或 Redesign |
-| **Audit 评审** | 只要评审、检查、找问题 | 默认只读，标出证据、影响和建议，分开源码推断与实测；要求修复时再按范围选上面的模式 |
+| **Preserve** | Fixing one button, adding a field, tuning a single transition, or repairing an interaction | Locate sibling components and direct call sites; leave surrounding regions, copy, and business behavior untouched. No starter generation needed |
+| **Polish** | Existing screen feels crowded, hierarchy is unclear, or beautification is requested without changing workflows | Identify the two or three relationships hurting comprehension most; prioritize grouping, alignment, weight, and feedback. Compare before and after in the same state without altering navigation |
+| **Redesign** | Explicit request to redo or reorder a workflow | Inventory roles, entry points, data, permissions, submission consequences, back navigation, and error recovery first. Information and controls may be rearranged, but preserve every business constraint and verify critical paths end to end |
+| **Create** | New feature, new product, or standalone prototype | Define the user's first step and completion signal; derive structure and material from content and frequency of use. New screens inside an existing product still follow its design system |
+| **Explore** | Open-ended direction, uncertain style, or explicit request to compare | Internally contrast two genuinely different information structures, graphics, or interaction paths, choose one based on task and brand, and decide autonomously. Output only the proposal if code wasn't requested; transition to Create or Redesign when building |
+| **Audit** | Review, inspect, or find issues only | Read-only by default. Cite evidence, impact, and recommendations, separating source inference from runtime measurement. When fixes are requested, pick an execution mode above |
 
-## 先看证据
+## Gather Evidence First
 
-- 存量：看本页和至少一个同类用例，定位真正控制样式或行为的层级。先判断问题是信息不对、任务难完成、状态不明还是视觉不整齐。不要借机重写无关部分。
-- 新建或改版：谁在何设备上做什么、最常比较哪两项、什么错误代价最高？让完成决策所需的信息与操作相邻。高频后台优先扫描和连续操作，展示页围绕题材组织，窄屏重新排优先级。
-- 用真实来源核对数值、单位、明细与合计。原型若需要示例数据，明确标识；不能把虚构评价、客户、业务指标或仅弹提示的操作当成真实交付。
+- Existing UI: inspect the current page and at least one sibling example, locating the layer that actually governs style or behavior. Determine whether the issue is wrong information, hard task completion, unclear state, or visual disorder. Do not rewrite unrelated code.
+- New or redesigned UI: who acts on what device, which two items are compared most often, and which error is most costly? Place information and actions needed for a decision adjacent to each other. Prioritize fast scanning and repeated execution for high-frequency back-office views, shape showcase pages around their subject matter, and reprioritize for narrow screens.
+- Cross-check numbers, units, line items, and totals against real sources. Label any placeholder prototype data clearly; never present fabricated reviews, customers, business metrics, or toast-only mock actions as real delivery.
 
-## 按需分流，不递归加载
+## Route on Demand Without Recursive Loading
 
-只读与本次决策有关的条目。这里负责范围与整体方向；专项技能只处理对应问题。已有项目的专用规范与实测证据优先于通用建议。
+Read only the entries relevant to the current decision. This skill governs scope and overall direction; specialist skills handle their own domains. Project-specific conventions and measured evidence override generic advice.
 
-| 需要 | 使用 |
+| Need | Use |
 |---|---|
-| 多步流程、异步保存、批选、重复提交、乱序、撤销和焦点 | `interaction-design`；先定状态和恢复，再做过渡 |
-| 跨页面令牌、主题和组件契约 | `design-system`；已有项目存在专属设计语言或壳层规范时以项目约定为准 |
-| 指标口径、图表、数据密集看板 | `data-visualization`；单查字体或框架条目才用 `ui-ux-pro-max` 的 `--domain` / `--stack`，不照搬自动生成的设计系统 |
-| 断点、点击区域、字号或平台数值 | `design-foundations`；响应式看其「断点与窗口类别」；快捷键、右键和多窗口用 `desktop-principles` |
-| 动效设计、手势、弹簧、曲线和录屏 | `ui-animation`；避免阻塞操作，优先沿用项目动效令牌，检查快速反向、键盘与减少动态效果 |
-| 卡顿、首屏、渲染或内存问题 | `frontend-performance` 归因；真实浏览器测量交 `ui-verification` |
-| 状态与错误文案 | [中文界面文案](references/microcopy.md) |
-| 展示页创意方向、用户点名的评审流程 | 独立展示页需要创意方向时可读 `frontend-design`；点名 `impeccable` 或其具体报告才调它，不强制创建其项目文件 |
-| 实测、无障碍、前后对比 | `ui-verification` 的目标探针、焦点遍历、axe 与 visual-review；没有覆盖的场景记为 unknown |
+| Multi-step flows, async saves, bulk selection, duplicate submits, out-of-order responses, undo, and focus | `interaction-design`; define state and recovery before motion |
+| Cross-page tokens, themes, and component contracts | `design-system`; defer to any project-specific design language or shell contract |
+| Metric definitions, charts, and data-dense dashboards | `data-visualization`; use `ui-ux-pro-max` `--domain` / `--stack` only for targeted font or framework lookups, never its generated design system |
+| Breakpoints, hit targets, type scale, or platform metrics | `design-foundations` (its breakpoint and window-class section for responsive rules); use `desktop-principles` for shortcuts, context menus, and multi-window UX |
+| Motion design, gestures, springs, curves, and recording analysis | `ui-animation`; avoid blocking actions, reuse project motion tokens, and verify rapid reversal, keyboard use, and reduced motion |
+| Jank, initial load, rendering, or memory issues | `frontend-performance` for attribution; `ui-verification` for real browser measurement |
+| State and error copy | [UI microcopy](references/microcopy.md) |
+| Showcase creative direction or user-named audit workflows | `frontend-design` for standalone showcase direction; call `impeccable` or its reports only when explicitly named, without forcing its project files |
+| Runtime measurement, accessibility, and before/after diffs | `ui-verification` targeted probes, focus traversal, axe, and visual review; mark uncovered scenarios `unknown` |
 
-## 三种判断分开处理
+## Separate Three Kinds of Judgment
 
-1. **交付底线**：操作可完成、数据不误导；加载、空、错、无权限状态可辨，保存失败不丢输入；键盘可达、可见焦点、语义名称、必要对比度、减少动态效果；内容没有被裁切或压住，主要操作在目标设备可达。确认的缺陷必须处理或明确报告，不能拿审美替代验证。
-2. **产品规范**：取现有组件、密度、品牌色、图标、圆角、间距、主题、平台习惯。先确定适用范围和来源。没有统一规范时，Web 默认有效命中区触屏 44×44 CSS px、精细指针 24×24，正文内联链接等例外按实际用途核对。44 是这里的触控目标，不是所有 WCAG AA 条款的硬阈值。
-3. **审美偏好**：通常用空间和对齐分组，突出当前主要动作；同排同级控件尽量协调。标题比例、实色按钮个数、卡片、渐变、标签、颜色组合与动效形式服从任务。并列任务可有并列入口，品牌用色不因恰好命中框架色而改。没有造成具体问题或违反项目约定，不以风格偏好阻断交付。
+1. **Shipping baseline**: Actions complete and data does not mislead; loading, empty, error, and unauthorized states are distinguishable; failed saves preserve input; keyboard reachability, visible focus, accessible names, required contrast, and reduced motion work; content is never clipped or overlapped and primary actions stay reachable on target devices. Confirmed defects must be fixed or explicitly reported—never trade verification for aesthetics.
+2. **Product conventions**: Existing components, density, brand color, icons, radii, spacing, themes, and platform habits. Confirm scope and source first. When no convention exists, default effective Web hit targets to 44×44 CSS px on touch and 24×24 on fine pointers, checking inline prose link exceptions by context. 44 is this guide's touch target, not a blanket threshold for every WCAG AA criterion.
+3. **Aesthetic preference**: Usually group with space and alignment and emphasize the current primary action; keep peer controls in the same row harmonious. Heading scale, filled button count, cards, gradients, chips, color pairings, and motion serve the task. Peer tasks may share peer entry points, and brand colors do not change merely because they resemble a framework default. Do not block shipping over style preferences that cause no real issue or convention violation.
 
-## 仅在需要时选原型起点
+## Pick a Starter Only When Needed
 
-只有新建独立原型或需要参考实现时才挑起点，不向存量产品目录直接生成。工具目录以下用 `$UI` 表示，指实际安装的本技能目录。不同方案使用不同的空目录。
+Choose a starter only for a new standalone prototype or reference implementation—never generate directly into an existing product directory. `$UI` below refers to the installed directory of this skill. Use a separate empty directory for each distinct concept.
 
-| 内容 | 起点与参考 |
+| Content | Starter and reference |
 |---|---|
-| 后台、审批、列表、设置；手机应用；其他工具页 | `--from=admin`、`phone`、`blank`，见 [应用与组件](references/app.md) |
-| 产品介绍、官网、专题、品牌与长文 | `--from=landing` 或先看 `specimens/` 同名图片再选 `web/06`、`east/01` 等，见 [展示页](references/showcase.md) |
-| 照片主导的玻璃展示页，或明确要求玻璃的应用 | `--from=glass` 或 `--look=毛玻璃` / `液态玻璃`，读 [材质与降级](references/glass.md) |
+| Admin, approvals, lists, settings; phone apps; other tools | `--from=admin`, `phone`, `blank` — see [app and components](references/app.md) |
+| Product launches, marketing sites, features, brands, and essays | `--from=landing`, or inspect matching images in `specimens/` before picking `web/06`, `east/01`, etc. — see [showcase pages](references/showcase.md) |
+| Photo-led glass showcase pages, or explicitly requested glass apps | `--from=glass` or `--look=frosted-glass` / `liquid-glass` — read [materials and fallbacks](references/glass.md) |
 
 ```bash
-node "$UI/scripts/start.mjs"                                    # 列出起点和十种外观
-node "$UI/scripts/start.mjs" demo/index.html --from=admin --look=简约 --offline
-node "$UI/scripts/start.mjs" mobile/index.html --from=phone --look=苹果 --accent=#0f6c86
-node "$UI/scripts/start.mjs" scene/index.html --from=phone --look=液态玻璃 --wallpaper=mist
+node "$UI/scripts/start.mjs"                                    # list starters and all ten looks
+node "$UI/scripts/start.mjs" demo/index.html --from=admin --look=minimal --offline
+node "$UI/scripts/start.mjs" mobile/index.html --from=phone --look=apple --accent=#0f6c86
+node "$UI/scripts/start.mjs" scene/index.html --from=phone --look=liquid-glass --wallpaper=mist
 ```
 
-- 生成前预检 HTML、`ui/` 和 `img/` 目标。默认不覆盖；仅全部目标都获准覆盖时才用 `--force`。不得把示例动作当成真实接口。替换数据、导航、图形、文案，删去不需要的模块。正式项目使用自身构建链。
-- 内部内容用系统字体或本地获许可 WOFF2。样张默认移除外部字体链接；不将业务文案、姓名或字符集传给外站。`--offline` 同时禁查中国色。外部照片和传统色先看[来源与许可](references/sources.md)、[颜色](references/color.md)，商业项目未授权时用品牌色或内置色。
+- Preflight HTML, `ui/`, and `img/` targets before generating. Existing files are never overwritten by default; use `--force` only when overwriting every target is approved. Never pass off demo actions as real APIs. Replace data, navigation, graphics, and copy, and remove unused modules. Production projects use their own build chain.
+- Use system fonts or locally licensed WOFF2 files for internal content. Starters strip external font links by default; never send internal copy, names, or character sets to external services. `--offline` also disables traditional color lookups via `zhongguose.com`. Check [sources and licenses](references/sources.md) and [color](references/color.md) before using external photos or traditional colors; for unlicensed commercial work, use brand or built-in colors.
 
-## 验收与交付
+## Verification and Delivery
 
-先走真实主路径，按改动风险复核键盘、焦点、空和错误、加载、撤销、返回、快速连点。对比相同数据、视口、主题与状态下的截图并实际打开检查；检查小屏、长文案和支持的主题，不用截图替代流程验证。纯分析任务不擅自执行写操作。
+Walk the real primary path first, then recheck keyboard, focus, empty and error states, loading, undo, back navigation, and rapid clicks based on change risk. Compare screenshots under identical data, viewport, theme, and state, and actually open them to inspect. Check small screens, long text, and supported themes—do not substitute screenshots for flow verification. Read-only analysis tasks must not perform unapproved writes.
 
-独立原型可用 Node 22+ 和 Chrome（可指定 `CHROME_PATH`）做快速检查；应用内登录态、完整键盘测试、故障注入与视觉回归用 `ui-verification`，不要把登录页当目标页。只对可信的本地文件或已授权测试环境执行。
+Standalone prototypes can run quick checks with Node 22+ and Chrome (override via `CHROME_PATH`). Authenticated in-app flows, full keyboard sweeps, fault injection, and visual regression belong in `ui-verification`—never treat a login page as the target page. Run only against trusted local files or authorized test environments.
 
 ```bash
 node "$UI/scripts/look.mjs" 'demo/index.html#orders' --full --json
 node "$UI/scripts/look.mjs" 'demo/index.html#orders' --widths=1440,375 --click='[data-open]' --expect='dialog[open]'
 ```
 
-`--click` 可重复，按顺序点击；用 `--expect` 校验最终可见状态。默认检查 1440/375，按宽度保存首屏；`--full` 保存滚动帧。范围是当前文档或已打开的模态框内可见的纵向滚动区；首次检查结构，逐帧采样文字对比度，不代表遍历虚拟列表全部数据、跨域框架或所有交互。每个宽度默认上限 9 帧，`--full` 为 120，可用 `--max-frames=N` 调整。默认输出独立临时目录；`--out` 指向新目录。`--allow-stock` 可略过框架色建议。
+`--click` is repeatable and runs in order; `--expect` asserts the final visible state. Default widths are 1440/375, saving above-the-fold frames per width; `--full` captures scrolling frames. Scope covers the current document or the visible vertical scroll region of an open modal; structure is checked first and text contrast is sampled frame by frame, which does not cover every virtualized row, cross-origin iframe, or interaction. Per-width cap defaults to 9 frames (`--full` raises it to 120; override with `--max-frames=N`). Output goes to an isolated temp directory unless `--out` points to a new directory. `--allow-stock` skips framework-color advisories.
 
-`fix` 需核实和修复，`check` 是人工判断提示，`unknown` 说明指定状态或范围没测到。退出 0 只表示本次自动检查未发现阻断项，1 表示发现问题或未完成，2 表示参数或依赖错误。不要把未测说成通过。评审按 [发布分级](references/ship-readiness.md) 和 [输出结构](references/output-adapters.md) 汇总；普通改动只交代关键决策、实测和限制。
+Verify and fix `fix` items; `check` signals human judgment prompts; `unknown` marks states or scopes not covered. Exit code `0` means only that no blocking issues were found by this automated pass; `1` means issues were found or the run was incomplete; `2` means argument or dependency errors. Never report untested scope as passed. Summarize audits using [ship readiness](references/ship-readiness.md) and [output structure](references/output-adapters.md); for ordinary edits, state key decisions, checks performed, and limitations.

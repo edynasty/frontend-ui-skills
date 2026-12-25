@@ -1,35 +1,35 @@
 ---
 name: design-system
-description: 从现有产品提取或演进设计体系，统一跨页面的语义 tokens、主题映射、组件变体和消费端迁移。用于体系梳理、重复规则收敛或共享组件契约变更；不用于单页美化、直接套用已有组件或单查规范数值。
+description: Extract or evolve an existing product's design system by unifying semantic tokens, theme mappings, component variants, and consumer migrations across pages. Use for system audits, consolidating duplicate rules, or changing shared component contracts; do not use for single-page polish, applying existing components as-is, or looking up raw spec numbers.
 metadata:
   version: "1.0.0"
 ---
 
-# 演进现有设计体系
+# Evolve an Existing Design System
 
-界面任务由 `ui-design` 统筹，这里不重新选风格或调度入口。沿用项目设计语言、命名、主题机制和组件库。只做分析时给出有证据的映射和取舍；要落地时改现有真源与受影响的使用处，不默认生成设计文档、另起组件库或引入工具链。
+`ui-design` coordinates overall UI tasks; this skill does not pick a new visual style or re-route entry points. Reuse the project's design language, naming conventions, theme mechanism, and component library. For analysis-only tasks, return evidence-backed mappings and trade-offs. For implementation tasks, edit the real source of truth and affected consumers — do not generate standalone design docs, start a parallel component library, or introduce a new toolchain by default.
 
-## 找到规则从哪里来
+## Trace Where Rules Actually Come From
 
-从一处典型用法和一处差异最大的用法反查：页面 → 共享组件及变体 → 主题映射 → 源值。区分可编辑源文件、生成物、第三方默认值和局部覆盖。看实际生效的主题、作用域和覆盖顺序，不把出现次数最多的值直接定为标准。
+Trace backward from one typical usage and one maximally divergent usage: page -> shared component and variant -> theme mapping -> source primitive. Separate editable source files, generated outputs, third-party defaults, and local overrides. Check the active theme, scope, and cascade order instead of promoting the most frequent value to a standard.
 
-把观察和建议分开。例如“表头和弹窗都用 12，但前者是行内留白，后者是容器边距”。问一句：**换主题、密度或状态时，两处必须一起变吗？** 不一定就不要合并语义。只有截图时可提出候选关系，不能声称已确认变量名、精确值或复用范围。
+Separate observations from recommendations. For example: "Both the table header and modal use 12px, but one is inline padding and the other is container padding." Ask: **When theme, density, or state changes, must both change together?** If not, do not merge their semantics. When working from screenshots alone, list candidate relationships only — never claim verified token names, exact source values, or reuse scope.
 
-## 选最小的变更层级
+## Pick the Smallest Layer of Change
 
-| 观察 | 做法 |
+| Observation | Action |
 |---|---|
-| 已有相同用途的规则，页面写了近似值 | 改使用处引用现有 token 或组件属性，先排除有意的例外。 |
-| 多处表达同一用途且应同步变化，缺少名字 | 在现有主题入口增加语义角色，列清各受支持主题下的映射。只有一个局部特例就留在局部。 |
-| 结构、行为和无障碍语义相同，只是尺寸或强调程度不同 | 复用现有组件的变体机制；明确默认值、适用状态和互斥组合，不堆相互冲突的开关。 |
-| 外观相同，任务或行为不同 | 共享样式而非强并组件。例如导航链接与提交按钮都可强调，但键盘行为和语义不同。 |
+| A rule for the same purpose already exists, and the page hardcodes a near-duplicate value | Update the consumer to reference the existing token or component prop, after ruling out intentional exceptions. |
+| Multiple places express the same intent and should change together, but lack a shared name | Add a semantic role in the existing theme source and define its mapping for every supported theme. Leave a single local exception local. |
+| Structure, behavior, and accessibility semantics match; only size or emphasis differs | Reuse the existing component's variant mechanism with clear defaults, supported states, and mutually exclusive combinations instead of stacking conflicting flags. |
+| Appearance matches, but task or behavior differs | Share styling only rather than merging components. For example, a navigation link and a submit button can share emphasis styles while keeping distinct keyboard behavior and semantics. |
 
-按项目已有层次表达依赖：**基础值 → 用途 → 必要时的组件专用角色**。例如浅色的 `action.primary.fill` 和 `text.link` 今天都取 `blue.600`，深色下可分别映射；链接不能直接依赖按钮背景。只在按钮确有独立变化需求时增加按钮专用角色。示例名不是新规范，已有两层体系不强补第三层。
+Express dependencies using the project's existing layering: **primitive value -> semantic role -> component-specific role (only when needed)**. For example, `action.primary.fill` and `text.link` might both map to `blue.600` in light mode today while mapping separately in dark mode; a link must not depend directly on a button fill token. Add a button-specific role only when buttons genuinely need to vary independently. Example names are illustrative — do not force a third layer into a two-layer system.
 
-## 安全迁移
+## Migrate Safely
 
-1. 从受影响的角色查向所有消费者，区分内部引用与公开接口。只想改一种用途时不要直接改共享色阶；主题分支不复制整套组件样式。
-2. 以代表组件验证映射，再迁移范围内所有调用点。改真源并按项目流程同步派生物。内部替换完成后清掉废弃定义；公开变更按项目版本和弃用政策处理，不能无声破坏外部调用。
-3. 对照改前和改后：检查受支持主题下角色能解析、无循环或意外回退，前景与实际背景对比足够，焦点、选中、禁用、错误仍可辨。密度或字号变动另看长文案、触控区域和溢出。选一个不该变化的页面作对照。
+1. Trace every consumer of the affected role, distinguishing internal references from public APIs. Do not alter a shared color ramp when changing only one semantic purpose, and do not duplicate full component stylesheets per theme branch.
+2. Validate the mapping on a representative component before migrating all call sites in scope. Edit the source of truth and regenerate derived artifacts via the project's build step. Remove deprecated internal definitions once replaced; handle public breaking changes through the project's versioning and deprecation policy rather than silently breaking external consumers.
+3. Compare before and after: verify roles resolve in every supported theme with no cycles or accidental fallbacks, foreground/background contrast meets requirements against the actual rendered surface, and focus, selected, disabled, and error states remain distinct. For density or font-size changes, also check long copy, touch targets, and overflow. Keep one unaffected page as a control.
 
-交付说明改了哪一层、哪些使用处一起变、哪些例外保留及原因。注明实测范围，不把源码推断写成运行时结果。
+In the delivery summary, state which layer changed, which consumers moved together, which exceptions stayed and why, and what was actually verified — never present source inspection as runtime proof.

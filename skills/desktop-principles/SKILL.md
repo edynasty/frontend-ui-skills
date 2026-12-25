@@ -376,7 +376,7 @@ button:focus-visible {
 | Keyboard patterns deep-dive | `references/keyboard-patterns.md` |
 | Multi-window state | `references/multi-window.md` |
 | SwiftUI / UI animations | `../ui-animation/SKILL.md` |
-| macOS SwiftUI / AppKit HIG | `~/.agents/skills/macos-design-guidelines/SKILL.md`（Compose Multiplatform 参考官方 CMP 文档） |
+| macOS SwiftUI / AppKit HIG | `~/.agents/skills/macos-design-guidelines/SKILL.md` (for Compose Multiplatform, refer to the official CMP documentation) |
 
 ---
 

@@ -1,15 +1,17 @@
-# 中文界面文案
+# UI Microcopy
 
-先找产品里已使用的对象名和动作词。同一件事不要在按钮、对话框和结果页换三个叫法。涉及金额、单位、时区、计费、权限时按契约完整表达，不靠缩短文案掩盖后果。
+Start from the object names and action verbs the product already uses. Do not call the same action three different things across buttons, dialogs, and result screens. Express amounts, units, time zones, billing terms, and permissions accurately according to the contract—never trim words in a way that hides consequences.
 
-| 情境 | 写法 | 例子 |
+| Situation | Guideline | Example |
 |---|---|---|
-| 操作 | 动词 + 必要的对象或范围，不用“确定”代替不可逆动作 | 永久删除 3 份草稿 / 只导出本页 |
-| 没有记录 | 告诉用户现在能做什么，不指责用户 | 还没有收货地址 · 添加地址 |
-| 过滤无果 | 保留输入，提供可撤销出口 | 没有符合条件的订单 · 清除筛选 |
-| 输入错误 | 靠近字段给出可执行的修正；别只变红 | 结束日期不能早于 5 月 12 日 |
-| 写入明确失败 | 说清已知事实、保留了什么和下一步 | 保存失败，输入仍在。检查网络后重试 |
-| 写入结果未知 | 避免暗示可安全重提 | 未收到支付结果，请先查看交易记录 |
-| 部分成功 | 给出准确分项和下一步 | 已导入 18 条，2 条格式有误 · 查看这 2 条 |
+| Action | Verb + necessary object or scope; never use generic "OK" for irreversible actions | Delete 3 drafts permanently / Export current page only |
+| Empty collection | State what the user can do next without blaming them | No shipping addresses yet · Add address |
+| Zero filtered matches | Preserve input and offer a one-click reset | No orders match these filters · Clear filters |
+| Input validation | Put an actionable fix near the field instead of turning it red alone | End date cannot be earlier than May 12 |
+| Confirmed write failure | State what happened, what was preserved, and the next step | Save failed; your input is still here. Check your connection and retry |
+| Unknown write outcome | Do not imply it is safe to resubmit | Payment status not received. Check transaction history before retrying |
+| Partial success | Give exact counts and the next step | Imported 18 rows; 2 had formatting errors · View 2 errors |
 
-读屏提示通过状态区域通知一次，不重复播报每次输入。错误关联到字段；重要后果不能只写在悬停提示或短暂通知里。没有证据不要编原因、完成时间、进度或成功。不要展示堆栈、私密内容或服务端原始错误；如需排查，仅展示产品允许的关联编号。
+Announce screen-reader updates once through a live status region rather than announcing every keystroke. Associate errors with their fields, and never put critical consequences exclusively inside hover tooltips or transient toasts. Never fabricate causes, completion times, progress, or success without evidence. Never expose stack traces, sensitive data, or raw server errors; show only product-approved correlation IDs when troubleshooting requires them.
+
+For localized and CJK interfaces, preserve natural word order and script-boundary spacing (avoid hardcoded string concatenation that glues localized fragments together), and leave room for text expansion across languages.

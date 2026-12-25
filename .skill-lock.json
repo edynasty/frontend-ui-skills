@@ -29,15 +29,6 @@
       "sourceUrl": "https://github.com/AThevon/genjutsu.git",
       "updatedAt": "2026-12-17T03:21:10.218Z"
     },
-    "find-skills": {
-      "installedAt": "2026-07-13T01:33:20.770Z",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-07-13T01:33:20.770Z"
-    },
     "macos-design-guidelines": {
       "commit": "38dad6e1e3c7f0c430a87903b3237f52922e0f4c",
       "installedAt": "2026-12-17T03:20:58.800Z",
@@ -57,16 +48,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/yetone/native-feel-skill.git",
       "updatedAt": "2026-12-17T03:20:53.082Z"
-    },
-    "wails": {
-      "commit": "383c2f8916313b7f1260a6d15d92a468e4ecc89e",
-      "installedAt": "2026-12-17T03:21:03.526Z",
-      "skillFolderHash": "c76999d97819a84702fc362fd84cdf3222c45fbc",
-      "skillPath": "wails/SKILL.md",
-      "source": "spf13/go-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/spf13/go-skills.git",
-      "updatedAt": "2026-12-17T03:21:03.526Z"
     }
   },
   "version": 3

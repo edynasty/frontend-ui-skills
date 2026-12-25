@@ -13,7 +13,7 @@ export function scrollPlan() {
   window.__uiLookScroll = (index, y) => {
     if (index < 0) { reset(); delete window.__uiLookScroll; return; }
     const { el } = plan[index];
-    if (!el.isConnected || !el.clientHeight) return { issue: '滚动容器已移除或折叠' };
+    if (!el.isConnected || !el.clientHeight) return { issue: 'Scroll container was removed or collapsed' };
     if (y === 0) {
       reset();
       if (el !== doc) el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
@@ -24,8 +24,8 @@ export function scrollPlan() {
       const r = el.getBoundingClientRect();
       const x = Math.min(innerWidth, r.right), left = Math.max(0, r.left);
       const top = Math.max(0, r.top), bottom = Math.min(innerHeight, r.bottom);
-      if (x <= left || bottom <= top || !el.contains(document.elementFromPoint((x + left) / 2, (top + bottom) / 2))) return { issue: '滚动容器不可见或被遮挡' };
-      if (bottom - top + 1 < el.clientHeight) return { issue: '滚动容器高于可见区域，需分段复核' };
+      if (x <= left || bottom <= top || !el.contains(document.elementFromPoint((x + left) / 2, (top + bottom) / 2))) return { issue: 'Scroll container is not visible or is occluded' };
+      if (bottom - top + 1 < el.clientHeight) return { issue: 'Scroll container is taller than the viewport and needs manual review' };
       height = el.clientHeight;
     }
     return { pos: el.scrollTop, last: Math.max(0, el.scrollHeight - el.clientHeight), step: Math.max(1, Math.floor(height * 0.85)) };
@@ -47,16 +47,16 @@ export async function scanScrollers(run, capture, limit) {
       while (total < limit) {
         const result = await move(i, y);
         if (result.issue) { stats.reason = result.issue; break; }
-        if (result.pos <= prev || result.pos > y + 1) { stats.reason = '滚动停滞或跳过目标位置'; break; }
+        if (result.pos <= prev || result.pos > y + 1) { stats.reason = 'Scrolling stalled or jumped past the target position'; break; }
         await capture(++total);
         stats.frames++;
         const now = await move(i, null);
-        if (now.issue || Math.abs(now.pos - result.pos) > 1) { stats.reason = now.issue ?? '内容滚动位置不稳定'; break; }
+        if (now.issue || Math.abs(now.pos - result.pos) > 1) { stats.reason = now.issue ?? 'Scroll position shifted unexpectedly'; break; }
         if (now.pos >= now.last - 1) { stats.complete = true; break; }
         prev = now.pos;
         y = Math.min(now.last, now.pos + now.step);
       }
-      if (!stats.complete && !stats.reason) stats.reason = `达到 ${limit} 帧上限`;
+      if (!stats.complete && !stats.reason) stats.reason = `Reached frame limit (${limit})`;
     }
   } finally {
     await move(-1, null);

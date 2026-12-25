@@ -1,7 +1,7 @@
 {
   "installedAt": "2026-10-22",
   "updatedAt": "2026-12-25",
-  "note": "Local maintenance overlay; CLI-owned upstream records stay in .skill-lock.json. Never replace customized directories wholesale. Compare base/local/upstream with skills-doctor before merging; retain attribution and rerun behavior checks. localVersion is independent of upstream versions.",
+  "note": "Local maintenance overlay; CLI-owned upstream records stay in .skill-lock.json. Never replace customized directories wholesale. Compare base/local/upstream with scripts/doctor.py before merging; retain attribution and rerun behavior checks. localVersion is independent of upstream versions.",
   "skills": {
     "ui-ux-pro-max": {
       "management": "customized",
@@ -52,14 +52,7 @@
       "localVersion": "1.1.0",
       "management": "local",
       "origin": "authored 2026-12-24; generic cross-project edition summarizing six official design systems",
-      "summary": "unified spacing/grid/breakpoint rules from Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, Ant Design",
-      "license": "MIT"
-    },
-    "go-best-practices": {
-      "management": "customized",
-      "localVersion": "2.1.0",
-      "origin": "local",
-      "localChanges": ["opt-in activity-aware worktree cleanup"],
+      "summary": "Unified spacing/grid/breakpoint rules from Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, Ant Design",
       "license": "MIT"
     },
     "interaction-design": {
@@ -84,24 +77,6 @@
       "management": "local",
       "localVersion": "1.0.0",
       "origin": "locally authored",
-      "license": "MIT"
-    },
-    "api-design": {
-      "management": "local",
-      "localVersion": "1.0.0",
-      "origin": "locally authored",
-      "license": "MIT"
-    },
-    "testing-strategy": {
-      "management": "local",
-      "localVersion": "1.0.0",
-      "origin": "locally authored",
-      "license": "MIT"
-    },
-    "skills-doctor": {
-      "management": "local",
-      "localVersion": "1.0.0",
-      "origin": "local read-only inventory and isolated regression suite",
       "license": "MIT"
     }
   }

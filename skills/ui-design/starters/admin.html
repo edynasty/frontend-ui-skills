@@ -1,41 +1,41 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>概览 · 样例商店</title>
+<title>Overview · Sample Store</title>
 {{head}}
 </head>
 <body class="bg-sidebar">
 
 <aside class="sidebar" id="sidebar">
-  <nav aria-label="主菜单">
+  <nav aria-label="Main menu">
     <header>
       <a href="#overview" class="flex h-10 items-center gap-2 rounded-md px-2 outline-ring">
         <span class="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground"><i data-lucide="store" class="size-4"></i></span>
-        <span class="text-sm font-semibold">样例商店</span>
+        <span class="text-sm font-semibold">Sample Store</span>
       </a>
     </header>
     <section>
       <div role="group" aria-labelledby="g-work">
-        <h3 id="g-work">经营</h3>
+        <h3 id="g-work">Operations</h3>
         <ul>
-          <li><a href="#overview"><i data-lucide="chart-no-axes-column"></i><span>概览</span></a></li>
-          <li><a href="#orders"><i data-lucide="package"></i><span>订单</span><span class="ms-auto text-xs tabular-nums text-sidebar-muted" id="todo-count"></span></a></li>
-          <li><a href="#returns"><i data-lucide="undo-2"></i><span>退款审核</span><span class="ms-auto text-xs tabular-nums text-sidebar-muted" id="returns-count"></span></a></li>
+          <li><a href="#overview"><i data-lucide="chart-no-axes-column"></i><span>Overview</span></a></li>
+          <li><a href="#orders"><i data-lucide="package"></i><span>Orders</span><span class="ms-auto text-xs tabular-nums text-sidebar-muted" id="todo-count"></span></a></li>
+          <li><a href="#returns"><i data-lucide="undo-2"></i><span>Refunds</span><span class="ms-auto text-xs tabular-nums text-sidebar-muted" id="returns-count"></span></a></li>
         </ul>
       </div>
       <div role="group" aria-labelledby="g-shop">
-        <h3 id="g-shop">店铺</h3>
+        <h3 id="g-shop">Store</h3>
         <ul>
-          <li><a href="#settings"><i data-lucide="settings-2"></i><span>发货设置</span></a></li>
+          <li><a href="#settings"><i data-lucide="settings-2"></i><span>Shipping settings</span></a></li>
         </ul>
       </div>
     </section>
     <footer>
       <button type="button" class="flex w-full items-center gap-2 rounded-md p-2 text-left text-sidebar-foreground outline-ring hover:bg-sidebar-accent" id="account" aria-haspopup="menu">
         <i data-lucide="circle-user-round" class="size-5 text-sidebar-muted"></i>
-        <span class="grid flex-1 text-sm leading-tight"><span class="font-medium">叶知秋</span><span class="text-xs text-sidebar-muted">店长</span></span>
+        <span class="grid flex-1 text-sm leading-tight"><span class="font-medium">Alex Morgan</span><span class="text-xs text-sidebar-muted">Store manager</span></span>
         <i data-lucide="chevrons-up-down" class="size-4 text-sidebar-muted"></i>
       </button>
     </footer>
@@ -45,19 +45,19 @@
 <main class="frame-pad min-h-svh md:p-2 md:ps-0">
   <div class="frame min-h-svh bg-background md:min-h-[calc(100svh-1rem)] md:rounded-xl md:border md:shadow-xs">
     <header class="flex h-14 items-center gap-2 border-b px-4 lg:px-6">
-      <button type="button" class="btn -ms-2" data-variant="ghost" data-size="icon" data-menu aria-label="收起或展开菜单"><i data-lucide="panel-left"></i></button>
+      <button type="button" class="btn -ms-2" data-variant="ghost" data-size="icon" data-menu aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button>
       <span class="text-sm font-medium" data-title></span>
-      <button type="button" class="btn ms-auto text-muted-foreground font-normal sm:w-56 sm:justify-start" data-variant="outline" data-command><i data-lucide="search"></i><span class="max-sm:sr-only">搜索</span><kbd class="kbd ms-auto max-sm:hidden">⌘K</kbd></button>
+      <button type="button" class="btn ms-auto text-muted-foreground font-normal sm:w-56 sm:justify-start" data-variant="outline" data-command><i data-lucide="search"></i><span class="max-sm:sr-only">Search</span><kbd class="kbd ms-auto max-sm:hidden">⌘K</kbd></button>
     </header>
 
-    <!-- 概览：先是一排连在一起的指标，再是一张占满宽度的大图，最后是要处理的事 -->
-    <section data-view id="overview" data-name="概览" class="mx-auto flex max-w-7xl flex-col gap-8 p-4 lg:p-6">
+    <!-- Overview: connected metric strip, full-width trend chart, and actionable lists -->
+    <section data-view id="overview" data-name="Overview" class="mx-auto flex max-w-7xl flex-col gap-8 p-4 lg:p-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 class="text-xl font-semibold">早上好，叶知秋</h1>
+          <h1 class="text-xl font-semibold">Good morning, Alex</h1>
           <p class="mt-1 text-sm text-muted-foreground" id="today-line"></p>
         </div>
-        <button type="button" class="btn" onclick="location.hash = 'orders'">去发货</button>
+        <button type="button" class="btn" onclick="location.hash = 'orders'">Ship orders</button>
       </div>
 
       <dl class="grid grid-cols-2 overflow-hidden rounded-xl border lg:grid-cols-4 [&>div]:border-border max-lg:[&>div:nth-child(even)]:border-s max-lg:[&>div:nth-child(n+3)]:border-t lg:[&>div+div]:border-s" id="metrics"></dl>
@@ -65,189 +65,190 @@
       <div>
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-semibold">实付金额</h2>
-            <p class="mt-1 flex items-center gap-4 text-sm text-muted-foreground"><span class="inline-flex items-center gap-2"><span class="h-0.5 w-4 bg-chart-1"></span>本期</span><span class="inline-flex items-center gap-2"><span class="w-4 border-t-2 border-dashed border-muted-foreground/60"></span>上一期</span></p>
+            <h2 class="font-semibold">Net sales</h2>
+            <p class="mt-1 flex items-center gap-4 text-sm text-muted-foreground"><span class="inline-flex items-center gap-2"><span class="h-0.5 w-4 bg-chart-1"></span>Current</span><span class="inline-flex items-center gap-2"><span class="w-4 border-t-2 border-dashed border-muted-foreground/60"></span>Previous</span></p>
           </div>
-          <div class="tabs"><div role="tablist" aria-label="时间范围" id="range">
-            <button type="button" role="tab" aria-selected="false" data-days="7">7 天</button>
-            <button type="button" role="tab" aria-selected="true" data-days="30">30 天</button>
-            <button type="button" role="tab" aria-selected="false" data-days="90">90 天</button>
+          <div class="tabs"><div role="tablist" aria-label="Time range" id="range">
+            <button type="button" role="tab" aria-selected="false" data-days="7">7 days</button>
+            <button type="button" role="tab" aria-selected="true" data-days="30">30 days</button>
+            <button type="button" role="tab" aria-selected="false" data-days="90">90 days</button>
           </div></div>
         </div>
-        <div class="chart-box h-72"><canvas id="sales" role="img" aria-label="每天的实付金额"></canvas></div>
+        <div class="chart-box h-72"><canvas id="sales" role="img" aria-label="Daily net sales"></canvas></div>
       </div>
 
       <div class="grid gap-8 lg:grid-cols-[3fr_2fr]">
         <section>
-          <h2 class="font-semibold"><a class="group inline-flex h-10 items-center gap-1" href="#orders">等你处理<i data-lucide="chevron-right" class="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5"></i></a></h2>
+          <h2 class="font-semibold"><a class="group inline-flex h-10 items-center gap-1" href="#orders">Needs attention<i data-lucide="chevron-right" class="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5"></i></a></h2>
           <ul class="mt-2 divide-y border-y" id="todo"></ul>
         </section>
         <section>
-          <div class="flex h-10 items-center"><h2 class="font-semibold">卖得最多</h2></div>
+          <div class="flex h-10 items-center"><h2 class="font-semibold">Top sellers</h2></div>
           <ol class="mt-2 divide-y border-y" id="best"></ol>
         </section>
       </div>
     </section>
 
-    <!-- 列表：页签、搜索、筛选、表格、批量操作、分页 -->
-    <section data-view id="orders" data-name="订单" hidden class="mx-auto flex max-w-7xl flex-col gap-4 p-4 lg:p-6">
+    <!-- List view: tabs, search, filter, table, bulk actions, pagination -->
+    <section data-view id="orders" data-name="Orders" hidden class="mx-auto flex max-w-7xl flex-col gap-4 p-4 lg:p-6">
       <div class="flex items-center justify-between gap-4">
-        <h1 class="text-xl font-semibold">订单</h1>
-        <button type="button" class="btn" data-variant="outline" id="export"><i data-lucide="download"></i>导出</button>
+        <h1 class="text-xl font-semibold">Orders</h1>
+        <button type="button" class="btn" data-variant="outline" id="export"><i data-lucide="download"></i>Export</button>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <div class="tabs max-sm:w-full max-sm:overflow-x-auto"><div role="tablist" aria-label="订单状态" data-tabs></div></div>
-        <div class="input-group ms-auto max-sm:w-full sm:w-64"><input type="search" data-search placeholder="搜订单号、收件人、商品" aria-label="搜索订单"><span data-align="start" aria-hidden="true"><i data-lucide="search"></i></span></div>
-        <select class="select max-sm:w-full" data-filter="from" aria-label="来源"><option value="">全部来源</option><option>小程序</option><option>网站</option><option>门店</option></select>
+        <div class="tabs max-sm:w-full max-sm:overflow-x-auto"><div role="tablist" aria-label="Order status" data-tabs></div></div>
+        <div class="input-group ms-auto max-sm:w-full sm:w-64"><input type="search" data-search placeholder="Search order ID, customer, item" aria-label="Search orders"><span data-align="start" aria-hidden="true"><i data-lucide="search"></i></span></div>
+        <select class="select max-sm:w-full" data-filter="from" aria-label="Source"><option value="">All sources</option><option>App</option><option>Web</option><option>Store</option></select>
       </div>
       <div class="table-container rounded-lg border" data-grid></div>
       <div class="flex items-center justify-between gap-4" data-pager></div>
       <div class="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-xl border bg-popover p-1.5 shadow-lg" data-bulk hidden></div>
     </section>
 
-    <!-- 逐条处理：左边列表，右边当前这一条。依据（票、照片、聊天）直接摆出来，不藏在文件名后面 -->
-    <section data-view id="returns" data-name="退款审核" hidden class="queue">
+    <!-- Split review queue: list on the left, active record on the right with evidence visible directly -->
+    <section data-view id="returns" data-name="Refunds" hidden class="queue">
       <div>
         <div class="grid gap-3 p-4 pb-2">
-          <div class="flex items-baseline justify-between"><h1 class="text-base font-semibold">等你审核</h1><span class="text-sm text-muted-foreground tabular-nums" data-count></span></div>
-          <div class="input-group"><input type="search" data-search placeholder="搜订单号、姓名" aria-label="搜索退款"><span data-align="start" aria-hidden="true"><i data-lucide="search"></i></span></div>
+          <div class="flex items-baseline justify-between"><h1 class="text-base font-semibold">Waiting for review</h1><span class="text-sm text-muted-foreground tabular-nums" data-count></span></div>
+          <div class="input-group"><input type="search" data-search placeholder="Search order ID or customer" aria-label="Search refunds"><span data-align="start" aria-hidden="true"><i data-lucide="search"></i></span></div>
         </div>
-        <ul data-list aria-label="等待审核的退款"></ul>
+        <ul data-list aria-label="Pending refund requests"></ul>
       </div>
       <div data-item></div>
     </section>
 
-    <!-- 设置：左边说明，右边控件 -->
-    <section data-view id="settings" data-name="发货设置" hidden class="mx-auto max-w-4xl p-4 lg:p-6">
-      <h1 class="text-xl font-semibold">发货设置</h1>
+    <!-- Settings: description on the left, controls on the right -->
+    <section data-view id="settings" data-name="Shipping settings" hidden class="mx-auto max-w-4xl p-4 lg:p-6">
+      <h1 class="text-xl font-semibold">Shipping settings</h1>
       <form id="settings-form" class="mt-6 divide-y border-t">
         <div class="grid gap-4 py-8 md:grid-cols-[1fr_2fr]">
-          <div><h2 class="font-medium">发货地址</h2><p class="mt-1 text-sm text-muted-foreground">印在快递面单上。</p></div>
+          <div><h2 class="font-medium">Origin address</h2><p class="mt-1 text-sm text-muted-foreground">Printed on shipping labels.</p></div>
           <div class="grid gap-5">
             <div class="grid gap-5 sm:grid-cols-2">
-              <div role="group" class="field"><label for="s-name">联系人</label><input id="s-name" type="text" value="叶知秋" required></div>
-              <div role="group" class="field"><label for="s-phone">手机</label><input id="s-phone" type="tel" value="13800006621" pattern="1[0-9]{10}" required></div>
+              <div role="group" class="field"><label for="s-name">Contact</label><input id="s-name" type="text" value="Alex Morgan" required></div>
+              <div role="group" class="field"><label for="s-phone">Phone</label><input id="s-phone" type="tel" value="(503) 555-0194" pattern="[0-9+()\-\s]{7,20}" required></div>
             </div>
-            <div role="group" class="field"><label for="s-addr">地址</label><input id="s-addr" type="text" value="杭州市西湖区转塘街道象山路 352 号" required></div>
+            <div role="group" class="field"><label for="s-addr">Address</label><input id="s-addr" type="text" value="352 Harbor St, Suite 4B, Portland, OR" required></div>
           </div>
         </div>
         <div class="grid gap-4 py-8 md:grid-cols-[1fr_2fr]">
-          <div><h2 class="font-medium">自动处理</h2></div>
+          <div><h2 class="font-medium">Automation</h2></div>
           <div class="grid gap-5">
-            <div class="flex items-center justify-between gap-6"><label for="s-auto" class="grid gap-1 text-sm"><span class="font-medium">付款后自动打印面单</span><span class="text-muted-foreground">门店订单不打印。</span></label><input type="checkbox" role="switch" class="input" id="s-auto" checked></div>
-            <div class="flex items-center justify-between gap-6"><label for="s-late" class="grid gap-1 text-sm"><span class="font-medium">超过 48 小时没发货时提醒我</span><span class="text-muted-foreground">发到手机短信。</span></label><input type="checkbox" role="switch" class="input" id="s-late" checked></div>
+            <div class="flex items-center justify-between gap-6"><label for="s-auto" class="grid gap-1 text-sm"><span class="font-medium">Auto-print labels after payment</span><span class="text-muted-foreground">Skips in-store pickup orders.</span></label><input type="checkbox" role="switch" class="input" id="s-auto" checked></div>
+            <div class="flex items-center justify-between gap-6"><label for="s-late" class="grid gap-1 text-sm"><span class="font-medium">Remind me after 48 hours unshipped</span><span class="text-muted-foreground">Sends an SMS alert.</span></label><input type="checkbox" role="switch" class="input" id="s-late" checked></div>
           </div>
         </div>
-        <div class="flex justify-end gap-2 py-6"><button type="reset" class="btn" data-variant="ghost">还原</button><button type="submit" class="btn">保存设置</button></div>
+        <div class="flex justify-end gap-2 py-6"><button type="reset" class="btn" data-variant="ghost">Reset</button><button type="submit" class="btn">Save changes</button></div>
       </form>
     </section>
   </div>
 </main>
 
-<ol id="toaster" class="toaster" role="list" aria-label="通知"></ol>
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
 
 <script>
 addEventListener('DOMContentLoaded', () => {
-  // ---- 数据：整段换成你的 ----
-  const goods = [['样例陶杯', 128], ['样例茶盘', 268], ['样例盖碗', 218], ['样例滤网', 42], ['样例茶饼', 198], ['样例香插', 88]];
-  const people = ['沈听澜', '林知夏', '周予安', '陈曼青', '赵一舟', '何书宁', '顾清和', '宋知微', '许嘉树', '温言', '江晚照', '陆沉舟', '方晴', '唐未晚'];
+  // ---- Sample data: replace this block with your own ----
+  const goods = [['Sample Ceramic Cup', 24], ['Sample Tea Tray', 48], ['Sample Gaiwan', 38], ['Sample Strainer', 12], ['Sample Tea Cake', 36], ['Sample Incense Holder', 18]];
+  const people = ['Hannah Lin', 'David Chen', 'Maya Patel', 'Ethan Brooks', 'Claire Park', 'Lucas Meyer', 'Nora Adams', 'Owen Reed', 'Grace Kim', 'Sam Rivera', 'Chloe Wu', 'Liam Grant', 'Zoe Foster', 'Ben Ortiz'];
   const orders = Array.from({ length: 46 }, (_, i) => {
     const [item, price] = goods[(i * 5 + 2) % goods.length], n = (i % 3) + 1;
-    const state = i === 3 ? '地址有误' : i < 9 ? '待发货' : i < 21 ? '运输中' : i % 11 === 0 ? '已退款' : '已签收';
+    const state = i === 3 ? 'Address issue' : i < 9 ? 'To ship' : i < 21 ? 'In transit' : i % 11 === 0 ? 'Refunded' : 'Delivered';
     const at = new Date(2026, 11, 24, 10, 26 - i * 97);
-    return { id: `YL-${1046 - i}`, who: people[i % people.length], item, n, paid: price * n, state, from: ['小程序', '网站', '门店'][i % 3], at: at.getTime() };
+    return { id: `SS-${1046 - i}`, who: people[i % people.length], item, n, paid: price * n, state, from: ['App', 'Web', 'Store'][i % 3], at: at.getTime() };
   });
-  const day = (i) => 2600 + Math.round(900 * Math.sin(i / 3.1) + 700 * Math.sin(i / 1.3) + 14 * i + ((i * 7919) % 641));
+  const day = (i) => 1200 + Math.round(420 * Math.sin(i / 3.1) + 310 * Math.sin(i / 1.3) + 7 * i + ((i * 7919) % 311));
   const daily = Array.from({ length: 180 }, (_, i) => day(i));
 
-  const when = (t) => new Date(t).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace('/', '-');
-  const tone = { 地址有误: 'bad', 待发货: 'wait' };
+  const when = (t) => new Date(t).toLocaleString('en-US', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace('/', '-').replace(',', '');
+  const tone = { 'Address issue': 'bad', 'To ship': 'wait' };
   const todo = () => orders.filter((r) => tone[r.state]);
 
-  // ---- 概览 ----
+  // ---- Overview ----
   const overview = () => {
     const wait = todo();
     $('#todo-count').textContent = wait.length || '';
-    $('#today-line').textContent = wait.length ? `有 ${wait.length} 单等着发货，其中 ${wait.filter((r) => r.state === '地址有误').length} 单地址要先核对。` : '今天的单都发完了。';
+    const badCount = wait.filter((r) => r.state === 'Address issue').length;
+    $('#today-line').textContent = wait.length ? `${wait.length} orders ready to ship, ${badCount} with an address to verify.` : 'All orders shipped for today.';
     const last = (n, skip = 0) => daily.slice(daily.length - n - skip, daily.length - skip);
     const sum = (a) => a.reduce((x, y) => x + y, 0);
     const cells = [
-      { name: '近 30 天实付', value: money(sum(last(30)), 0), was: sum(last(30)) / sum(last(30, 30)) - 1, line: last(30) },
-      { name: '订单', value: count(412), was: 0.061, line: last(30, 60) },
-      { name: '客单价', value: money(sum(last(30)) / 412), was: -0.018, line: last(30, 97).reverse() },
-      { name: '退款率', value: '1.9%', was: -0.004, good: 'down', line: last(30, 128).map((v, i) => v - i * 60) },
+      { name: '30-day sales', value: money(sum(last(30)), 0), was: sum(last(30)) / sum(last(30, 30)) - 1, line: last(30) },
+      { name: 'Orders', value: count(412), was: 0.061, line: last(30, 60) },
+      { name: 'Avg. order', value: money(sum(last(30)) / 412), was: -0.018, line: last(30, 97).reverse() },
+      { name: 'Refund rate', value: '1.9%', was: -0.004, good: 'down', line: last(30, 128).map((v, i) => v - i * 28) },
     ];
-    $('#metrics').innerHTML = cells.map((c) => `<div class="p-4 lg:p-5"><dt class="text-sm text-muted-foreground">${c.name}</dt><dd class="mt-1 text-3xl font-semibold tabular-nums">${c.value}</dd><dd class="mt-2 flex items-end justify-between gap-2"><span class="text-xs text-muted-foreground tabular-nums">比上期${c.was < 0 ? '少' : '多'} ${Math.abs(c.was * 100).toFixed(1)}%</span><span class="max-sm:hidden">${spark(c.line)}</span></dd></div>`).join('');
-    $('#todo').innerHTML = wait.slice(0, 5).map((r) => `<li class="flex items-center gap-4 py-3"><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">${r.who}，${r.item} ${r.n} 件</p><p class="mt-0.5 text-xs text-muted-foreground tabular-nums">${r.id}，${when(r.at)} 付款</p></div>${tone[r.state] === 'bad' ? status(r.state, 'bad') : ''}<button type="button" class="btn" data-variant="outline" data-size="sm" data-do="${r.id}">${tone[r.state] === 'bad' ? '核对' : '发货'}</button></li>`).join('') || '<li class="py-10 text-center text-sm text-muted-foreground">没有要处理的订单</li>';
+    $('#metrics').innerHTML = cells.map((c) => `<div class="p-4 lg:p-5"><dt class="text-sm text-muted-foreground">${c.name}</dt><dd class="mt-1 text-3xl font-semibold tabular-nums">${c.value}</dd><dd class="mt-2 flex items-end justify-between gap-2"><span class="text-xs text-muted-foreground tabular-nums">${c.was < 0 ? 'Down' : 'Up'} ${Math.abs(c.was * 100).toFixed(1)}% vs prior</span><span class="max-sm:hidden">${spark(c.line)}</span></dd></div>`).join('');
+    $('#todo').innerHTML = wait.slice(0, 5).map((r) => `<li class="flex items-center gap-4 py-3"><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">${r.who}, ${r.item} × ${r.n}</p><p class="mt-0.5 text-xs text-muted-foreground tabular-nums">${r.id}, paid ${when(r.at)}</p></div>${tone[r.state] === 'bad' ? status(r.state, 'bad') : ''}<button type="button" class="btn" data-variant="outline" data-size="sm" data-do="${r.id}">${tone[r.state] === 'bad' ? 'Review' : 'Ship'}</button></li>`).join('') || '<li class="py-10 text-center text-sm text-muted-foreground">No orders waiting</li>';
     const best = goods.map(([name]) => ({ name, n: orders.filter((r) => r.item === name).reduce((x, r) => x + r.n, 0) })).sort((a, b) => b.n - a.n).slice(0, 5);
-    $('#best').innerHTML = best.map((b) => `<li class="py-3"><div class="flex justify-between text-sm"><span>${b.name}</span><span class="tabular-nums text-muted-foreground">${b.n} 件</span></div><div class="mt-2 h-1 rounded-full bg-muted"><div class="h-1 rounded-full bg-muted-foreground/45" style="width:${(b.n / best[0].n) * 100}%"></div></div></li>`).join('');
+    $('#best').innerHTML = best.map((b) => `<li class="py-3"><div class="flex justify-between text-sm"><span>${b.name}</span><span class="tabular-nums text-muted-foreground">${b.n} sold</span></div><div class="mt-2 h-1 rounded-full bg-muted"><div class="h-1 rounded-full bg-muted-foreground/45" style="width:${(b.n / best[0].n) * 100}%"></div></div></li>`).join('');
   };
   const drawSales = (n) => trend('#sales', {
-    label: 'day', format: (v) => money(v, 0), axis: (v) => (v ? `${v / 1000}k` : '0'),
+    label: 'day', format: (v) => money(v, 0), axis: (v) => (v ? `$${(v / 1000).toFixed(v % 1000 ? 1 : 0)}k` : '$0'),
     data: daily.slice(-n).map((v, i) => { const d = new Date(2026, 11, 24 - n + 1 + i); return { day: `${d.getMonth() + 1}/${d.getDate()}`, now: v, last: daily.at(-2 * n + i) }; }),
-    series: { now: { label: '本期' }, last: { label: '上一期', dash: true } },
+    series: { now: { label: 'Current' }, last: { label: 'Previous', dash: true } },
   });
   $('#range').onclick = (e) => { const b = e.target.closest('[data-days]'); if (!b) return; for (const x of $$('[data-days]')) x.setAttribute('aria-selected', String(x === b)); drawSales(+b.dataset.days); };
 
-  // ---- 订单 ----
+  // ---- Orders ----
   const ship = (list) => {
     const was = list.map((r) => [r, r.state]);
-    for (const r of list) r.state = '运输中';
+    for (const r of list) r.state = 'In transit';
     refresh();
-    toast(`已发货 ${list.length} 单`, { undo: () => { for (const [r, s] of was) r.state = s; refresh(); } });
+    toast(`Shipped ${list.length} ${list.length === 1 ? 'order' : 'orders'}`, { undo: () => { for (const [r, s] of was) r.state = s; refresh(); } });
   };
   const openOrder = (r) => openSheet({
-    title: r.id, note: `${when(r.at)} 在${r.from}付款`,
-    body: `<dl class="divide-y text-sm [&>div]:flex [&>div]:justify-between [&>div]:gap-6 [&>div]:py-3 [&_dt]:text-muted-foreground"><div><dt>状态</dt><dd>${status(r.state, tone[r.state])}</dd></div><div><dt>收件人</dt><dd>${r.who}</dd></div><div><dt>地址</dt><dd class="text-right">${r.state === '地址有误' ? '杭州市西湖区转塘街道（缺门牌号）' : '杭州市西湖区转塘街道象山路 352 号'}</dd></div><div><dt>${r.item}</dt><dd class="tabular-nums">${r.n} 件</dd></div><div><dt>实付</dt><dd class="text-base font-semibold tabular-nums">${money(r.paid)}</dd></div></dl>`,
-    actions: tone[r.state] ? [{ label: '联系收件人', run: () => toast(`已给${r.who}发短信`) }, { label: r.state === '地址有误' ? '地址已核对，发货' : '发货', primary: true, run: () => ship([r]) }] : [{ label: '查看物流', run: () => { toast('最新：已到达杭州转运中心', { category: 'info' }); return false; } }],
+    title: r.id, note: `Paid ${when(r.at)} via ${r.from}`,
+    body: `<dl class="divide-y text-sm [&>div]:flex [&>div]:justify-between [&>div]:gap-6 [&>div]:py-3 [&_dt]:text-muted-foreground"><div><dt>Status</dt><dd>${status(r.state, tone[r.state])}</dd></div><div><dt>Customer</dt><dd>${r.who}</dd></div><div><dt>Address</dt><dd class="text-right">${r.state === 'Address issue' ? '352 Harbor St, Portland, OR (missing suite)' : '352 Harbor St, Suite 4B, Portland, OR'}</dd></div><div><dt>${r.item}</dt><dd class="tabular-nums">Qty ${r.n}</dd></div><div><dt>Total</dt><dd class="text-base font-semibold tabular-nums">${money(r.paid)}</dd></div></dl>`,
+    actions: tone[r.state] ? [{ label: 'Message customer', run: () => toast(`Sent SMS to ${r.who}`) }, { label: r.state === 'Address issue' ? 'Verify and ship' : 'Ship', primary: true, run: () => ship([r]) }] : [{ label: 'Track package', run: () => { toast('Latest scan: arrived at Portland hub', { category: 'info' }); return false; } }],
   });
   const table = dataTable('#orders', {
-    rows: orders, noun: '单', search: ['id', 'who', 'item'], sort: { key: 'at', down: true }, onOpen: openOrder,
-    tabs: [{ key: 'all', label: '全部' }, { key: 'wait', label: '待发货', test: (r) => tone[r.state] }, { key: 'way', label: '运输中', test: (r) => r.state === '运输中' }, { key: 'done', label: '已签收', test: (r) => r.state === '已签收' }],
+    rows: orders, noun: 'orders', search: ['id', 'who', 'item'], sort: { key: 'at', down: true }, onOpen: openOrder,
+    tabs: [{ key: 'all', label: 'All' }, { key: 'wait', label: 'To ship', test: (r) => tone[r.state] }, { key: 'way', label: 'In transit', test: (r) => r.state === 'In transit' }, { key: 'done', label: 'Delivered', test: (r) => r.state === 'Delivered' }],
     columns: [
-      { key: 'id', label: '订单号' }, { key: 'who', label: '收件人' },
-      { key: 'item', label: '商品', wide: true, phone: false, show: (r) => `${r.item}<span class="text-muted-foreground"> × ${r.n}</span>` },
-      { key: 'state', label: '状态', show: (r) => status(r.state, tone[r.state]) },
-      { key: 'from', label: '来源', phone: false }, { key: 'paid', label: '实付', num: true, sort: true, show: (r) => money(r.paid) },
-      { key: 'at', label: '付款时间', phone: false, sort: true, num: true, show: (r) => `<span class="text-muted-foreground">${when(r.at)}</span>` },
+      { key: 'id', label: 'Order' }, { key: 'who', label: 'Customer' },
+      { key: 'item', label: 'Item', wide: true, phone: false, show: (r) => `${r.item}<span class="text-muted-foreground"> × ${r.n}</span>` },
+      { key: 'state', label: 'Status', show: (r) => status(r.state, tone[r.state]) },
+      { key: 'from', label: 'Source', phone: false }, { key: 'paid', label: 'Total', num: true, sort: true, show: (r) => money(r.paid) },
+      { key: 'at', label: 'Paid', phone: false, sort: true, num: true, show: (r) => `<span class="text-muted-foreground">${when(r.at)}</span>` },
     ],
-    menu: (r) => [{ label: '查看', icon: 'eye', run: () => openOrder(r) }, ...(tone[r.state] ? [{ label: '发货', icon: 'truck', run: () => ship([r]) }] : []), { label: '退款', icon: 'undo-2', danger: true, run: async () => { if (await confirmBox({ title: `退款 ${money(r.paid)} 给${r.who}？`, note: '钱会在 1 到 3 天内原路退回，退款后不能撤销。', yes: `退款 ${money(r.paid)}` })) { r.state = '已退款'; refresh(); toast('已退款'); } } }],
-    bulk: [{ label: '发货', run: (list) => { const can = list.filter((r) => r.state === '待发货'); can.length ? ship(can) : toast('选中的订单都已经发过货了', { category: 'info' }); } }],
+    menu: (r) => [{ label: 'View', icon: 'eye', run: () => openOrder(r) }, ...(tone[r.state] ? [{ label: 'Ship', icon: 'truck', run: () => ship([r]) }] : []), { label: 'Refund', icon: 'undo-2', danger: true, run: async () => { if (await confirmBox({ title: `Refund ${money(r.paid)} to ${r.who}?`, note: 'Funds return to the original payment method in 1-3 business days. This cannot be undone.', yes: `Refund ${money(r.paid)}` })) { r.state = 'Refunded'; refresh(); toast('Refund issued'); } } }],
+    bulk: [{ label: 'Ship', run: (list) => { const can = list.filter((r) => r.state === 'To ship'); can.length ? ship(can) : toast('Selected orders have already shipped', { category: 'info' }); } }],
   });
   const refresh = () => { overview(); table.refresh(); };
 
-  // ---- 退款审核 ----
-  const whys = [['收到时边上裂了一道，外箱没有破。', '签收后第 2 天申请，在 7 天内', '这位客户一年内没有退过款'], ['买重复了，还没有拆封。', '签收后第 4 天申请，在 7 天内', '客户愿意自己付退回的运费'], ['颜色和图片差得有点多。', '签收后第 9 天申请，超过 7 天', '这位客户一年内退过 1 次']];
-  const returns = orders.filter((r) => r.state === '已签收').slice(0, 8).map((r, i) => ({ ...r, state: '待审核', why: whys[i % 3], late: i % 3 === 2 }));
-  const settle = (r, state, text) => { r.state = state; mark(); return { text, undo: () => { r.state = '待审核'; mark(); } }; };
-  const mark = () => { $('#returns-count').textContent = returns.filter((r) => r.state === '待审核').length || ''; };
+  // ---- Refund queue ----
+  const whys = [['Arrived with a chipped rim; outer box looked intact.', 'Requested 2 days after delivery (within 7-day window)', 'No prior refunds in the last 12 months'], ['Ordered twice by mistake; still sealed.', 'Requested 4 days after delivery (within 7-day window)', 'Customer agreed to cover return shipping'], ['Color differs from the product photo.', 'Requested 9 days after delivery (past 7-day window)', '1 prior refund in the last 12 months']];
+  const returns = orders.filter((r) => r.state === 'Delivered').slice(0, 8).map((r, i) => ({ ...r, state: 'Pending review', why: whys[i % 3], late: i % 3 === 2 }));
+  const settle = (r, state, text) => { r.state = state; mark(); return { text, undo: () => { r.state = 'Pending review'; mark(); } }; };
+  const mark = () => { $('#returns-count').textContent = returns.filter((r) => r.state === 'Pending review').length || ''; };
   mark();
   queue('#returns', {
-    rows: returns, noun: '单', search: ['id', 'who'], open: (r) => r.state === '待审核', done: '退款都审核完了',
-    line: (r) => ({ title: r.who, side: money(r.paid), note: `${r.item} × ${r.n}`, warn: r.late && '超过 7 天' }),
-    detail: (r) => `<div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2"><div><h2 class="text-xl font-semibold">${r.who}要退${r.item}</h2><p class="mt-1 text-sm text-muted-foreground tabular-nums">${r.id}，${when(r.at)} 在${r.from}付款</p></div><p class="text-3xl font-semibold tabular-nums">${money(r.paid)}</p></div>
+    rows: returns, noun: 'requests', search: ['id', 'who'], open: (r) => r.state === 'Pending review', done: 'All refunds reviewed',
+    line: (r) => ({ title: r.who, side: money(r.paid), note: `${r.item} × ${r.n}`, warn: r.late && 'Past 7 days' }),
+    detail: (r) => `<div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2"><div><h2 class="text-xl font-semibold">${r.who} requested a refund for ${r.item}</h2><p class="mt-1 text-sm text-muted-foreground tabular-nums">${r.id}, paid ${when(r.at)} via ${r.from}</p></div><p class="text-3xl font-semibold tabular-nums">${money(r.paid)}</p></div>
       <div class="mt-8 grid gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <div class="grid content-start gap-8 text-sm"><section><h3 class="font-medium">客户说</h3><p class="mt-2 text-base leading-relaxed">${r.why[0]}</p></section>
-          <section><h3 class="font-medium">核对</h3><ul class="mt-2 divide-y">${r.why.slice(1).map((w, i) => { const bad = r.late && !i; return `<li class="flex items-center gap-3 py-3 ${bad ? 'text-destructive' : ''}">${icon(bad ? 'circle-alert' : 'check', `size-4 shrink-0 ${bad ? '' : 'text-muted-foreground'}`)}${w}</li>`; }).join('')}</ul></section></div>
-        ${bill({ title: '购物小票', no: r.id, from: '样例商店', date: when(r.at), rows: [[`${r.item} × ${r.n}`, r.paid]], total: r.paid, warn: r.late && '已经过了无理由退货的时间' })}
+        <div class="grid content-start gap-8 text-sm"><section><h3 class="font-medium">Customer note</h3><p class="mt-2 text-base leading-relaxed">${r.why[0]}</p></section>
+          <section><h3 class="font-medium">Checks</h3><ul class="mt-2 divide-y">${r.why.slice(1).map((w, i) => { const bad = r.late && !i; return `<li class="flex items-center gap-3 py-3 ${bad ? 'text-destructive' : ''}">${icon(bad ? 'circle-alert' : 'check', `size-4 shrink-0 ${bad ? '' : 'text-muted-foreground'}`)}${w}</li>`; }).join('')}</ul></section></div>
+        ${bill({ title: 'Receipt', no: r.id, from: 'Sample Store', date: when(r.at), rows: [[`${r.item} × ${r.n}`, r.paid]], total: r.paid, warn: r.late && 'Past the no-questions return window' })}
       </div>`,
     actions: [
-      { label: '驳回', run: async (r) => { const why = await askReason({ title: `驳回${r.who}的退款？`, note: '原因会发给客户。', options: ['超过 7 天', '商品已经使用', '照片看不出问题'], yes: '驳回退款' }); return why && settle(r, '已驳回', `已驳回${r.who}的退款`); } },
-      { label: (r) => `退款 ${money(r.paid)}`, primary: true, run: (r) => settle(r, '已退款', `已退款 ${money(r.paid)} 给${r.who}`) },
+      { label: 'Reject', run: async (r) => { const why = await askReason({ title: `Reject ${r.who}'s refund?`, note: 'This reason will be sent to the customer.', options: ['Past 7-day window', 'Item shows signs of use', 'Photos do not show defect'], yes: 'Reject refund' }); return why && settle(r, 'Rejected', `Rejected ${r.who}'s refund`); } },
+      { label: (r) => `Refund ${money(r.paid)}`, primary: true, run: (r) => settle(r, 'Refunded', `Refunded ${money(r.paid)} to ${r.who}`) },
     ],
   });
 
-  $('#todo').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const r = orders.find((x) => x.id === b.dataset.do); r.state === '地址有误' ? openOrder(r) : ship([r]); };
+  $('#todo').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const r = orders.find((x) => x.id === b.dataset.do); r.state === 'Address issue' ? openOrder(r) : ship([r]); };
   $('#export').onclick = () => {
-    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\ufeff' + [['订单号', '收件人', '商品', '件数', '实付', '状态'], ...table.found().map((r) => [r.id, r.who, r.item, r.n, r.paid, r.state])].map((l) => l.join(',')).join('\n')], { type: 'text/csv' })), download: '订单.csv' });
-    link.click(); toast(`已导出 ${table.found().length} 单`);
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\ufeff' + [['Order', 'Customer', 'Item', 'Qty', 'Total', 'Status'], ...table.found().map((r) => [r.id, r.who, r.item, r.n, r.paid, r.state])].map((l) => l.join(',')).join('\n')], { type: 'text/csv' })), download: 'orders.csv' });
+    link.click(); toast(`Exported ${table.found().length} orders`);
   };
-  $('#account').onclick = (e) => openMenu(e.currentTarget, [{ label: '切换深色', icon: 'moon', run: () => { document.documentElement.classList.toggle('dark'); drawSales(+$('#range [aria-selected="true"]').dataset.days); } }, { label: '退出登录', icon: 'log-out', run: () => toast('已退出登录', { category: 'info' }) }]);
-  $('#settings-form').onsubmit = (e) => { e.preventDefault(); toast('设置已保存'); };
+  $('#account').onclick = (e) => openMenu(e.currentTarget, [{ label: 'Toggle dark mode', icon: 'moon', run: () => { document.documentElement.classList.toggle('dark'); drawSales(+$('#range [aria-selected="true"]').dataset.days); } }, { label: 'Sign out', icon: 'log-out', run: () => toast('Signed out', { category: 'info' }) }]);
+  $('#settings-form').onsubmit = (e) => { e.preventDefault(); toast('Settings saved'); };
 
   overview();
   drawSales(30);
-  command([{ label: '导出订单', icon: 'download', run: () => $('#export').click() }]);
+  command([{ label: 'Export orders', icon: 'download', run: () => $('#export').click() }]);
   views((id) => { if (id === 'overview') drawSales(+$('#range [aria-selected="true"]').dataset.days); });
 });
 </script>

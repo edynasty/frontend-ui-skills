@@ -1,10 +1,10 @@
-/* 玻璃材质。后面要有照片或会滚动的内容，纯色背景上看不出是玻璃。
-   .frost        毛玻璃，放内容：面板、侧栏、弹窗。磨砂把后面打散，字看得清
-   [data-liquid] 液态玻璃，放控件：浮着的导航、按钮、播放条。边缘会弯折后面的画面，由 liquid-glass.js 加上
-   玻璃里面不再放玻璃，里面的分组用细线或 --on-glass 底色。 */
+/* Glass materials. Place over a photo or scrolling content; glass does not read on a flat solid background.
+   .frost        Frosted glass for content: panels, sidebars, dialogs. Heavy blur keeps text sharp and readable.
+   [data-liquid] Liquid glass for controls: floating nav, buttons, playback bars. Edges refract content behind them via liquid-glass.js.
+   Do not nest glass inside glass; group inner elements with hairlines or --on-glass fills. */
 :root {
   --glass: 255 255 255; --glass-ink: #1d1d1f; --glass-ink-2: #45454b; --glass-line: rgb(0 0 0 / 0.1); --on-glass: rgb(0 0 0 / 0.055);
-  /* 光从左上来：左上和右下的边亮，另外两角暗 */
+  /* Top-left key light: bright top-left and bottom-right rims, softer opposite corners */
   --glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.35), inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.95), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.7);
   --glass-drop: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 12px 40px -8px rgb(0 0 0 / 0.28);
 }
@@ -16,19 +16,19 @@
 .frost { background: rgb(var(--glass) / var(--frost, 0.74)); color: var(--glass-ink); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); box-shadow: var(--glass-rim), var(--glass-drop); }
 [data-liquid] { background: rgb(var(--glass) / var(--tint, 0.46)); color: var(--glass-ink); box-shadow: var(--glass-rim), var(--glass-drop); }
 [data-liquid="clear"] { --tint: 0.2; --glass: 0 0 0; --glass-ink: #fff; --glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.16), inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.75), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.5), inset 0 0 14px rgb(255 255 255 / 0.1); }
-/* 主按钮：把主色染进玻璃，一屏只有一个 */
+/* Primary button: tinted with the accent color; limit to one per screen */
 [data-liquid="tint"] { background: color-mix(in srgb, var(--primary, var(--accent)) 86%, transparent); color: var(--primary-foreground, #fff); }
 
-/* ---- 下面让 admin、phone、blank 三个起点变成玻璃 ---- */
+/* ---- Adapts admin, phone, and blank starters to the glass shell ---- */
 body[data-shell="glass"] { background: none; }
 body[data-shell="glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(wallpaper.jpg) center / cover; }
 .dark body[data-shell="glass"]::before { filter: brightness(0.62); }
 [data-shell="glass"] :is([data-popover], .command, dialog.sheet > div, dialog.alert-dialog > *) { background: rgb(var(--glass) / 0.84); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); border-color: var(--glass-line); }
 [data-shell="glass"] .toaster .toast { background: rgb(var(--glass) / 0.94); }
 
-/* 后台：侧栏是一块浮着的玻璃，内容是一块更厚的玻璃 */
+/* Admin: sidebar is a floating glass sheet; main frame is thicker frosted glass */
 [data-shell="glass"] .frame { position: relative; z-index: 0; border: 0; border-radius: 1.25rem; background: none; box-shadow: none; }
-/* 磨砂放在 ::before 上，这样里面的浮条和手机全屏层仍然按屏幕定位 */
+/* Put backdrop-filter on ::before so inner floating bars and mobile fullscreen overlays still anchor to the viewport */
 [data-shell="glass"] .frame::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(var(--glass) / 0.84); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); box-shadow: var(--glass-rim), var(--glass-drop); }
 [data-shell="glass"] .sidebar > nav { background: rgb(var(--glass) / 0.72); -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8); box-shadow: var(--glass-rim), var(--glass-drop); }
 [data-shell="glass"] .queue { overflow: hidden; border-radius: 0 0 1.25rem 1.25rem; }
@@ -45,7 +45,7 @@ body[data-shell="glass"]::before { content: ""; position: fixed; inset: 0; z-ind
   [data-shell="glass"] .queue { overflow: visible; }
 }
 
-/* 手机应用：整屏是照片，内容放在一块厚玻璃上，底部页签浮在内容上面 */
+/* Mobile app: photo fills the viewport, content sits on thick glass, and the bottom tabbar floats above content */
 [data-shell="glass"] .app { z-index: 0; background: none; }
 [data-shell="glass"] .app::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(var(--glass) / 0.74); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); }
 [data-shell="glass"] .tabbar > div { background: rgb(var(--glass) / 0.62); box-shadow: var(--glass-rim), var(--glass-drop); }
@@ -56,10 +56,10 @@ body[data-shell="glass"]::before { content: ""; position: fixed; inset: 0; z-ind
   [data-shell="glass"] .app { height: calc(100svh - 4rem); margin-top: 2rem; border-radius: 2.25rem; box-shadow: var(--glass-rim), var(--glass-drop); }
 }
 [data-shell="glass"] .sidebar > nav[data-liquid] { background: rgb(var(--glass) / 0.64); }
-/* 半透明的灰字在玻璃上看不清，换成实色 */
+/* Semi-transparent gray text disappears on glass; use a solid muted tone instead */
 [data-shell="glass"] .sidebar > nav h3 { color: var(--sidebar-muted); }
 
-/* 系统里关了透明，或打开了高对比度：全部换成实色 */
+/* System reduced transparency or high contrast: fall back to solid fills */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .frost, [data-liquid]:not([data-liquid="tint"]) { background: rgb(var(--glass)); }
   .frost, [data-liquid] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

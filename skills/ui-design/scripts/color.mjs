@@ -21,14 +21,14 @@ export function cliche(bg, accent) {
   if (!bg || !accent) return '';
   const b = tone(bg), a = tone(accent);
   const beige = b.l > 0.86 && b.d > 0.02 && b.d < 0.17 && b.h >= 24 && b.h <= 72;
-  if (beige && a.d > 0.2 && (a.h <= 42 || a.h >= 345)) return `米色底 ${bg} 配陶土或砖红 ${accent}，这是最常见的 AI 配色，换掉底色`;
-  if (beige && a.h >= 80 && a.h <= 185 && a.l < 0.45) return `米色底 ${bg} 配深绿 ${accent}，这是常见的 AI 配色，换掉底色`;
-  if (b.l < 0.1 && b.d < 0.07 && a.s > 0.65 && a.l > 0.4 && a.h >= 55 && a.h <= 190) return `近黑底 ${bg} 配荧光色 ${accent}，这是常见的 AI 配色，底色换成有明显色相的深色`;
-  if (a.h >= 235 && a.h <= 275 && a.s > 0.5 && a.l > 0.5 && b.l > 0.9) return `浅灰底配靛紫 ${accent}，这是常见的 AI 配色`;
+  if (beige && a.d > 0.2 && (a.h <= 42 || a.h >= 345)) return `Beige background ${bg} paired with terracotta/brick ${accent} is an overused AI palette; change the background.`;
+  if (beige && a.h >= 80 && a.h <= 185 && a.l < 0.45) return `Beige background ${bg} paired with deep green ${accent} is a common AI palette; change the background.`;
+  if (b.l < 0.1 && b.d < 0.07 && a.s > 0.65 && a.l > 0.4 && a.h >= 55 && a.h <= 190) return `Near-black background ${bg} paired with neon ${accent} is a common AI palette; shift the background toward a tinted dark hue.`;
+  if (a.h >= 235 && a.h <= 275 && a.s > 0.5 && a.l > 0.5 && b.l > 0.9) return `Light gray background paired with indigo-violet ${accent} is a common AI palette.`;
   return '';
 }
 
-// ---- OKLCH：只改明暗，不改色相 ----
+// ---- OKLCH: adjust lightness while preserving hue ----
 const lin = (n) => (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4);
 const gam = (n) => (n <= 0.0031308 ? n * 12.92 : 1.055 * n ** (1 / 2.4) - 0.055);
 const oklch = (hex) => {
@@ -45,7 +45,7 @@ const toHex = (L, c, h) => {
     if (c <= 0.004 || out.every((n) => n > -0.001 && n < 1.001)) return '#' + out.map((n) => Math.round(gam(Math.min(1, Math.max(0, n))) * 255).toString(16).padStart(2, '0')).join('');
   }
 };
-// 从原色往亮或往暗走，停在第一个达到对比度的地方
+// Walk lighter or darker from the base color until the contrast threshold is met.
 const shift = (hex, step, against, min) => {
   const { l, c, h } = oklch(hex);
   for (let L = Math.min(0.99, Math.max(0.01, l)); L >= 0.01 && L <= 0.99; L += step) {
@@ -54,7 +54,7 @@ const shift = (hex, step, against, min) => {
   }
   return step > 0 ? '#ffffff' : '#000000';
 };
-/** 一个颜色变成一套主色：浅色模式的按钮、深色模式的按钮、深色模式里图表和文字用的亮色 */
+/** Derive an accent palette from one hex: light-mode button, dark-mode button, dark-mode text/chart color. */
 export const accentFrom = (hex) => {
   const light = contrast(hex, '#ffffff') >= 4.5 ? hex : shift(hex, -0.005, '#ffffff', 4.5);
   const page = '#191919';
@@ -63,37 +63,37 @@ export const accentFrom = (hex) => {
   return { light, dark, 'dark-on': darkOn, line: shift(hex, 0.005, page, 6) };
 };
 
-// ---- 中国色：526 个传统颜色，用的时候现查 ----
+// ---- Traditional colors from zhongguose.com (526 entries, fetched on demand) ----
 export const chinese = async () => {
   const res = await fetch('https://zhongguose.com/colors.json', { signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`zhongguose.com 返回 ${res.status}`);
+  if (!res.ok) throw new Error(`zhongguose.com returned HTTP ${res.status}`);
   return (await res.json()).map(({ name, hex, pinyin }) => ({ name, hex, pinyin, ...oklch(hex) }));
 };
-export const credit = '色值来自中国色 zhongguose.com。个人非商用免费，要在页面上写“数据来自中国色”；公司和商业项目要先买授权：https://zhongguose.com/ai/color-license-hub';
-const families = { 红: [353, 42], 橙: [40, 65], 棕: [40, 75], 黄: [75, 105], 绿: [105, 175], 青: [175, 235], 蓝: [235, 275], 紫: [275, 353], 粉: [325, 48] };
+export const credit = 'Color values from zhongguose.com. Free for personal non-commercial use with attribution ("Color data from zhongguose.com"); commercial projects require a license: https://zhongguose.com/ai/color-license-hub';
+const families = { red: [353, 42], orange: [40, 65], brown: [40, 75], yellow: [75, 105], green: [105, 175], cyan: [175, 235], blue: [235, 275], purple: [275, 353], pink: [325, 48] };
 const inHue = (h, [lo, hi]) => (lo <= hi ? h >= lo && h < hi : h >= lo || h < hi);
 const use = (c) => {
-  if (c.l >= 0.94 && c.c < 0.04) return '页面底色';
-  if (contrast(c.hex, '#ffffff') >= 4.5) return c.c >= 0.05 ? '按钮、标题、大色块，配白字' : '正文或深色底';
-  return contrast(c.hex, '#1c1c1c') >= 7 ? '大色块，配黑字' : '插图、图表，上面不放字';
+  if (c.l >= 0.94 && c.c < 0.04) return 'Background / surface';
+  if (contrast(c.hex, '#ffffff') >= 4.5) return c.c >= 0.05 ? 'Buttons, headings, and large blocks (white text)' : 'Body text or dark background';
+  return contrast(c.hex, '#1c1c1c') >= 7 ? 'Large blocks (dark text)' : 'Illustrations and charts (no text overlay)';
 };
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const key = process.argv[2];
   if (!key) {
-    console.log(`用法: node color.mjs <${Object.keys(families).join('|')}|底色|名字或拼音>\n列出中国传统颜色、色值，和它适合放在哪里。看中的名字直接给 start.mjs：--accent=玉鈫蓝`);
+    console.log(`Usage: node color.mjs <${Object.keys(families).join('|')}|surface|name-or-pinyin>\nLists traditional colors from zhongguose.com, their hex values, and recommended usage. Pass any name or pinyin to start.mjs via --accent=<value>.`);
     process.exit(0);
   }
   const all = await chinese(), range = families[key];
-  const hit = key === '底色' ? all.filter((c) => use(c) === '页面底色')
-    : key === '粉' ? all.filter((c) => c.c >= 0.03 && c.c < 0.18 && c.l >= 0.68 && inHue(c.h, families.粉))
-    : key === '红' ? all.filter((c) => c.c >= 0.05 && (inHue(c.h, families.红) || (c.h >= 42 && c.h < 50 && c.name.includes('红'))) && !(c.l >= 0.74 && c.c < 0.14))
-    : range ? all.filter((c) => c.c >= 0.04 && inHue(c.h, range) && (key !== '棕' || c.l < 0.6) && (key !== '橙' || c.l >= 0.6))
-      : all.filter((c) => c.name.includes(key) || c.pinyin.includes(key.toLowerCase()));
-  if (!hit.length) { console.error(`没有找到：${key}`); process.exit(1); }
+  const hit = key === 'surface' ? all.filter((c) => use(c) === 'Background / surface')
+    : key === 'pink' ? all.filter((c) => c.c >= 0.03 && c.c < 0.18 && c.l >= 0.68 && inHue(c.h, families.pink))
+    : key === 'red' ? all.filter((c) => c.c >= 0.05 && (inHue(c.h, families.red) || (c.h >= 42 && c.h < 50 && c.name.includes('\u7ea2'))) && !(c.l >= 0.74 && c.c < 0.14))
+    : range ? all.filter((c) => c.c >= 0.04 && inHue(c.h, range) && (key !== 'brown' || c.l < 0.6) && (key !== 'orange' || c.l >= 0.6))
+      : all.filter((c) => c.name.includes(key) || c.pinyin.toLowerCase().includes(key.toLowerCase()));
+  if (!hit.length) { console.error(`No matching color found: ${key}`); process.exit(1); }
   for (const [place, list] of Object.entries(Object.groupBy(hit, use))) {
     console.log(`\n${place}`);
-    for (const c of list.sort((a, b) => b.c - a.c).slice(0, 12)) console.log(`  ${c.hex}  ${c.name}`);
+    for (const c of list.sort((a, b) => b.c - a.c).slice(0, 12)) console.log(`  ${c.hex}  ${c.name} (${c.pinyin})`);
   }
   console.log(`\n${credit}`);
 }

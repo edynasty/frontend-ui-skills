@@ -1,12 +1,12 @@
-# Microsoft Fluent 2：4px 间距体系
+# Microsoft Fluent 2: 4px Spacing System
 
-适用：间距命名、紧凑型生产力界面、圆角与描边、动效时长与曲线。
+Use for: spacing token naming, compact productivity interfaces, border radius and stroke widths, and motion durations and curves.
 
-## 基准与全局尺寸阶梯
+## Base Unit and Global Size Scale
 
-Fluent 2 以 **4px** 为基准单位，另提供 2px、6px、10px 等微调值。全局尺寸 Token（`size*`）：
+Fluent 2 uses a **4px** base unit and adds nudge values such as 2px, 6px, and 10px. Global size tokens (`size*`):
 
-| Token | 值 | Token | 值 |
+| Token | Value | Token | Value |
 |---|---|---|---|
 | sizeNone | 0 | size200 | 20 |
 | size20 | 2 | size240 | 24 |
@@ -18,34 +18,34 @@ Fluent 2 以 **4px** 为基准单位，另提供 2px、6px、10px 等微调值�
 | size160 | 16 | size520 | 52 |
 |  |  | size560 | 56 |
 
-## 语义间距 Token
+## Semantic Spacing Tokens
 
-水平与垂直分开命名（`spacingHorizontal*` / `spacingVertical*`），取值相同：
+Horizontal and vertical tokens are named separately (`spacingHorizontal*` / `spacingVertical*`) with identical values:
 
-| 后缀 | 值 | 典型用途 |
+| Suffix | Value | Typical Usage |
 |---|---|---|
 | None | 0 | — |
-| XXS | 2 | 极小的间隙、焦点环偏移 |
-| XS | 4 | 图标与文字、紧凑行内间距 |
-| SNudge | 6 | 视觉对齐微调 |
-| S | 8 | 小控件内边距、相关元素间距 |
-| MNudge | 10 | 视觉对齐微调 |
-| M | 12 | 控件内边距、表单元素间距 |
-| L | 16 | 卡片内边距、组间距 |
-| XL | 20 | 较大的组间距 |
-| XXL | 24 | 区块内边距 |
-| XXXL | 32 | 区块之间 |
+| XXS | 2 | Tiny gaps, focus-ring offset |
+| XS | 4 | Icon-to-text, tight inline spacing |
+| SNudge | 6 | Optical alignment nudge |
+| S | 8 | Small-control padding, spacing between related elements |
+| MNudge | 10 | Optical alignment nudge |
+| M | 12 | Control padding, spacing between form elements |
+| L | 16 | Card padding, group spacing |
+| XL | 20 | Larger group spacing |
+| XXL | 24 | Section padding |
+| XXXL | 32 | Between sections |
 
-规则：先选语义 Token，再看数值；Nudge 值只用于抵消图标或字形的视觉偏差。
+Rule: choose the semantic token first, then inspect its numeric value; reserve Nudge values for compensating optical imbalance in icons or glyphs.
 
-## 布局与断点
+## Layout and Breakpoints
 
-- 栅格由列、栏间距和边距组成，三者都是 4 的倍数，并随窗口变宽而增大。
-- Fluent UI Web 响应式断点（待复核，Fluent 2 文档以设备类别描述）：small `320–479`、medium `480–639`、large `640–1023`、x-large `1024–1365`、xx-large `1366–1919`、xxx-large `≥ 1920`。推荐统一采用 Material 3 断点，此表只用于对照。
+- Grids consist of columns, gutters, and margins—all multiples of 4 that grow as the window widens.
+- Fluent UI Web responsive breakpoints (to verify; Fluent 2 docs describe device classes): small `320–479`, medium `480–639`, large `640–1023`, x-large `1024–1365`, xx-large `1366–1919`, xxx-large `≥ 1920`. Standardize on Material 3 breakpoints; keep this table for reference only.
 
-## 圆角与描边
+## Border Radius and Strokes
 
-| 圆角 Token | 值 | 描边 Token | 值 |
+| Radius Token | Value | Stroke Token | Value |
 |---|---|---|---|
 | borderRadiusNone | 0 | strokeWidthThin | 1 |
 | borderRadiusSmall | 2 | strokeWidthThick | 2 |
@@ -54,13 +54,13 @@ Fluent 2 以 **4px** 为基准单位，另提供 2px、6px、10px 等微调值�
 | borderRadiusXLarge | 8 |  |  |
 | borderRadiusCircular | 10000px |  |  |
 
-## 控件尺寸
+## Control Sizes
 
-按钮与输入框：small `24px`、medium `32px`（默认）、large `40px`。
+Buttons and inputs: small `24px`, medium `32px` (default), large `40px`.
 
-## 动效 Token
+## Motion Tokens
 
-| 时长 Token | 值 | 曲线 Token | 值 |
+| Duration Token | Value | Curve Token | Value |
 |---|---|---|---|
 | durationUltraFast | 50ms | curveDecelerateMid | `cubic-bezier(0, 0, 0, 1)` |
 | durationFaster | 100ms | curveDecelerateMax | `cubic-bezier(0.1, 0.9, 0.2, 1)` |
@@ -71,9 +71,9 @@ Fluent 2 以 **4px** 为基准单位，另提供 2px、6px、10px 等微调值�
 | durationSlower | 400ms | curveLinear | `linear` |
 | durationUltraSlow | 500ms |  |  |
 
-进场用 Decelerate，退场用 Accelerate，在屏幕内移动用 EasyEase。
+Use Decelerate for entrances, Accelerate for exits, and EasyEase for on-screen movement.
 
-## 落到项目
+## Applying to Projects
 
-- 间距值与 SKILL.md 的统一阶梯一致；Fluent 的 `10px`（MNudge）只作视觉微调，不作常规间距。
-- VXE、Element Plus、Ant Design 等组件库控件默认高度多为 32px，与 Fluent medium 一致；紧凑模式 24px。
+- Spacing values match the unified scale in `SKILL.md`; treat Fluent's `10px` (MNudge) strictly as an optical nudge, not a standard spacing step.
+- Most component libraries such as VXE, Element Plus, and Ant Design default to 32px control heights, matching Fluent medium; compact mode uses 24px.

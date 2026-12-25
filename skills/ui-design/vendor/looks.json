@@ -1,6 +1,6 @@
 {
-  "简约": {
-    "note": "黑白灰，黑色主按钮，像 Vercel、Linear 浅色版。内部工具和 SaaS 的稳妥选择",
+  "minimal": {
+    "note": "Black, white, and gray with a black primary button, similar to light-mode Vercel or Linear. A safe default for internal tools and SaaS.",
     "style": "nova",
     "gray": "gray",
     "shell": "inset",
@@ -13,8 +13,8 @@
       "primary-foreground": "#191919"
     }
   },
-  "苹果": {
-    "note": "白底、浅灰侧栏、系统蓝、圆润的控件，像 macOS 和 iCloud 网页版",
+  "apple": {
+    "note": "White surface, light gray sidebar, system blue, and pill-rounded controls, inspired by macOS and iCloud on the web.",
     "style": "luma",
     "gray": "gray",
     "radius": "0.75rem",
@@ -53,8 +53,8 @@
       "destructive": "#ff6961"
     }
   },
-  "通用": {
-    "note": "白底、蓝色主按钮、侧栏贴边，企业软件最熟悉的样子",
+  "neutral": {
+    "note": "White canvas, indigo-blue primary button, and flush sidebar — the most familiar layout for enterprise software.",
     "line": true,
     "style": "vega",
     "gray": "slate",
@@ -62,8 +62,8 @@
     "control-r": "0.375rem",
     "shell": "flush"
   },
-  "柔和": {
-    "note": "暖灰底、橙红主色、大圆角、间距宽松，适合面向普通人的产品",
+  "soft": {
+    "note": "Warm gray background, tomato-orange accent, large radii, and generous spacing for consumer-facing products.",
     "style": "maia",
     "gray": "sand",
     "accent": "tomato",
@@ -79,8 +79,8 @@
       "sidebar-border": "#e9e8e6"
     }
   },
-  "紧凑": {
-    "note": "深色、字小行密、面板贴边，一屏放很多数据，适合监控、交易、运维",
+  "compact": {
+    "note": "Dark mode, smaller type, tight rows, and flush panels to fit dense data for monitoring, trading, and ops.",
     "style": "mira",
     "gray": "slate",
     "accent": "blue",
@@ -96,8 +96,8 @@
       "chart-1": "#70b8ff"
     }
   },
-  "直角": {
-    "note": "白底、直角、细线、等宽数字、橙色主色，适合技术类产品和开发者工具",
+  "sharp": {
+    "note": "White canvas, square corners, crisp hairlines, monospace numerals, and orange accent for technical products and developer tools.",
     "line": true,
     "style": "lyra",
     "gray": "gray",
@@ -113,8 +113,8 @@
       "sidebar-border": "#d9d9d9"
     }
   },
-  "杂志": {
-    "note": "宋体标题、直角、墨绿主色、留白大，适合品牌、出版、展览、酒店的后台",
+  "editorial": {
+    "note": "Serif headings, square corners, deep forest-green accent, and generous whitespace for brand, publishing, gallery, or hospitality dashboards.",
     "line": true,
     "style": "sera",
     "gray": "sage",
@@ -136,8 +136,8 @@
       "primary-foreground": "#14211b"
     }
   },
-  "雾蓝": {
-    "note": "浅雾蓝侧栏、青蓝主色、圆润，适合医疗、教育、公共服务",
+  "mist-blue": {
+    "note": "Mist-blue sidebar, teal-blue primary, and gentle rounding suited for healthcare, education, and public services.",
     "style": "rhea",
     "gray": "slate",
     "control-r": "0.625rem",
@@ -160,8 +160,8 @@
       "primary-foreground": "#0d2b33"
     }
   },
-  "毛玻璃": {
-    "note": "照片做底，内容放在磨砂玻璃上，像 macOS 的窗口。个人工具、媒体、天气、家居、展示用的后台",
+  "frosted-glass": {
+    "note": "Photo wallpaper with frosted-glass surfaces inspired by macOS windows, for personal tools, media, weather, home, and showcase dashboards.",
     "style": "luma",
     "gray": "gray",
     "radius": "0.75rem",
@@ -207,8 +207,8 @@
     },
     "wallpaper": "dunes"
   },
-  "液态玻璃": {
-    "note": "在毛玻璃上，侧栏或底部页签换成会弯折光线的玻璃，像 iOS 26。手机应用、播放器、相册、地图",
+  "liquid-glass": {
+    "note": "Builds on frosted-glass by turning the sidebar or bottom tabbar into refractive glass inspired by iOS 26, for mobile apps, players, galleries, and maps.",
     "style": "luma",
     "gray": "gray",
     "radius": "0.75rem",

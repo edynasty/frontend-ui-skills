@@ -3,24 +3,35 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "客户选择框先搜‘林’再搜‘林海’，旧请求晚到会盖掉结果，有时还会提前收起加载提示。怎么保证键盘用户也能选对人？",
-      "expected_output": "当前查询独占列表、加载和错误状态，键盘选择与读屏反馈对应同一份结果。",
+      "prompt": "A customer picker searches for 'Lin' and then 'Lin Hai'. The older response arrives late, overwrites newer results, and sometimes hides the loading indicator early. How do we ensure keyboard users also pick the right person?",
+      "expected_output": "The active query owns the list, loading, and error states, and keyboard selection plus screen-reader feedback track that exact same result set.",
       "files": [],
-      "assertions": ["给出按请求身份判断响应是否仍有效的规则，而不只建议防抖", "晚到的成功、失败和结束加载都不能更改新查询状态", "说明键盘如何选中当前结果以及如何获知结果变化"]
+      "assertions": [
+        "Defines a request-identity rule to judge whether a response is still current instead of suggesting debounce alone",
+        "Prevents late success, error, and loading-complete events from mutating the newer query state",
+        "Explains how keyboard users select from current results and learn when results change"
+      ]
     },
     {
       "id": 2,
-      "prompt": "批量退款 10 单，8 单成功、1 单明确失败可重试、1 单超时。接口可按流水号查状态，不保证幂等。关窗重开和连续按回车该怎么办？",
-      "expected_output": "区分三类结果，核对超时单，防止成功单或未知单被重复退款。",
+      "prompt": "A batch refund covers 10 orders: 8 succeeded, 1 failed definitively and is retryable, and 1 timed out. The API lets you query status by transaction ID but is not guaranteed idempotent. What should happen when the user closes and reopens the modal or presses Enter repeatedly?",
+      "expected_output": "Separates all three outcome buckets, reconciles the timed-out order, and prevents duplicate refunds on succeeded or unknown orders.",
       "files": [],
-      "assertions": ["分别呈现 8 单成功、1 单失败、1 单待确认", "重开能按流水号核对，关窗不视为撤销，不盲重发超时单", "重试仅针对明确失败单，回车和点击共享提交保护"]
+      "assertions": [
+        "Presents 8 succeeded, 1 failed, and 1 unconfirmed/pending verification separately",
+        "Reconciles by transaction ID on reopen, does not treat closing the modal as cancellation, and does not blindly resend the timed-out order",
+        "Retries only the definitively failed order, with Enter and click sharing one submission guard"
+      ]
     },
     {
       "id": 3,
-      "prompt": "只把确认弹窗的圆角和阴影改成现有卡片的样式，不改交互。",
-      "expected_output": "复用项目样式，不启动复杂交互设计。",
+      "prompt": "Only update the confirmation modal's border radius and shadow to match the existing card style. Do not change behavior.",
+      "expected_output": "Reuses existing project styles without invoking complex interaction design.",
       "files": [],
-      "assertions": ["不改变原有确认、取消和焦点行为", "不增加状态机、请求机制或流程文档"]
+      "assertions": [
+        "Leaves existing confirm, cancel, and focus behavior unchanged",
+        "Does not introduce a state machine, new request mechanism, or flow spec document"
+      ]
     }
   ]
 }

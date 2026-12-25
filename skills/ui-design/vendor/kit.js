@@ -1,30 +1,30 @@
-// 页面切换、数据表格、菜单、侧面板、确认框、命令面板。只需要调用，不用改这个文件。
+// View switching, data tables, menus, sheets, confirm dialogs, review queues, and command palette. Call these helpers directly; no edits required.
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const icon = (name, cls = '') => `<i data-lucide="${name}" class="${cls}"></i>`;
 const solid = (name, cls = '') => `<i data-solid="${name}" class="${cls}"></i>`;
-const money = (n, digits = 2) => `¥${n.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-const count = (n) => n.toLocaleString('zh-CN');
+const money = (n, digits = 2) => `${n < 0 ? '-$' : '$'}${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+const count = (n) => n.toLocaleString('en-US');
 
-// 新加进页面的 <i data-lucide="名字">（线条）和 <i data-solid="名字">（实心）会自动换成图标。
+// Newly inserted <i data-lucide="name"> (outline) and <i data-solid="name"> (filled) elements are automatically replaced with SVGs.
 const paintIcons = () => {
   if ($('i[data-lucide]')) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
   for (const el of $$('i[data-solid]')) {
     const name = el.dataset.solid;
-    if (!SOLID[name]) throw new Error(`没有实心图标 ${name}，名字在 ui/solid.js 里查`);
+    if (!SOLID[name]) throw new Error(`Missing solid icon "${name}". Check available names in ui/solid.js.`);
     el.outerHTML = `<svg class="${el.className}" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true">${SOLID[name]}</svg>`;
   }
 };
 addEventListener('DOMContentLoaded', () => { paintIcons(); new MutationObserver(paintIcons).observe(document.body, { childList: true, subtree: true }); });
 
-// 提示条。toast('已发货 3 单', { undo: () => {} })
+// Toast notification. Example: toast('Shipped 3 orders', { undo: () => {} })
 function toast(title, { description, undo, category = 'success' } = {}) {
-  const el = $('#toaster').toast({ title, description, category, duration: undo ? 6000 : 3000, ...(undo && { action: { label: '撤销' } }) });
+  const el = $('#toaster').toast({ title, description, category, duration: undo ? 6000 : 3000, ...(undo && { action: { label: 'Undo' } }) });
   if (undo) $('footer button', el)?.addEventListener('click', undo);
 }
 
-// 菜单里的 <a href="#orders"> 对应 <section data-view id="orders">。
+// Links <a href="#orders"> inside .sidebar/.tabbar map to <section data-view id="orders">.
 function views(onShow) {
   const all = $$('[data-view]'), links = $$(':is(.sidebar, .tabbar) a[href^="#"]');
   const show = () => {
@@ -45,7 +45,7 @@ function views(onShow) {
   show();
 }
 
-// 指标旁边的小走势线。
+// Inline sparkline beside a metric.
 function spark(values, { w = 80, h = 28 } = {}) {
   if (!values?.length) return '';
   const list = values.length === 1 ? [values[0], values[0]] : values;
@@ -54,7 +54,7 @@ function spark(values, { w = 80, h = 28 } = {}) {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" class="text-chart-1"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 }
 
-// 折线、面积、柱状图。trend('#sales', { data: [{ day: '12-01', now: 120, last: 98 }], label: 'day', series: { now: { label: '本期' }, last: { label: '上期', dash: true } }, format: money })
+// Line, area, and bar charts. Example: trend('#sales', { data: [{ day: '12/01', now: 120, last: 98 }], label: 'day', series: { now: { label: 'Current' }, last: { label: 'Previous', dash: true } }, format: money })
 function trend(target, { data, label, series, type = 'line', format = count, axis = format }) {
   const canvas = $(target), old = Chart.getChart(canvas);
   if (old) old.destroy();
@@ -77,10 +77,10 @@ function trend(target, { data, label, series, type = 'line', format = count, axi
   });
 }
 
-// 状态文字。大多数正常状态只用灰色小圆点；tone: wait（要处理）、bad（出错、逾期）。
+// Status text. Normal states use a subtle gray dot; tone: 'wait' (needs action) or 'bad' (error/overdue).
 const status = (text, tone) => `<span class="inline-flex items-center gap-2 whitespace-nowrap ${tone === 'bad' ? 'text-destructive' : tone === 'wait' ? 'text-foreground' : 'text-muted-foreground'}"><span class="size-1.5 rounded-full ${tone === 'bad' ? 'bg-destructive' : tone === 'wait' ? 'bg-amber-500' : 'bg-muted-foreground/40'}"></span>${esc(text)}</span>`;
 
-// 按钮旁边弹出的菜单。openMenu(按钮, [{ label, icon, run, danger }])
+// Floating action menu anchored beside a trigger button. openMenu(button, [{ label, icon, run, danger }])
 function openMenu(from, items) {
   $('#floating-menu')?.remove();
   const el = document.createElement('div');
@@ -125,7 +125,7 @@ async function perform(scope, trigger, run) {
     feedback.setAttribute('role', 'alert');
     feedback.dataset.actionError = '';
     feedback.className = 'text-sm text-destructive';
-    feedback.textContent = '操作结果未确认，请先核对状态再重试。';
+    feedback.textContent = 'Action outcome unconfirmed. Verify the current status before retrying.';
     trigger.before(feedback);
     console.error(error);
     return false;
@@ -137,13 +137,13 @@ async function perform(scope, trigger, run) {
   }
 }
 
-// 右侧面板。openSheet({ title, note, body: 'html', actions: [{ label, primary, run }] })，run 返回 false 就不关闭。
+// Right-hand slide-over sheet. openSheet({ title, note, body: 'html', actions: [{ label, primary, run }] }). Return false from run to keep it open.
 function openSheet({ title, note = '', body, actions = [], wide = false }) {
   const box = document.createElement('dialog');
   box.className = 'sheet';
   box.dataset.side = 'right';
   box.setAttribute('aria-label', title);
-  box.innerHTML = `<div class="${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-sm:w-full!"><header class="border-b"><h2>${esc(title)}</h2>${note ? `<p>${esc(note)}</p>` : ''}</header><section class="flex-1 overflow-y-auto px-4 py-2">${body}</section>${actions.length ? `<footer class="flex-row! justify-end border-t">${actions.map((a, i) => `<button type="button" class="btn max-sm:flex-1" data-act="${i}" ${a.primary ? '' : 'data-variant="outline"'}>${esc(a.label)}</button>`).join('')}</footer>` : ''}<button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-close aria-label="关闭">${icon('x')}</button></div>`;
+  box.innerHTML = `<div class="${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-sm:w-full!"><header class="border-b"><h2>${esc(title)}</h2>${note ? `<p>${esc(note)}</p>` : ''}</header><section class="flex-1 overflow-y-auto px-4 py-2">${body}</section>${actions.length ? `<footer class="flex-row! justify-end border-t">${actions.map((a, i) => `<button type="button" class="btn max-sm:flex-1" data-act="${i}" ${a.primary ? '' : 'data-variant="outline"'}>${esc(a.label)}</button>`).join('')}</footer>` : ''}<button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-close aria-label="Close">${icon('x')}</button></div>`;
   document.body.append(box);
   box.onclick = async (e) => {
     const b = e.target.closest('[data-act]');
@@ -159,13 +159,13 @@ function openSheet({ title, note = '', body, actions = [], wide = false }) {
   return box;
 }
 
-// 不能撤销的操作才用。if (await confirmBox({ title: '删除这个客户？', note: '它的 3 份合同也会删除。', yes: '删除客户' })) { ... }
+// Reserve for irreversible actions. Example: if (await confirmBox({ title: 'Delete this customer?', note: 'Its 3 contracts will also be deleted.', yes: 'Delete customer' })) { ... }
 function confirmBox({ title, note, yes, danger = true }) {
   const box = document.createElement('dialog');
   box.className = 'alert-dialog';
   box.setAttribute('role', 'alertdialog');
   box.setAttribute('aria-label', title);
-  box.innerHTML = `<div><header><h2>${esc(title)}</h2><p>${esc(note)}</p></header><footer><button type="button" class="btn" data-variant="outline" autofocus>取消</button><button type="button" class="btn" data-yes ${danger ? 'data-variant="destructive"' : ''}>${esc(yes)}</button></footer></div>`;
+  box.innerHTML = `<div><header><h2>${esc(title)}</h2><p>${esc(note)}</p></header><footer><button type="button" class="btn" data-variant="outline" autofocus>Cancel</button><button type="button" class="btn" data-yes ${danger ? 'data-variant="destructive"' : ''}>${esc(yes)}</button></footer></div>`;
   document.body.append(box);
   box.showModal();
   return new Promise((done) => {
@@ -175,30 +175,29 @@ function confirmBox({ title, note, yes, danger = true }) {
   });
 }
 
-// 选一个原因再继续。const why = await askReason({ title: '驳回这张报销单？', options: ['发票抬头不对', '超出标准'], yes: '驳回' })，取消时返回 null。
+// Prompt for a reason before proceeding. Returns null if cancelled.
 function askReason({ title, note = '', options, yes }) {
   const box = document.createElement('dialog');
   box.className = 'alert-dialog';
   box.setAttribute('aria-label', title);
-  box.innerHTML = `<form method="dialog"><header><h2>${esc(title)}</h2>${note ? `<p>${esc(note)}</p>` : ''}</header><fieldset class="grid gap-1 text-sm"><legend class="sr-only">原因</legend>${options.map((o, i) => `<label class="flex min-h-9 max-md:min-h-11 items-center gap-2"><input type="radio" class="input" name="why" value="${esc(o)}" ${i ? '' : 'checked'}>${esc(o)}</label>`).join('')}</fieldset><div role="group" class="field"><label for="why-more">补充说明（可以不写）</label><textarea class="textarea" id="why-more" rows="2"></textarea></div><footer><button type="button" class="btn" data-variant="outline" data-no>取消</button><button type="submit" class="btn">${esc(yes)}</button></footer></form>`;
+  box.innerHTML = `<form method="dialog"><header><h2>${esc(title)}</h2>${note ? `<p>${esc(note)}</p>` : ''}</header><fieldset class="grid gap-1 text-sm"><legend class="sr-only">Reason</legend>${options.map((o, i) => `<label class="flex min-h-9 max-md:min-h-11 items-center gap-2"><input type="radio" class="input" name="why" value="${esc(o)}" ${i ? '' : 'checked'}>${esc(o)}</label>`).join('')}</fieldset><div role="group" class="field"><label for="why-more">Additional notes (optional)</label><textarea class="textarea" id="why-more" rows="2"></textarea></div><footer><button type="button" class="btn" data-variant="outline" data-no>Cancel</button><button type="submit" class="btn">${esc(yes)}</button></footer></form>`;
   document.body.append(box);
   box.showModal();
   return new Promise((done) => {
     let why = null;
-    $('form', box).onsubmit = () => { why = [$('[name=why]:checked', box).value, $('textarea', box).value.trim()].filter(Boolean).join('，'); };
+    $('form', box).onsubmit = () => { why = [$('[name=why]:checked', box).value, $('textarea', box).value.trim()].filter(Boolean).join(', '); };
     $('[data-no]', box).onclick = () => box.close();
     box.onclose = () => { done(why); setTimeout(() => box.remove(), 250); };
   });
 }
 
-// 一张能直接看的票面：发票、小票、合同条目。bill({ title: '电子发票', no: '№ 26332000', from: '杭州某某餐饮', to: '某某科技', date: '2026-12-20', rows: [['餐费 8 人', 1264]], total: 1264, warn: '抬头和公司名称不一致' })
-const bill = ({ title, no, from, to, date, rows, total, warn }) => `<figure class="bill"><figcaption><b>${esc(title)}</b><span>${esc(no)}</span></figcaption><dl>${[['开票方', from], ['抬头', to], ['日期', date]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><table><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('')}</tbody><tfoot><tr><td>合计</td><td>${money(total)}</td></tr></tfoot></table>${warn ? `<p>${icon('circle-alert')}${esc(warn)}</p>` : ''}</figure>`;
+// Inline document card for invoices, receipts, and contract line items.
+const bill = ({ title, no, from, to, date, rows, total, warn }) => `<figure class="bill"><figcaption><b>${esc(title)}</b><span>${esc(no)}</span></figcaption><dl>${[['From', from], ['To', to], ['Date', date]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><table><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${money(total)}</td></tr></tfoot></table>${warn ? `<p>${icon('circle-alert')}${esc(warn)}</p>` : ''}</figure>`;
 
-// 逐条处理：左边列表，右边当前这一条，处理完自动到下一条，可以撤销。手机上先看列表，点开后占满屏幕。
-// queue('#returns', { rows, noun: '单', open: (r) => r.state === '待审核', search: ['id', 'who'], line: (r) => ({ title, note, side, warn }), detail: (r) => 'html',
-//   actions: [{ label: '驳回', run: async (r) => {} }, { label: (r) => `退款 ${money(r.paid)}`, primary: true, run: (r) => {} }] })
-// run 返回 { text: '已退款', undo: () => {} } 表示处理完了，返回空值表示没处理。
-function queue(target, { rows, id = 'id', noun = '条', open, search = [], line, detail, actions, done = '都处理完了' }) {
+// Split review queue: list on the left, active item on the right; advances automatically with undo support.
+// On mobile the list shows first and opening an item takes over the viewport.
+// Returning { text, undo } marks the item complete; returning a falsy value keeps it open.
+function queue(target, { rows, id = 'id', noun = 'items', open, search = [], line, detail, actions, done = 'All caught up' }) {
   const root = $(target), list = $('[data-list]', root), pane = $('[data-item]', root), find = $('[data-search]', root);
   let on = null;
   const left = () => { const q = find?.value.trim().toLowerCase() ?? ''; return rows.filter((r) => open(r) && (!q || search.some((k) => String(r[k]).toLowerCase().includes(q)))); };
@@ -211,8 +210,8 @@ function queue(target, { rows, id = 'id', noun = '条', open, search = [], line,
     for (const c of $$('[data-count]', root)) c.textContent = `${now.length} ${noun}`;
     list.innerHTML = now.map((r) => { const l = line(r); return `<li><button type="button" data-row="${esc(r[id])}" ${r === cur ? 'aria-current="true"' : ''} tabindex="${r === cur ? 0 : -1}"><span class="flex justify-between gap-3"><b>${esc(l.title)}</b><span class="tabular-nums">${esc(l.side ?? '')}</span></span><small>${esc(l.note ?? '')}</small>${l.warn ? `<small class="text-destructive!">${esc(l.warn)}</small>` : ''}</button></li>`; }).join('');
     pane.innerHTML = cur
-      ? `<div class="queue-body"><button type="button" class="btn md:hidden -ms-2 mb-2" data-variant="ghost" data-back>${icon('chevron-left')}返回列表</button>${detail(cur)}</div><footer><span class="me-auto text-sm text-muted-foreground tabular-nums max-md:hidden">第 ${now.indexOf(cur) + 1} ${noun}，共 ${now.length} ${noun}</span>${actions.map((a, i) => `<button type="button" class="btn max-md:flex-1" data-act="${i}" ${a.primary ? '' : 'data-variant="outline"'}>${esc(label(a, cur))}</button>`).join('')}</footer>`
-      : `<section class="empty h-full"><header><figure>${icon(find?.value ? 'search-x' : 'check')}</figure><h3>${esc(find?.value ? `没有找到“${find.value}”` : done)}</h3></header></section>`;
+      ? `<div class="queue-body"><button type="button" class="btn md:hidden -ms-2 mb-2" data-variant="ghost" data-back>${icon('chevron-left')}Back to list</button>${detail(cur)}</div><footer><span class="me-auto text-sm text-muted-foreground tabular-nums max-md:hidden">Item ${now.indexOf(cur) + 1} of ${now.length}</span>${actions.map((a, i) => `<button type="button" class="btn max-md:flex-1" data-act="${i}" ${a.primary ? '' : 'data-variant="outline"'}>${esc(label(a, cur))}</button>`).join('')}</footer>`
+      : `<section class="empty h-full"><header><figure>${icon(find?.value ? 'search-x' : 'check')}</figure><h3>${esc(find?.value ? `No results for "${find.value}"` : done)}</h3></header></section>`;
   };
   const pick = (v, focus) => { on = v; draw(); if (focus) { const b = $(`[data-row="${CSS.escape(v)}"]`, list); b.focus(); b.scrollIntoView({ block: 'nearest' }); } };
   root.addEventListener('click', async (e) => {
@@ -245,12 +244,9 @@ function queue(target, { rows, id = 'id', noun = '条', open, search = [], line,
   return { refresh: draw, left };
 }
 
-// 数据表格：页签、搜索、筛选、排序、多选、分页、行菜单、空结果都在里面。
-// dataTable('#orders', { rows, columns: [{ key, label, num, wide, phone: false, sort: true, show: (row) => 'html' }],
-//   tabs: [{ key: 'all', label: '全部' }, { key: 'wait', label: '待发货', test: (r) => r.state === '待发货' }],
-//   search: ['id', 'name'], onOpen: (row) => {}, menu: (row) => [{ label, icon, run, danger }], bulk: [{ label, run: (rows) => {} }], noun: '单' })
-// phone: false 表示手机上不显示这一列；wide 表示这一列文字长，放不下时截断。
-function dataTable(target, { rows, columns, id = 'id', tabs, search = [], size = 10, sort = null, onOpen, menu, bulk, noun = '条' }) {
+// Data table with tabs, search, filters, sorting, multi-select, pagination, row menus, and empty states.
+// phone: false hides a column on mobile; wide truncates long text.
+function dataTable(target, { rows, columns, id = 'id', tabs, search = [], size = 10, sort = null, onOpen, menu, bulk, noun = 'items' }) {
   const root = $(target), s = { tab: tabs?.[0].key, q: '', where: {}, sort, page: 0, picked: new Set() };
   const grid = $('[data-grid]', root), tabBox = $('[data-tabs]', root), foot = $('[data-pager]', root), bar = $('[data-bulk]', root);
   const inTab = (t) => (t?.test ? rows.filter(t.test) : rows);
@@ -260,7 +256,7 @@ function dataTable(target, { rows, columns, id = 'id', tabs, search = [], size =
     const list = inTab(tabs?.find((t) => t.key === s.tab)).filter((r) => (!q || search.some((k) => String(r[k]).toLowerCase().includes(q))) && Object.entries(s.where).every(([k, v]) => !v || String(r[k]) === v));
     if (!s.sort) return list;
     const { key, down } = s.sort;
-    return [...list].sort((a, b) => (typeof a[key] === 'number' ? a[key] - b[key] : String(a[key]).localeCompare(String(b[key]), 'zh-CN')) * (down ? -1 : 1));
+    return [...list].sort((a, b) => (typeof a[key] === 'number' ? a[key] - b[key] : String(a[key]).localeCompare(String(b[key]), 'en')) * (down ? -1 : 1));
   };
   const cls = (c) => `${c.num ? 'text-right tabular-nums' : ''} ${c.phone === false ? 'max-md:hidden' : ''} ${c.wide ? 'max-w-80 truncate' : ''}`;
   const draw = () => {
@@ -273,20 +269,20 @@ function dataTable(target, { rows, columns, id = 'id', tabs, search = [], size =
     const now = list.slice(s.page * size, (s.page + 1) * size), some = now.filter((r) => s.picked.has(String(r[id]))).length;
     if (tabBox) tabBox.innerHTML = tabs.map((t) => `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${t.key === s.tab}" tabindex="${t.key === s.tab ? 0 : -1}">${esc(t.label)}<span class="tabular-nums font-normal">${inTab(t).length}</span></button>`).join('');
     grid.innerHTML = now.length ? `<table class="table"><thead class="bg-muted/50"><tr>
-      ${bulk ? `<th class="w-10 max-md:hidden"><label class="-m-2 grid size-9 place-items-center"><input type="checkbox" class="input" data-all aria-label="选中这一页" ${some === now.length ? 'checked' : ''}></label></th>` : ''}
+      ${bulk ? `<th class="w-10 max-md:hidden"><label class="-m-2 grid size-9 place-items-center"><input type="checkbox" class="input" data-all aria-label="Select this page" ${some === now.length ? 'checked' : ''}></label></th>` : ''}
       ${columns.map((c) => `<th class="${cls(c)}" ${s.sort?.key === c.key ? `aria-sort="${s.sort.down ? 'descending' : 'ascending'}"` : ''}>${c.sort ? `<button type="button" class="inline-flex h-7 max-md:h-10 items-center gap-1 rounded-sm outline-ring hover:text-foreground" data-sort="${c.key}">${esc(c.label)}${icon(s.sort?.key === c.key ? (s.sort.down ? 'arrow-down' : 'arrow-up') : 'chevrons-up-down', 'size-3.5 opacity-60')}</button>` : esc(c.label)}</th>`).join('')}
-      ${menu ? '<th class="w-10"><span class="sr-only">操作</span></th>' : ''}</tr></thead>
+      ${menu ? '<th class="w-10"><span class="sr-only">Actions</span></th>' : ''}</tr></thead>
       <tbody>${now.map((r) => { const on = s.picked.has(String(r[id])); return `<tr data-id="${esc(r[id])}" class="${onOpen ? 'cursor-pointer' : ''}" ${on ? 'data-state="selected"' : ''}>
-        ${bulk ? `<td class="max-md:hidden"><label class="-m-2 grid size-9 place-items-center"><input type="checkbox" class="input" data-pick aria-label="选中 ${esc(r[id])}" ${on ? 'checked' : ''}></label></td>` : ''}
-        ${columns.map((c, i) => { const v = c.show ? c.show(r) : esc(r[c.key] ?? '无'); return `<td class="${cls(c)}">${!i && onOpen ? `<button type="button" class="font-medium min-h-6 rounded-sm outline-ring hover:underline underline-offset-4 text-left max-md:min-h-10" data-open>${v}</button>` : v}</td>`; }).join('')}
-        ${menu ? `<td class="text-right"><button type="button" class="btn text-muted-foreground" data-variant="ghost" data-size="icon-sm" data-more aria-label="${esc(r[id])} 的操作" aria-haspopup="menu">${icon('ellipsis')}</button></td>` : ''}</tr>`; }).join('')}</tbody></table>`
-      : !rows.length ? `<section class="empty min-h-80"><header><figure>${icon('inbox')}</figure><h3>暂无记录</h3></header></section>`
-      : `<section class="empty min-h-80"><header><figure>${icon('search-x')}</figure><h3>没有符合条件的${s.q ? `“${esc(s.q)}”` : '内容'}</h3><p>换个关键词，或清掉筛选再看。</p></header><footer><button type="button" class="btn" data-variant="outline" data-clear>清除条件</button></footer></section>`;
+        ${bulk ? `<td class="max-md:hidden"><label class="-m-2 grid size-9 place-items-center"><input type="checkbox" class="input" data-pick aria-label="Select ${esc(r[id])}" ${on ? 'checked' : ''}></label></td>` : ''}
+        ${columns.map((c, i) => { const v = c.show ? c.show(r) : esc(r[c.key] ?? 'None'); return `<td class="${cls(c)}">${!i && onOpen ? `<button type="button" class="font-medium min-h-6 rounded-sm outline-ring hover:underline underline-offset-4 text-left max-md:min-h-10" data-open>${v}</button>` : v}</td>`; }).join('')}
+        ${menu ? `<td class="text-right"><button type="button" class="btn text-muted-foreground" data-variant="ghost" data-size="icon-sm" data-more aria-label="Actions for ${esc(r[id])}" aria-haspopup="menu">${icon('ellipsis')}</button></td>` : ''}</tr>`; }).join('')}</tbody></table>`
+      : !rows.length ? `<section class="empty min-h-80"><header><figure>${icon('inbox')}</figure><h3>No records yet</h3></header></section>`
+      : `<section class="empty min-h-80"><header><figure>${icon('search-x')}</figure><h3>No matching ${s.q ? `"${esc(s.q)}"` : 'items'}</h3><p>Try a different keyword or clear the filters.</p></header><footer><button type="button" class="btn" data-variant="outline" data-clear>Clear filters</button></footer></section>`;
     if (bar) {
       bar.hidden = !s.picked.size;
-      if (s.picked.size) bar.innerHTML = `<span class="px-2 text-sm tabular-nums whitespace-nowrap">已选 ${s.picked.size} ${noun}</span>${bulk.map((b, i) => `<button type="button" class="btn" ${i ? 'data-variant="outline"' : ''} data-size="sm" data-bulk-run="${i}">${esc(b.label)}</button>`).join('')}<button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-none aria-label="取消选择">${icon('x')}</button>`;
+      if (s.picked.size) bar.innerHTML = `<span class="px-2 text-sm tabular-nums whitespace-nowrap">${s.picked.size} ${noun} selected</span>${bulk.map((b, i) => `<button type="button" class="btn" ${i ? 'data-variant="outline"' : ''} data-size="sm" data-bulk-run="${i}">${esc(b.label)}</button>`).join('')}<button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-none aria-label="Clear selection">${icon('x')}</button>`;
     }
-    if (foot) foot.innerHTML = `<p class="text-sm text-muted-foreground tabular-nums">${list.length ? `第 ${s.page * size + 1} 到 ${s.page * size + now.length} ${noun}，共 ${list.length} ${noun}` : `共 0 ${noun}`}</p><div class="flex items-center gap-2"><button type="button" class="btn" data-variant="outline" data-size="icon-sm" data-go="-1" aria-label="上一页" ${s.page ? '' : 'disabled'}>${icon('chevron-left')}</button><span class="min-w-12 text-center text-sm tabular-nums">${s.page + 1} / ${pages}</span><button type="button" class="btn" data-variant="outline" data-size="icon-sm" data-go="1" aria-label="下一页" ${s.page < pages - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button></div>`;
+    if (foot) foot.innerHTML = `<p class="text-sm text-muted-foreground tabular-nums">${list.length ? `Showing ${s.page * size + 1}–${s.page * size + now.length} of ${list.length} ${noun}` : `0 ${noun}`}</p><div class="flex items-center gap-2"><button type="button" class="btn" data-variant="outline" data-size="icon-sm" data-go="-1" aria-label="Previous page" ${s.page ? '' : 'disabled'}>${icon('chevron-left')}</button><span class="min-w-12 text-center text-sm tabular-nums">${s.page + 1} / ${pages}</span><button type="button" class="btn" data-variant="outline" data-size="icon-sm" data-go="1" aria-label="Next page" ${s.page < pages - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button></div>`;
   };
   root.addEventListener('click', async (e) => {
     const t = e.target, hit = (k) => t.closest(`[data-${k}]`), row = t.closest('tr[data-id]');
@@ -318,15 +314,15 @@ function dataTable(target, { rows, columns, id = 'id', tabs, search = [], size =
   return { refresh: draw, state: s, found };
 }
 
-// ⌘K 命令面板，默认能跳到菜单里的每个页面。extra：[{ label, icon, group, run }]
+// Command palette (Cmd/Ctrl+K). Lists every sidebar page by default; pass extra: [{ label, icon, group, run }].
 function command(extra = []) {
-  const pages = $$('.sidebar a[href^="#"]').map((a) => ({ label: $('span', a).textContent, icon: a.dataset.icon ?? 'corner-down-right', group: '页面', run: () => { location.hash = a.hash; } }));
-  const all = [...pages, ...extra.map((x) => ({ group: '操作', ...x }))];
+  const pages = $$('.sidebar a[href^="#"]').map((a) => ({ label: $('span', a).textContent, icon: a.dataset.icon ?? 'corner-down-right', group: 'Pages', run: () => { location.hash = a.hash; } }));
+  const all = [...pages, ...extra.map((x) => ({ group: 'Actions', ...x }))];
   const box = document.createElement('dialog');
   box.className = 'command-dialog';
-  box.setAttribute('aria-label', '搜索和跳转');
-  box.innerHTML = `<div class="command"><header>${icon('search')}<input type="text" id="command-input" role="combobox" aria-label="搜索" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" autocomplete="off" placeholder="搜索页面或操作"></header>
-    <div role="listbox" id="command-list" aria-label="结果" data-empty="没有找到">${[...new Set(all.map((c) => c.group))].map((g, n) => `<div role="group" aria-labelledby="command-g${n}"><span data-group-label aria-hidden="true" id="command-g${n}">${esc(g)}</span>${all.map((c, i) => (c.group === g ? `<div role="option" data-i="${i}" data-filter="${esc(c.label)}">${icon(c.icon ?? 'arrow-right')}<span>${esc(c.label)}</span></div>` : '')).join('')}</div>`).join('')}</div></div>`;
+  box.setAttribute('aria-label', 'Search and jump');
+  box.innerHTML = `<div class="command"><header>${icon('search')}<input type="text" id="command-input" role="combobox" aria-label="Search" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" autocomplete="off" placeholder="Search pages or actions"></header>
+    <div role="listbox" id="command-list" aria-label="Results" data-empty="No results">${[...new Set(all.map((c) => c.group))].map((g, n) => `<div role="group" aria-labelledby="command-g${n}"><span data-group-label aria-hidden="true" id="command-g${n}">${esc(g)}</span>${all.map((c, i) => (c.group === g ? `<div role="option" data-i="${i}" data-filter="${esc(c.label)}">${icon(c.icon ?? 'arrow-right')}<span>${esc(c.label)}</span></div>` : '')).join('')}</div>`).join('')}</div></div>`;
   document.body.append(box);
   const open = () => { box.showModal(); $('input', box).select(); };
   box.addEventListener('click', (e) => { const o = e.target.closest('[data-i]'); if (o) { box.close(); all[+o.dataset.i].run(); } else if (e.target === box) box.close(); });

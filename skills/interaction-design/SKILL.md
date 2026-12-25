@@ -1,39 +1,39 @@
 ---
 name: interaction-design
-description: 设计或修复多步表单、批量操作、异步搜索、保存冲突等复杂交互的状态转换、并发、错误恢复和无障碍操作。不用于纯美化、单独调动效、纯后端并发或仅做浏览器实测。
+description: Design or fix state transitions, concurrency, error recovery, and accessible interaction for complex flows such as multi-step forms, batch actions, async search, and save conflicts. Do not use for visual polish alone, isolated motion tuning, pure backend concurrency, or browser-only verification.
 metadata:
   version: "1.0.0"
 ---
 
-# 复杂交互设计
+# Complex Interaction Design
 
-界面任务由 `ui-design` 统筹，这里只处理行为，不重新调度入口。先采用项目已有的交互约定、控件和数据请求机制。按需在方案或代码里表达以下决策，不另建文档或强加状态机库。
+`ui-design` coordinates overall UI work; this skill covers behavior only and does not re-route entry points. Start by reusing the project's existing interaction conventions, controls, and data-fetching patterns. Express only the decisions needed in the plan or code — do not create extra spec documents or force a state-machine library.
 
-## 先确定什么算完成
+## Define What "Done" Means First
 
-沿真实任务走一遍：操作的是哪条记录、哪个版本？谁能做？哪些动作只改草稿，哪一步才提交？以服务端确认或项目约定的持久化结果为准，不能把按钮按下当作成功。
+Walk through the real task end to end: which record and version are being modified? Who is allowed to act? Which actions update only a local draft, and which step actually commits? Treat server confirmation or the project's persistence contract as truth — never treat pressing a button as success.
 
-对有分支的步骤，理清 **当前状态 + 事件和条件 → 下一状态、可做的操作、保留的内容、反馈和焦点**。把草稿、已确认数据和进行中的请求分开，避免几个布尔值同时表示成功和失败。
+For branching flows, clarify: **current state + event and guard -> next state, available actions, preserved input, feedback, and focus**. Keep draft state, confirmed data, and in-flight requests separate instead of mixing booleans that can represent success and failure at the same time.
 
-- 首次加载失败给重试；同一范围刷新失败可保留旧结果并标明未更新。区分尚无数据、筛选无结果和无权访问；权限失效不继续展示受限内容。
-- 离开、返回或取消时明确丢弃范围。只在确有未保存损失时拦截；允许恢复的草稿按用户和对象隔离，不擅自持久化敏感输入。
+- Offer retry on initial load failure; when refreshing the same scope fails, you may keep stale results while clearly marking them as outdated. Distinguish no data yet, empty filter results, and no permission; never keep showing restricted content after access expires.
+- Clarify what is discarded on leave, back, or cancel. Confirm before navigation only when real unsaved work would be lost. Scope recoverable drafts by user and record, and never silently persist sensitive inputs.
 
-## 读与写不能共用一套重试规则
+## Reads and Writes Do Not Share One Retry Policy
 
-| 情况 | 决策 |
+| Scenario | Decision |
 |---|---|
-| 搜索 A 后搜 B，A 最晚回来 | 用查询条件和请求序号识别当前请求；过期响应的结果、错误和结束加载动作都不能改 B。可取消旧请求，防抖不能替代校验。 |
-| 连点提交、回车与点击同时发生 | 所有入口共用提交守卫，只锁定冲突动作。接口支持幂等时，同一次意图重试沿用同一键，改内容另算。 |
-| 写入超时或关掉窗口 | 停止等待不等于服务端取消。先按操作标识查结果或刷新核对；无法判断时显示“结果待确认”和核对途径，不自动重发或宣称已回滚。 |
-| 自动保存期间又改了内容 | 按对象串行保存或用版本条件写入；旧回执只确认对应版本，不清掉后续编辑。版本冲突时保留本地输入，展示远端差异，再由用户决定。 |
-| 批量操作部分失败 | 事先说清当前页还是全部匹配项；按对象报告成功、明确失败和未知。只重试可重试的失败项，未知项先核对。 |
+| Search A, then search B; A returns last | Identify the active request by query and request sequence ID. Stale responses must never overwrite B's results, errors, or loading state. Cancel old requests when possible; debouncing is not a substitute for staleness checks. |
+| Rapid double-click, or Enter and click firing together | Share one submission guard across all triggers and lock only conflicting actions. If the endpoint supports idempotency, reuse the same key for retries of the same intent and mint a new key when content changes. |
+| Write times out or user closes the dialog | Stopping the wait does not cancel server execution. Check status by operation ID or refresh before retrying. When outcome is unknown, show "Outcome unconfirmed" with a verification path — do not auto-resubmit or claim rollback. |
+| User edits again while autosave is in flight | Serialize saves per record or use conditional writes with version checks. An older receipt confirms only its matching version and must not clear newer edits. On version conflict, preserve local input, show remote differences, and let the user decide. |
+| Batch action partially succeeds | Clarify up front whether the action targets the current page or all matching records. Report succeeded, definitively failed, and unknown items separately per record. Retry only retryable failures; verify unknown items first. |
 
-低风险且能恢复的改动才先更新界面；失败只撤回对应改动，不覆盖后来操作。撤销要能真正恢复数据。不可逆操作提交前写明对象、数量和后果，如“永久删除 3 份合同”。
+Apply optimistic UI updates only for low-risk, reversible edits; on failure, roll back only that change without overwriting later actions. Undo must actually restore the underlying data. Before irreversible actions, state the target object, count, and consequence (for example, "Permanently delete 3 contracts").
 
-## 让人能走完，也能退回
+## Make It Completable and Recoverable
 
-用平台原生语义和可见焦点。拖拽提供“上移/下移”等键盘与触屏替代。模态框打开时焦点进入框内并限制在其中；关闭后返回触发点，原行已删除则落到相邻行或列表标题。关闭不暗示取消已提交的任务。
+Use native platform semantics and visible focus indicators. Provide keyboard and touch alternatives (such as "Move up / Move down") for drag-and-drop. When a modal opens, move focus inside and trap it; on close, return focus to the trigger (or to a neighboring row / list heading if the original row was deleted). Closing a dialog must never imply cancelling an already submitted job.
 
-校验失败保留输入，错误关联到字段，提交后定位首个错误或可跳转的错误摘要。异步结果用平台无障碍状态通知，不抢焦点、不只变色或闪现提示。例如“已保存 8 条，2 条失败，查看失败项”。
+Preserve user input on validation failure, associate errors directly with fields, and move focus to the first invalid field or a navigable error summary on submit. Announce async outcomes through an accessible status region without stealing focus, relying only on color, or flashing transient tips (for example, "Saved 8 items, 2 failed — View failures").
 
-验收看事件顺序而非静态截图：选最可能丢数据的一条路径，反转响应顺序、重复触发或中途返回，再只用键盘完成恢复。说明预期数据、可执行动作和焦点落点；未实测的不要写成已通过。
+Verify by event sequence, not static screenshots: pick the path most likely to lose data, reverse response order, trigger duplicates, or navigate back mid-flight, then recover using the keyboard alone. State the expected data, available actions, and focus target; never report untested paths as passing.

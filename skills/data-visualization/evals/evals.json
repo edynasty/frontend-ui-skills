@@ -3,24 +3,35 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "两个互斥渠道本周分别成交 9/10、10/100，想在手机看板比较渠道转化率和整体转化率。还要照顾无法悬停和使用读屏的人，怎么展示？",
-      "expected_output": "按可加分母计算整体约 17.27%，直观比较并提供带样本量的等价数据。",
+      "prompt": "Two mutually exclusive channels converted 9/10 and 10/100 this week. We want to compare channel conversion rates and overall conversion rate on a mobile dashboard, including for touch and screen-reader users who cannot hover. How should we present it?",
+      "expected_output": "Computes overall rate from additive denominators (~17.27%), compares on a shared scale, and provides equivalent data with sample sizes.",
       "files": [],
-      "assertions": ["给出渠道 90% 和 10%，整体按 19/110 计算而非 50%", "采用共同尺度的比较图或表格，不画成整体构成饼图", "不依赖颜色或悬停，读屏和触摸用户也能获得各组分子、分母及比率"]
+      "assertions": [
+        "Reports 90% and 10% for the channels and computes overall conversion as 19/110 rather than 50%",
+        "Uses a shared-scale comparison chart or table instead of a whole-composition pie chart",
+        "Does not rely solely on color or hover; exposes numerator, denominator, and rate to screen-reader and touch users"
+      ]
     },
     {
       "id": 2,
-      "prompt": "监控折线周一为 0，周二采集断了，周三截至上午 10 点有 12 次告警。要不要连成线并写‘告警环比暴涨’？",
-      "expected_output": "保留零值和缺口，明确未完结时间，不给缺少依据的环比判断。",
+      "prompt": "A monitoring line chart has 0 alerts on Monday, a telemetry outage on Tuesday, and 12 alerts through 10:00 AM on Wednesday. Should we connect the line across Tuesday and write 'alerts spiked week-over-week'?",
+      "expected_output": "Keeps true zero separate from missing data, labels the partial day, and refuses an unsupported period-over-period claim.",
       "files": [],
-      "assertions": ["周一真实零值与周二缺测分开表示，不跨缺口连线", "标注周三截止时间，指出缺少同口径上期数据", "不从零基数推算相对增幅，不宣称暴涨"]
+      "assertions": [
+        "Separates Monday's true zero from Tuesday's missing observation without drawing a line across the gap",
+        "Labels Wednesday's cutoff time and notes the lack of a like-for-like prior-period baseline",
+        "Does not compute relative percentage growth from a zero baseline or claim a spike"
+      ]
     },
     {
       "id": 3,
-      "prompt": "报表外层导航的字体换成项目默认字体，图表和报表内容都不要动。",
-      "expected_output": "只处理导航样式。",
+      "prompt": "Switch the font in the report's outer navigation bar to the project default font; leave all charts and report data untouched.",
+      "expected_output": "Updates only the navigation font.",
       "files": [],
-      "assertions": ["不启动指标口径梳理或重新选图", "不修改数据、图例或图表配置"]
+      "assertions": [
+        "Does not start metric-definition review or chart re-selection",
+        "Leaves data, legends, and chart configuration unchanged"
+      ]
     }
   ]
 }

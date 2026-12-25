@@ -1,4 +1,4 @@
-// 引擎来自 gentpan/liquidglass 1.0.0（MIT），改成普通脚本，双击打开 HTML 也能用。
+// Engine from gentpan/liquidglass 1.0.0 (MIT), adapted as a plain script so opening an HTML file directly still works.
 (() => {
 /**
  * liquid-glass.js v1.0.0 — refractive "liquid glass" for the web that renders the same in Chromium,
@@ -616,14 +616,15 @@ function createSpring(initial, onUpdate, { stiffness = 520, damping = 38, mass =
   };
 }
 
-/* ---- 下面是 ui-design 加的：给元素写上 data-liquid 就变成液态玻璃 ----
-   <nav data-liquid>…</nav>          普通：带一层底色，文字看得清
-   <button data-liquid="clear">      清透：只放在照片或视频上，图标和文字用白色
-   只给浮在内容上面的导航、按钮、控件用，一屏三四处以内。边缘的弯折只有 Chrome、Edge 内核能显示，
-   Safari 和 Firefox 自动换成毛玻璃。写在 glass.css 里的底色、描边和阴影两边都有。 */
+/* ---- Added by ui-design: add data-liquid to an element to render it as liquid glass ----
+   <nav data-liquid>...</nav>        Standard: tinted backing so text remains legible
+   <button data-liquid="clear">      Clear: only over photos or video, with white icons and text
+   Use only on floating navigation, buttons, and controls (3-4 per viewport). Edge refraction renders only
+   in Chromium-based browsers (Chrome, Edge); Safari and Firefox fall back to frosted glass automatically.
+   Base fill, rim highlights, and shadows from glass.css apply in both modes. */
 function liquid(el) {
   let glass, was;
-  // 弯折的强度跟着元素的短边走：小按钮轻一点，大面板只弯边上一圈。
+  // Scale bend strength with the shorter edge: lighter on small buttons, rim-only on large panels.
   const fit = () => {
     const side = Math.min(el.offsetWidth, el.offsetHeight);
     if (!side || side === was) return;

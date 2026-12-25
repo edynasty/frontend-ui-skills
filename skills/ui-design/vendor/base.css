@@ -1,20 +1,20 @@
-/* 十种样子共用的底层：字号和行高、控件高度、按钮组、输入框、表格、侧栏。
-   样子之间的差别只写在变量里，见 looks.json。这一层排在组件样式之后、Tailwind 类名之前。
-   字号对照 Ant Design 的中文行高，控件高度对照 Primer 和 Ant Design，按钮、按钮组、底部栏对照 iOS 26 实测。 */
+/* Shared base layer for all ten looks: type scale and line heights, control height, segmented tabs, inputs, tables, sidebar.
+   Differences between looks live only in custom properties (see looks.json). This layer sits after component styles and before Tailwind utilities.
+   Type scale references Ant Design line heights; control height references Primer and Ant Design; buttons, segmented tabs, and tabbar match measured iOS 26 values. */
 @layer look {
   :root {
-    /* 中文比英文密，行高要大一档 */
+    /* Comfortable line heights for mixed-script and dense UI copy */
     --text-xs: 0.75rem; --text-xs--line-height: 1.25rem;
     --text-sm: 0.875rem; --text-sm--line-height: 1.375rem;
     --text-base: 1rem; --text-base--line-height: 1.5rem;
     --text-xl: 1.25rem; --text-xl--line-height: 1.75rem;
     --text-3xl: 1.875rem; --text-3xl--line-height: 2.375rem;
     --text-5xl: 2.75rem; --text-5xl--line-height: 3.25rem;
-    /* 中文不调字距 */
+    /* Neutral letter-spacing by default */
     --tracking-tight: 0; --tracking-wide: 0; --tracking-wider: 0; --tracking-widest: 0;
     --control: 2rem; --control-r: 0.5rem; --row: 0.625rem;
     --field: var(--background);
-    /* 次要按钮、搜索、筛选：浅灰底，没有描边。靠线条的样子在 looks.json 里写 line */
+    /* Secondary buttons, search, and filters: subtle gray fill with no border. Line-based looks set `line` in looks.json */
     --fill: color-mix(in srgb, var(--foreground) 6%, transparent); --fill-line: transparent;
     --track: color-mix(in srgb, var(--foreground) 8%, transparent);
     --thumb: #fff;
@@ -27,7 +27,7 @@
     --thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.24);
   }
 
-  /* 按钮。同一行的按钮、输入框、下拉、按钮组一样高 */
+  /* Buttons. Buttons, inputs, selects, and segmented tabs in the same row share one height */
   .btn { border-radius: var(--control-r); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; letter-spacing: 0; box-shadow: none; }
   .btn:is(:not([data-variant]), [data-variant="primary"], [data-variant="destructive"]) { font-weight: 500; }
   .btn:is(:not([data-size]), [data-size="default"]) { height: var(--control); padding-inline: 0.875rem; }
@@ -37,10 +37,10 @@
   .btn:is([data-variant="outline"], [data-variant="secondary"]) { border-color: var(--fill-line); background: var(--fill); color: var(--foreground); }
   .btn:is([data-variant="outline"], [data-variant="secondary"]):hover { background: color-mix(in srgb, var(--foreground) 5%, var(--fill)); }
   .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
-  /* 字是黑的，图标退一档 */
+  /* Keep label ink dark and step icons back one tone */
   .btn:is([data-variant="outline"], [data-variant="secondary"]):not([data-size^="icon"]) svg { color: var(--muted-foreground); }
 
-  /* 按钮组：看得见的底槽，每一格一样宽，白色滑块四边都留 2px */
+  /* Segmented tabs: visible track, equal-width slots, sliding thumb with 2px inset on all sides */
   .tabs > [role="tablist"]:not([data-variant="line"], [aria-orientation="vertical"]) {
     position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch;
     height: var(--control); padding: 2px; border-radius: var(--control-r); background: var(--track);
@@ -56,14 +56,14 @@
     }
     > [role="tab"] {
       position: relative; height: auto; min-height: 0; padding: 0 0.875rem; border: 0; border-radius: max(0px, calc(var(--control-r) - 2px)); background: none; box-shadow: none;
-      /* 压在灰槽上，要比平常的次要文字深一档 */
+      /* Darker than standard muted text to stay legible on the gray track */
       color: color-mix(in srgb, var(--foreground) 50%, var(--muted-foreground)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; letter-spacing: 0; transition: color 120ms;
       &:hover { color: var(--foreground); }
       &[aria-selected="true"] { background: none; box-shadow: none; color: var(--foreground); font-weight: 500; }
     }
   }
 
-  /* 表单里要填字的框：白底加描边，看得出能填。工具条上的搜索和筛选：和次要按钮一样用浅灰底 */
+  /* Form inputs: white/surface fill with border so editability is clear. Toolbar search and filters use the same subtle fill as secondary buttons */
   .input-group, select.select, .field > select, .select:not(select) > button,
   :is(.field > input, .input):not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
   .textarea, .field > textarea { border: 1px solid var(--input); border-radius: var(--control-r); background-color: var(--field); box-shadow: none; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
@@ -77,7 +77,7 @@
   .textarea, .field > textarea { border-radius: min(var(--control-r), 0.75rem); }
   :is(.input-group:focus-within, select.select:focus-visible, .field > :is(input, select, textarea):focus-visible, .input:focus-visible, .textarea:focus-visible) { border-color: var(--ring); }
   :is(.input-group:has([aria-invalid="true"]), .field > [aria-invalid="true"], .input[aria-invalid="true"], .textarea[aria-invalid="true"]) { border-color: var(--destructive); }
-  /* 方的是多选，圆的是单选 */
+  /* Square checkboxes, circular radios */
   :is(.field > input, .input)[type="checkbox"]:not([role="switch"]) { border-radius: min(var(--control-r), 0.25rem); }
   :is(.field > input, .input):is([type="checkbox"]:not([role="switch"], :checked, :indeterminate), [type="radio"]:not(:checked)) { border: 1px solid color-mix(in srgb, var(--foreground) 34%, transparent); background-color: var(--field); }
 
@@ -91,7 +91,7 @@
   .sidebar > nav li > a[aria-current="page"] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); font-weight: 500; }
   .sidebar > nav h3 { color: var(--sidebar-muted); font-size: var(--text-xs); font-weight: 400; letter-spacing: 0; text-transform: none; }
 
-  /* 手机底部栏：浮在内容上面。左边一条胶囊放页签，右边一个圆按钮放主操作。选中是一块灰底，图标用实心的 */
+  /* Mobile bottom tabbar: floats over content. Left capsule holds tabs, right circular button holds the primary action. Active tab uses a subtle fill and solid icon */
   .tabbar { --bar-r: calc(var(--control-r) * 4); position: absolute; inset: auto 1.25rem calc(1rem + env(safe-area-inset-bottom)); z-index: 5; display: flex; justify-content: space-between; gap: 0.75rem; pointer-events: none; }
   .tabbar > * { pointer-events: auto; border-radius: var(--bar-r); }
   .tabbar > div {
@@ -129,7 +129,7 @@
   [data-action-error] { flex-basis: 100%; }
   :is(footer, [data-bulk]):has([data-action-error]) { flex-wrap: wrap; }
   @media (width < 48rem) {
-    /* 小于 16px 时，iPhone 点输入框会放大整个页面 */
+    /* Prevent iOS Safari from zooming the page when focusing inputs smaller than 16px */
     :is(.input-group > input, .field > :is(input, select, textarea), .input, .textarea, select.select) { font-size: 1rem; }
     .sidebar > nav li > a { height: 2.75rem; }
   }

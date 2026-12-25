@@ -1,97 +1,97 @@
-# 展示页
+# Showcase Pages
 
-## 挑样张
+## Pick a Specimen
 
-样张的图和代码都在 `specimens/`。先打开图看，挑气质对的，不用题材一样。
+Images and source code for all specimens live under `specimens/`. Open the preview images first and pick by tone—the subject matter does not have to match.
 
-| 想要的感觉、题材 | 起点 |
+| Tone or subject | Starter / specimen |
 |---|---|
-| 简约、苹果风，讲清楚一个产品 | `landing` |
-| 照片铺满，浮着玻璃导航和控件，民宿、旅行、户外、音乐 | `glass`，读 [glass.md](glass.md) |
-| 极简黑白，技术产品、AI 产品、开发者工具 | `web/19` |
-| 留白、安静，家居、设计师店铺、作品集 | `web/20`、`web/18`（深色，摄影） |
-| 一个字或一个符号当主角，品牌发布、小公司官网 | `east/11`、`web/06` |
-| 报纸头版的冲击力，媒体、调研、观点 | `web/01` |
-| 撞色大色块，活动、影展、榜单 | `web/02`、`web/03` |
-| 几何插画，教育、剧场、儿童 | `web/10`、`web/05`、`east/09` |
-| 圆润可爱，消费类应用、学习、报名 | `web/04` |
-| 声音、音乐、播客 | `web/08` |
-| 天文、科学、户外图录 | `web/07`、`east/08` |
-| 游戏感、怀旧 | `web/09` |
-| 个人主页、简历 | `web/11` |
-| 文档、教程、帮助中心 | `web/15` |
-| 社区、内容列表 | `web/17` |
-| 长文、口述史、图录 | `east/01`、`east/02` |
-| 书店、游记、文创 | `east/03` |
-| 咖啡、茶、复古海报 | `east/04` |
-| 展览、活动海报 | `east/05`、`east/10` |
-| 夜市、唱片、小吃、街区 | `east/06` |
-| 节气、文旅、户外路线 | `east/07` |
-| 数据多的专题、年报、攻略 | `east/12` |
+| Minimal, Apple-inspired product explanation | `landing` |
+| Full-bleed photography with floating glass navigation and controls (stays, travel, outdoors, music) | `glass` — read [glass.md](glass.md) |
+| Crisp monochrome tech, AI, or developer tools | `web/19` |
+| Generous whitespace, quiet tone for home goods, studios, portfolios | `web/20`, `web/18` (dark, photography) |
+| One glyph or symbol as hero (brand launches, small company sites) | `east/11`, `web/06` |
+| Newspaper front-page punch (media, research, essays) | `web/01` |
+| Bold color-blocked contrast (events, film festivals, rankings) | `web/02`, `web/03` |
+| Geometric illustration (education, theater, kids) | `web/10`, `web/05`, `east/09` |
+| Rounded, playful consumer apps, learning, sign-ups | `web/04` |
+| Audio, music, podcasts | `web/08` |
+| Astronomy, science, outdoor field guides | `web/07`, `east/08` |
+| Game-inspired, retro | `web/09` |
+| Personal site, resume | `web/11` |
+| Docs, tutorials, help centers | `web/15` |
+| Community, content feeds | `web/17` |
+| Long-form essays, oral history, monographs | `east/01`, `east/02` |
+| Bookstores, travelogues, stationery | `east/03` |
+| Coffee, tea, vintage posters | `east/04` |
+| Exhibitions, event posters | `east/05`, `east/10` |
+| Night markets, records, street food, neighborhoods | `east/06` |
+| Seasonal calendars, cultural tourism, outdoor routes | `east/07` |
+| Data-rich features, annual reports, guides | `east/12` |
 
-手机应用从 `--from=phone` 开始，这些图用来参考气质：任务和笔记 `app/10`，健康 `app/09`、`app/11`，记账 `app/04`，户外地图 `app/06`，内容流 `app/07`，阅读 `app/12`，相机和专业工具 `app/05`，音频 `app/01`，小工具 `app/03`，天气和媒体 `app/02`，搜索和命令 `app/08`。
+Mobile apps start from `--from=phone`; use these images for tone: tasks and notes `app/10`, health `app/09` and `app/11`, expense tracking `app/04`, outdoor maps `app/06`, content feeds `app/07`, reading `app/12`, camera and pro tools `app/05`, audio `app/01`, utilities `app/03`, weather and media `app/02`, search and commands `app/08`.
 
-## 用 landing
+## Using `landing`
 
-- 首屏正好一屏高。有产品照片就放照片；没有就画产品，把 `<img>` 换成 `<svg class="product">`，它会完整露出来，不被切掉。
-- 产品图照 `#color` 那一段水壶的画法：轮廓、横向明暗、分开的部件、脚下的影子。光、雾、水流这类效果画得淡，只当陪衬。
-- 数字、产品特写、可以动手的演示、规格、购买，这五段的顺序可以换，段数可以减，字号不要加。
+- The hero fits cleanly in a single viewport. Use a product photo if available; otherwise draw the product and replace `<img>` with `<svg class="product">`, which displays in full without cropping.
+- Match the kettle illustration in `#color`: crisp silhouette, horizontal shading, distinct parts, and a grounded shadow beneath. Keep light, steam, and water effects subtle and secondary.
+- The five sections—key numbers, product close-up, interactive demo, specs, and purchase—can be reordered or trimmed, but do not enlarge the type scale.
 
-## 改样张
+## Adapting a Specimen
 
-一定要换三样，留下骨架、字号关系和气质：
+Always replace three things while keeping the skeleton, typographic scale, and tone:
 
-1. **字**：换成真实的标题和内容。标题写这家独有的事实或主张，把名字换掉还说得通的标题不要用。
-2. **颜色**：从题材里的一样具体的东西取，比如路灯、搪瓷盘、牛皮纸箱。说得出“这是什么东西的颜色”才算取到。2 到 3 个有颜色的，加一组深浅。拿不准色值时，用 `color.mjs` 从中国传统颜色里按色系或名字查，见 [color.md](color.md)。
-3. **主角图形**：换成这个题材里的东西。
+1. **Copy**: replace with real headlines and content. Write a claim or fact unique to this subject—if swapping the brand name still makes the headline work, rewrite it.
+2. **Color**: sample from one concrete object in the subject (a streetlamp, enamel plate, kraft shipping box). You know you found it when you can name the object it came from. Use 2–3 chromatic colors plus a neutral ramp. When unsure of exact values, query traditional colors with `color.mjs` (see [color.md](color.md)).
+3. **Hero visual**: swap in imagery belonging to the subject.
 
-字号先定一套：大字一到两种，小标题一种，正文一种，说明一种。后面几屏都从这一套里取，不临时加。
+Lock one type scale up front: one or two display sizes, one subheading, one body size, and one caption size. Draw every subsequent section from that set instead of improvising.
 
-避开这几套配色：米色底配陶土或深绿，近黑底配荧光色，白底配靛紫。
+Avoid these cliché palettes: beige background with terracotta or deep green, near-black background with neon glow, and white background with indigo-purple.
 
-## 往下的每一屏
+## Sections Below the Fold
 
-样张只有第一屏。写代码前先列一张表：每一屏讲什么、用什么形式、主角是什么。相邻两屏不用同一种形式，主角写不出来就说明这一屏还没想好。一般 5 到 7 屏。
+Specimens only cover the first screen. Before coding, draft a table listing what each section communicates, which layout form it uses, and what the hero visual is. Never repeat the same form in adjacent sections; if you cannot name the visual anchor, the section is not ready yet. Aim for 5 to 7 sections total.
 
-| 形式 | 适合讲什么 |
+| Form | Good for |
 |---|---|
-| 产品界面或实物，用细线标注两三处 | 长什么样，哪里特别 |
-| 能动手的小演示：滑块、切换、选择 | 核心的用法 |
-| 一个很大的数字，旁边一句条件 | 最有说服力的事实 |
-| 前后对比，两幅图只差一处 | 有什么变化 |
-| 贯穿全宽的地图、剖面或时间轴 | 路线、过程、一天的安排 |
-| 一句大字占满一屏 | 最重要的一句话 |
-| 窄栏长文配一张图 | 来历、做这件事的人 |
-| 细线列表 | 规格、日程、价格、常见问题 |
-| 一张出血的大照片 | 现场是什么样子 |
-| 一个动作，周围留空 | 结尾：购买、报名、联系 |
+| Product UI or object with 2–3 hairline callouts | What it looks like and what makes it distinctive |
+| Interactive mini-demo: slider, toggle, picker | Core usage |
+| One oversized number with a brief qualifier | Most persuasive fact |
+| Before/after comparison differing in one detail | What changed |
+| Full-width map, cross-section, or timeline | Route, process, or schedule of a day |
+| Single giant statement filling the viewport | Most important sentence |
+| Narrow text column paired with one image | Origin story or the people behind it |
+| Hairline-ruled list | Specs, schedule, pricing, FAQ |
+| Full-bleed photograph | What being there looks like |
+| One action surrounded by open space | Closing: buy, register, contact |
 
-时间、地点、价格写成清楚的列表，不拆成卡片。
+Write times, locations, and prices as crisp lists—do not split them into cards.
 
-## 照片
+## Photography
 
 ```bash
-node <本 skill 目录>/scripts/photo.mjs find coffee roasting --shape=wide
-node <本 skill 目录>/scripts/photo.mjs get 497 img/hero.jpg --width=2000
+node <skill-dir>/scripts/photo.mjs find coffee roasting --shape=wide
+node <skill-dir>/scripts/photo.mjs get 497 img/hero.jpg --width=2000
 ```
 
-目录里有 755 张挑过的可商用照片：风景、食物、室内、物件、手艺、运动、建筑、城市、旅行。`get` 会打印主体位置和署名，署名写进页脚。下载后打开看一眼，确认内容和文字说的是一回事。
+The catalog holds 755 curated commercially usable photos spanning landscapes, food, interiors, objects, craft, sports, architecture, cities, and travel. `get` prints focal-point placement and attribution; add the attribution to the footer. Open the downloaded image to verify it actually matches the copy.
 
-- 没有合适的照片，就用不靠照片的样张，靠大字、几何图形或数据当画面。放一张不相干的照片比没有更糟。
-- 产品本身没有照片时，画一个简单准确的正面图，比画一个复杂的立体图更像样。人物不要画。
+- If no photo fits, pick a non-photographic specimen driven by display type, geometry, or data. An unrelated photo is worse than none.
+- When no product photo exists, draw a clean, accurate front elevation rather than a messy 3D render. Do not draw people.
 
-## 字体
+## Fonts
 
-样张默认去掉外部字体链接。先用系统字体；有许可的本机 WOFF2 可离线嵌入。字体脚本会更新指定 HTML，先确认修改范围。公司、内部、敏感页面禁止把内容或字符集发给字体服务。
+Starters strip external font links by default. Start with system fonts; embed licensed local WOFF2 files offline when needed. The font script edits the target HTML, so confirm scope first. Never send internal or sensitive copy or character sets to external font services.
 
 ```bash
-node <本 skill 目录>/scripts/font.mjs index.html "Noto Serif SC" 900 --local=title.woff2
-# 仅当文字已公开并获准传给 Google Fonts，才显式启用联网子集（改字后需重新生成）：
-node <本 skill 目录>/scripts/font.mjs index.html "Noto Serif SC" 900 "公开标题" --allow-network
+node <skill-dir>/scripts/font.mjs index.html "Noto Serif SC" 900 --local=title.woff2
+# Only when copy is public and approved for Google Fonts, opt in to a networked subset (regenerate if copy changes):
+node <skill-dir>/scripts/font.mjs index.html "Noto Serif SC" 900 "Public Title" --allow-network
 ```
 
-常用的有 `Noto Sans SC` 900（厚重）、`Noto Serif SC` 900 或 300（宋体）、`ZCOOL XiaoWei` 400（细瘦的宋体）、`LXGW WenKai TC` 700（楷体）、`ZCOOL QingKe HuangYou` 400（窄长）。一页最多两种，正文用系统字体。苹果风不嵌字体。
+Common CJK/multilingual options include `Noto Sans SC` 900 (heavy), `Noto Serif SC` 900 or 300 (serif), `ZCOOL XiaoWei` 400 (slender serif), `LXGW WenKai TC` 700 (script/kai), and `ZCOOL QingKe HuangYou` 400 (condensed). Use at most two display families per page and system fonts for body text. The `apple` look embeds no custom fonts.
 
-## 手机
+## Mobile
 
-标题缩到一行能放下 5 到 8 个字。画面重新构图，不等比缩小。主按钮在第一屏里，高度 44px 以上。
+Scale headlines so 5–8 CJK characters (or 2–4 short English words) fit on one line. Recompose the visual rather than scaling down proportionally. Keep the primary action visible above the fold at 44px height or taller.

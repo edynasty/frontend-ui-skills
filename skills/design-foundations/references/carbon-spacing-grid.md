@@ -1,89 +1,89 @@
-# IBM Carbon：2px–160px 间距与 2x Grid
+# IBM Carbon: 2px–160px Spacing and 2x Grid
 
-适用：数据密集型企业界面、表格行高、字段高度、栅格。
+Use for: data-dense enterprise interfaces, table row heights, field heights, and grid layouts.
 
-## 间距 Token
+## Spacing Tokens
 
-| Token | rem | px | 常见用途 |
+| Token | rem | px | Common Usage |
 |---|---|---|---|
-| `$spacing-01` | 0.125 | 2 | 极小间隙 |
-| `$spacing-02` | 0.25 | 4 | 图标与文字 |
-| `$spacing-03` | 0.5 | 8 | 紧凑组件内部 |
-| `$spacing-04` | 0.75 | 12 | 控件之间 |
-| `$spacing-05` | 1 | 16 | 卡片内边距、常规组件间距 |
-| `$spacing-06` | 1.5 | 24 | 组之间 |
-| `$spacing-07` | 2 | 32 | 区块内 |
-| `$spacing-08` | 2.5 | 40 | 区块之间 |
-| `$spacing-09` | 3 | 48 | 较大区块 |
-| `$spacing-10` | 4 | 64 | 页面分区 |
-| `$spacing-11` | 5 | 80 | 页面分区 |
-| `$spacing-12` | 6 | 96 | 大留白 |
-| `$spacing-13` | 10 | 160 | 首屏/展示页大留白 |
+| `$spacing-01` | 0.125 | 2 | Tiny hair-width gap |
+| `$spacing-02` | 0.25 | 4 | Icon-to-text gap |
+| `$spacing-03` | 0.5 | 8 | Tight component internals |
+| `$spacing-04` | 0.75 | 12 | Between controls |
+| `$spacing-05` | 1 | 16 | Card padding, standard component spacing |
+| `$spacing-06` | 1.5 | 24 | Between groups |
+| `$spacing-07` | 2 | 32 | Within sections |
+| `$spacing-08` | 2.5 | 40 | Between sections |
+| `$spacing-09` | 3 | 48 | Larger sections |
+| `$spacing-10` | 4 | 64 | Page regions |
+| `$spacing-11` | 5 | 80 | Page regions |
+| `$spacing-12` | 6 | 96 | Large whitespace |
+| `$spacing-13` | 10 | 160 | Hero/showcase large whitespace |
 
-`01–05` 多用于组件内部和组件之间，`06` 以上用于布局。Carbon 的 "mini unit" 是 `8px`，栅格与尺寸大多是它的倍数。
+`01–05` are mostly used inside and between components; `06` and above are used for layout. Carbon's "mini unit" is `8px`, and most grid and component dimensions are multiples of it.
 
 ## 2x Grid
 
-| 断点 | 宽度 | 列数 | 页面边距 |
+| Breakpoint | Width | Columns | Page Margin |
 |---|---|---|---|
-| sm | `320–671px` | 4 | 0（列自带 16px 内边距） |
+| sm | `320–671px` | 4 | 0 (columns carry 16px side padding) |
 | md | `672–1055px` | 8 | 16px |
 | lg | `1056–1311px` | 16 | 16px |
 | xlg | `1312–1583px` | 16 | 16px |
 | max | `≥ 1584px` | 16 | 24px |
 
-- 栏间距（gutter）模式：wide `32px`（每列左右各 16px，默认）、narrow `16px`、condensed `1px`（紧贴的卡片/图块）。
-- "2x" 指布局尺寸成倍关系：元素宽度、间距倾向于 2 的倍数，便于对齐。
+- Gutter modes: wide `32px` (16px on each side of a column, default), narrow `16px`, condensed `1px` (tightly abutted cards/tiles).
+- "2x" refers to doubling relationships in layout dimensions: element widths and spacing favor multiples of 2 for crisp alignment.
 
-## 字段与表格密度
+## Field and Table Density
 
-| 元素 | sm | md | lg |
+| Element | sm | md | lg |
 |---|---|---|---|
-| 输入框/下拉高度 | 32px | 40px（默认） | 48px |
+| Input/select height | 32px | 40px (default) | 48px |
 
-| 表格行尺寸 | 行高 |
+| Table Row Size | Row Height |
 |---|---|
 | xs | 24px |
 | sm | 32px |
 | md | 40px |
-| lg（默认） | 48px |
+| lg (default) | 48px |
 | xl | 64px |
 
-## 排版（IBM Plex，正文 14px）
+## Typography (IBM Plex, 14px Body)
 
-| Token | 字号 / 行高 |
+| Token | Size / Line Height |
 |---|---|
 | label-01 / helper-text-01 | 12 / 16 |
 | body-compact-01 | 14 / 18 |
 | body-01 | 14 / 20 |
-| body-compact-02 / body-02 | 16 / 22（compact）/ 24 |
-| heading-01 | 14 / 18（Semibold） |
-| heading-02 | 16 / 24（Semibold） |
+| body-compact-02 / body-02 | 16 / 22 (compact) / 24 |
+| heading-01 | 14 / 18 (Semibold) |
+| heading-02 | 16 / 24 (Semibold) |
 | heading-03 | 20 / 28 |
 | heading-04 | 28 / 36 |
 | heading-05 | 32 / 40 |
 
-## 动效
+## Motion
 
-| 时长 Token | 值 | 用途 |
+| Duration Token | Value | Usage |
 |---|---|---|
-| fast-01 | 70ms | 微交互（按钮、开关） |
-| fast-02 | 110ms | 微交互、小元素淡入 |
-| moderate-01 | 150ms | 小元素展开 |
-| moderate-02 | 240ms | 中等元素展开、提示 |
-| slow-01 | 400ms | 大元素展开、弹窗 |
-| slow-02 | 700ms | 背景/大面积变化 |
+| fast-01 | 70ms | Micro-interactions (buttons, switches) |
+| fast-02 | 110ms | Micro-interactions, small-element fade-ins |
+| moderate-01 | 150ms | Small-element expansion |
+| moderate-02 | 240ms | Medium-element expansion, tooltips |
+| slow-01 | 400ms | Large-element expansion, dialogs |
+| slow-02 | 700ms | Background/large-surface transitions |
 
-| 曲线 | productive（功能型） | expressive（表现型） |
+| Curve | productive | expressive |
 |---|---|---|
 | standard | `cubic-bezier(0.2, 0, 0.38, 0.9)` | `cubic-bezier(0.4, 0.14, 0.3, 1)` |
 | entrance | `cubic-bezier(0, 0, 0.38, 0.9)` | `cubic-bezier(0, 0, 0.3, 1)` |
 | exit | `cubic-bezier(0.2, 0, 1, 0.9)` | `cubic-bezier(0.4, 0.14, 1, 1)` |
 
-业务操作界面用 productive，只有引导、强调时刻才用 expressive。
+Use `productive` curves for operational business UI; reserve `expressive` curves for onboarding and emphasis moments.
 
-## 落到项目
+## Applying to Projects
 
-- 间距阶梯与 Carbon `01–11` 一一对应（缺 `96`、`160`，后台页面基本不用）。
-- Carbon 默认表格行 48px，偏宽松；项目有密度规范时沿用项目规范。
-- 圆角：Carbon 基本直角；其他项目圆角按项目设计语言。
+- The unified spacing scale maps 1-to-1 to Carbon `01–11` (omitting `96` and `160`, which back-office pages rarely need).
+- Carbon's default 48px table row height is relatively spacious; follow the project's own density specification when one exists.
+- Border radius: Carbon is largely square (`0`); follow the project's design language for other products.

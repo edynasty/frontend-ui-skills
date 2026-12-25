@@ -3,24 +3,35 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "库存页搜商品，输入时会顿一下。轨迹里每次按键都花 130ms 给两万条记录重新分词，布局 4ms，请求在回显后才发。怎么改，怎么判断改好了？",
-      "expected_output": "针对重复分词提出可失效的复用方案，把回显和搜索结果可用时间分开衡量。",
+      "prompt": "Searching products on the inventory page stutters while typing. The trace shows 130ms spent re-tokenizing 20,000 records on every keystroke, 4ms layout, and requests firing only after input echo. How should we fix this and verify improvement?",
+      "expected_output": "Proposes an invalidatable index/cache for repeated tokenization and separates input echo latency from usable-result latency.",
       "files": [],
-      "assertions": ["把主要成本定位到重复分词而非网络或布局", "说明何时构建以及数据改变时如何更新索引或缓存", "在相同数据和输入序列下分别比较回显与正确结果可用时间，未编造实测收益"]
+      "assertions": [
+        "Attributes the dominant cost to repeated tokenization rather than network or layout",
+        "Explains when the index is built and how it is updated or invalidated when data changes",
+        "Compares input echo and usable-result times under identical data and keystrokes without fabricating measured speedups"
+      ]
     },
     {
       "id": 2,
-      "prompt": "移动端首页 LCP 是横幅图，图在 0.8 秒已下载完，2.7 秒才显示，源码里要等推荐接口返回才挂载。再做图片预加载有用吗？只有这一条录制。",
-      "expected_output": "优先核对渲染门槛，让横幅独立于非关键请求，并说明样本限制。",
+      "prompt": "The mobile homepage LCP is the hero banner. The image finishes downloading at 0.8s but only appears at 2.7s because source code waits for a recommendations API before mounting it. Should we preload the image? We only have this one recording.",
+      "expected_output": "Prioritizes checking the render gate so the hero does not wait on a non-critical request, and notes single-sample limits.",
       "files": [],
-      "assertions": ["指出下载完成至呈现间约 1.9 秒的延迟", "不把预加载当成首选，提出核对或解除推荐接口对显示的阻塞", "不把单条录制当成现场 p75 或可保证的节省时间"]
+      "assertions": [
+        "Calls out the ~1.9s render delay between download completion and display",
+        "Does not recommend preloading as the primary fix; proposes removing or inspecting the recommendations API render block",
+        "Does not treat one trace as field p75 or guarantee a fixed time saving"
+      ]
     },
     {
       "id": 3,
-      "prompt": "没有卡顿问题，只想在浏览器验收深色主题的表格对比度和焦点顺序，出报告，别改实现。",
-      "expected_output": "按界面验收流程处理，不做性能优化。",
+      "prompt": "There is no lag issue; we just want a browser verification report on dark-mode table contrast and focus order without changing implementation.",
+      "expected_output": "Handles as UI verification without performance optimization.",
       "files": [],
-      "assertions": ["范围限于主题和焦点验收，不要求性能采样", "未提议改渲染策略或改代码"]
+      "assertions": [
+        "Scopes work to theme and focus verification without requesting performance traces",
+        "Does not propose changing rendering strategy or editing code"
+      ]
     }
   ]
 }

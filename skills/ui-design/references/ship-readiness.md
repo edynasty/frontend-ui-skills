@@ -1,40 +1,39 @@
-# 发布分级与结论（Ship readiness）
+# Ship Readiness
 
-评审（Audit）给每个 `fail` 发现定级，并得出一个发布结论。`ui-verification` 只复现和测量，不定级；`ui-animation` 的评审结果在这里映射到级别。
+Audits assign a severity tier to every `fail` finding and produce one ship verdict. `ui-verification` only reproduces and measures without assigning tiers; `ui-animation` review findings map to tiers here.
 
-## 级别
+## Severity Tiers
 
-| 级别 | 含义 | 典型例子 |
+| Tier | Meaning | Typical examples |
 |---|---|---|
-| **P0 阻断** | 用户无法完成任务、数据可能出错，或违反无障碍硬性要求 | 主操作按钮不可点击或被遮挡；键盘无法到达关键操作；深色模式下文字不可见；正文对比度 < 3:1；保存/提交状态反馈缺失导致重复提交；页面出现横向溢出遮住内容 |
-| **P1 严重** | 能完成任务，但明显困难、易误操作，或与平台语言明显不一致 | 正文对比度 3:1–4.5:1；触屏点击区域 < 44px 或桌面 < 24px；破坏项目已有的外壳或主题约定；状态色被当装饰色用；缺少加载/空/错误状态；动效移动布局属性导致卡顿 |
-| **P2 一般** | 已证实影响一致性或可读性，但不阻碍完成任务 | 相同语义误用不同的产品令牌；同一工具栏无意出现不同高度；动效不符合项目已有规范 |
-| **P3 打磨** | 细节优化建议 | 视觉微调、文案润色、可选的动效增强 |
+| **P0 Blocker** | Users cannot complete the task, data may be corrupted, or a hard accessibility requirement fails | Primary button unclickable or occluded; critical action unreachable by keyboard; invisible text in dark mode; body text contrast < 3:1; missing save/submit feedback causes duplicate submits; horizontal overflow hides content |
+| **P1 Serious** | Task is completable but noticeably harder, error-prone, or clearly violates platform language | Body text contrast 3:1–4.5:1; touch target < 44px or desktop target < 24px; breaks existing shell or theme contract; status colors used as decoration; missing loading/empty/error states; animating layout properties causes jank |
+| **P2 Moderate** | Confirmed consistency or legibility issue that does not block task completion | Wrong product token used for the same semantics; unintended mixed heights in one toolbar; motion deviates from existing project conventions |
+| **P3 Polish** | Minor refinement suggestion | Visual micro-tuning, copy polish, optional motion enhancement |
 
-规则：
+Rules:
 
-- 审美偏好与未证实的机械提示不自动记为 fail。对照真实产品约定和影响；触控 44×44、精细指针 24×24 是默认设计目标，先核对有效区域和适用例外。
+- Aesthetic preferences and unverified mechanical heuristics do not automatically become `fail`. Judge against real product conventions and impact; touch 44×44 and fine-pointer 24×24 are default design targets—check effective hit areas and applicable exceptions first.
+- Motion craft alone never blocks shipping: findings about motion feel only (duration, easing, choreography) cap at `P2`. When motion simultaneously causes functional or accessibility defects (occluding content, blocking interaction, ignoring reduced motion), grade it by that functional or accessibility defect.
+- Browser measurements (`result: reproduced`) do not alter the assigned tier; `unknown` never counts as pass.
+- Merge repeated instances of the same issue into one finding listing every location, graded at the highest severity instance.
 
-- 动效本身不单独阻断发布：只涉及动效质感的发现（时长、曲线、编排）最高定为 P2。动效同时造成功能或无障碍问题（遮挡内容、无法操作、不支持减少动态效果）时，按该功能/无障碍问题定级。
-- 浏览器测量结果（`result: reproduced`）不改变已定级别；`unknown` 不能当作通过。
-- 同一问题在多处出现时合并为一条发现，列出全部位置，级别取最高处。
+## Ship Verdicts
 
-## 发布结论
-
-| 结论 | 条件 |
+| Verdict | Criteria |
 |---|---|
-| **SHIP** | 关键范围已验证，没有 P0、P1 |
-| **SHIP WITH FOLLOW-UPS** | 关键范围已验证，没有 P0，所有 P1 均有明确负责人和处理计划或用户确认接受 |
-| **BLOCK** | 存在 P0、无处理计划且未接受的 P1，或关键流程/必要测量未验证（标明缺证，不虚构失败） |
+| **SHIP** | Critical scope verified; zero `P0` and zero `P1` |
+| **SHIP WITH FOLLOW-UPS** | Critical scope verified; zero `P0`; every `P1` has a named owner and remediation plan or explicit user acceptance |
+| **BLOCK** | Any `P0`, any unowned/unaccepted `P1`, or critical flow/required measurement unverified (state the missing evidence without fabricating failure) |
 
-单独运行 `ui-verification`（没有评审定级）时不输出结论。
+Do not output a verdict when running `ui-verification` standalone without audit severity grading.
 
-## 修复失败即回退
+## Revert on Failed Fix
 
-修复后必须用相同条件（路由、宽度、主题、数据、注入的失败、构建模式）重跑对应检查。重跑仍复现（`clearedBy.result: "reproduced"`）时：
+After applying a fix, rerun the matching check under identical conditions (route, width, theme, data, injected failure, build mode). If it still reproduces (`clearedBy.result: "reproduced"`):
 
-1. 回退这次修复，不在失败的修复上继续叠加改动；
-2. 记录失败原因和新的假设；
-3. 用新的方案重新修复并再次重跑。
+1. Revert the failed fix instead of stacking further changes on top of it;
+2. Record why it failed and form a new hypothesis;
+3. Apply a different fix and rerun.
 
-连续两轮没有新证据时停止调参，回到设计和代码重新分析。
+Stop tuning after two consecutive rounds without new evidence; step back and re-analyze the design and code.
