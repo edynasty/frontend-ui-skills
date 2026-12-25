@@ -138,7 +138,7 @@ if [ -n "$REPO" ]; then
   echo "[3] Git Worktree Safety Audit ($REPO)"
   python3 - "$REPO" "$BASE_REF" "$APPLY_WORKTREES" ${WORKTREES[@]+"${WORKTREES[@]}"} <<'PY'
 from pathlib import Path
-import os, shutil, subprocess, sys
+import os, re, shutil, subprocess, sys
 
 repo, base, apply = sys.argv[1:4]
 repo = Path(repo).resolve(strict=True)
@@ -179,6 +179,22 @@ base_sha = resolve(base)
 if not base_sha: sys.exit('error: cannot resolve integration ref')
 print(f'  integration: {base} ({base_sha[:12]})')
 lsof = shutil.which('lsof')
+UNRELATED_MOUNT_WARN = re.compile(r"^lsof: WARNING: can't stat\(\) \S+ file system (/.+)$")
+
+def has_unexpected_lsof_stderr(raw_stderr, target_path):
+    lines = raw_stderr.decode('utf-8', 'replace').splitlines()
+    i = 0
+    while i < len(lines):
+        m = UNRELATED_MOUNT_WARN.match(lines[i])
+        if m:
+            mnt = Path(m.group(1).strip())
+            if mnt != target_path and mnt not in target_path.parents and target_path not in mnt.parents:
+                i += 1
+                if i < len(lines) and lines[i].strip() == 'Output information may be incomplete.':
+                    i += 1
+                continue
+        return True
+    return False
 
 def reason(path, wt):
     if not path.is_dir() or {'prunable','bare','locked','detached'} & wt.keys(): return 'missing, locked, bare or detached'
@@ -195,7 +211,7 @@ def reason(path, wt):
         usage = subprocess.run([lsof, '-nP', '-F', 'p', '+D', path], capture_output=True, timeout=8)
     except (OSError, subprocess.TimeoutExpired):
         return 'cannot determine activity'
-    if usage.stdout or usage.stderr or usage.returncode != 1: return 'in use or activity unknown'
+    if usage.stdout or usage.returncode != 1 or has_unexpected_lsof_stderr(usage.stderr, path): return 'in use or activity unknown'
 
 plans = []
 for path, wt in all_wt.items():
