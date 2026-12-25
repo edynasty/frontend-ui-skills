@@ -1,0 +1,42 @@
+{
+  "name": "frontend-ui-skills",
+  "version": "0.1.0",
+  "description": "14 framework-neutral frontend UI & desktop design Agent Skills for Antigravity, Claude Code, Codex, and compatible agents",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-skills",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "frontend",
+    "ui-design",
+    "design-system",
+    "ux",
+    "skills"
+  ],
+  "homepage": "https://github.com/edynasty/frontend-ui-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edynasty/frontend-ui-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/edynasty/frontend-ui-skills/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "frontend-ui-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

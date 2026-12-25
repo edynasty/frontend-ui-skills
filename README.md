@@ -13,6 +13,42 @@ See [skills/README.md](skills/README.md) for the full skill catalog.
 
 ## Quick Install
 
+### Option 1: `npx` (npm package, recommended standalone)
+
+```bash
+# List bundled skills
+npx frontend-ui-skills --list
+
+# Preview copies, symlinks, pruning, and conflicts (no changes made)
+npx frontend-ui-skills --dry-run
+
+# Install all 14 skills (fails safely without deleting anything if conflicts exist)
+npx frontend-ui-skills
+
+# Install only selected skills (repeatable or comma-separated)
+npx frontend-ui-skills --skill ui-design,ui-verification
+
+# Back up conflicting files/dirs to ~/.agents/.backup-frontend-ui-skills-<timestamp>/ and replace
+npx frontend-ui-skills --replace
+
+# Remove only skills managed by this CLI (leaves unrelated skills intact)
+npx frontend-ui-skills --uninstall
+```
+
+`npx frontend-ui-skills` copies each skill into `~/.agents/skills/<name>` (never symlinking into the ephemeral `npx` cache) and tracks ownership in `~/.agents/.frontend-ui-skills-manifest.json`. Subsequent upgrades update unmodified managed copies automatically; locally edited skills are protected unless `--replace` is passed.
+
+### Option 2: `npx skills` (skills.sh)
+
+```bash
+# List discoverable skills
+npx skills add edynasty/frontend-ui-skills --list
+
+# Install from GitHub
+npx skills add edynasty/frontend-ui-skills
+```
+
+### Option 3: Git clone + symlink installer
+
 ```bash
 git clone https://github.com/edynasty/frontend-ui-skills.git
 cd frontend-ui-skills
@@ -31,13 +67,13 @@ Other flags:
 
 - `--uninstall`: remove only symlinks pointing into this repository's `skills/` directory; leaves all other skills intact.
 
-The installer manages only the 14 skills in this repository (and automatically prunes orphaned symlinks pointing into this repo's `skills/` directory when skills are removed). It never modifies unrelated skills in `~/.agents/skills`, `~/.claude/skills`, or `~/.codex/skills`, and never symlinks `skills/README.md` into `~/.agents/skills`.
+Both installers manage only the 14 skills in this repository (and automatically prune orphaned managed entries when skills are removed during a full install). They never modify unrelated skills in `~/.agents/skills`, `~/.claude/skills`, or `~/.codex/skills`, and never install `skills/README.md` into `~/.agents/skills`.
 
 ## Multi-Agent Discovery
 
-| Path | Consumer | Link |
+| Path | Consumer | Install target |
 |---|---|---|
-| `~/.agents/skills/<name>` | Antigravity, `omp`, general agents | Symlink to `<repo>/skills/<name>` |
+| `~/.agents/skills/<name>` | Antigravity, `omp`, general agents | Copied directory (`npx frontend-ui-skills`) or symlink to `<repo>/skills/<name>` (`./scripts/install.sh`) |
 | `~/.claude/skills/<name>` | Claude Code | Relative symlink `../../.agents/skills/<name>` |
 | `~/.codex/skills/<name>` | Codex | Relative symlink `../../.agents/skills/<name>` |
 

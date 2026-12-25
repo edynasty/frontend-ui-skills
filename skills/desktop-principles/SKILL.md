@@ -1,8 +1,6 @@
 ---
 name: desktop-principles
 description: "Desktop-specific UX principles - hover states, pointer precision, keyboard shortcuts, multi-window, focus management. Covers macOS, Windows, Linux, web desktop."
-metadata:
-  internal: true
 ---
 
 # Desktop Principles
