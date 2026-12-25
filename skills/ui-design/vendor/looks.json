@@ -1,0 +1,258 @@
+{
+  "简约": {
+    "note": "黑白灰，黑色主按钮，像 Vercel、Linear 浅色版。内部工具和 SaaS 的稳妥选择",
+    "style": "nova",
+    "gray": "gray",
+    "shell": "inset",
+    "light": {
+      "primary": "#202020",
+      "primary-foreground": "#ffffff"
+    },
+    "dark": {
+      "primary": "#eeeeee",
+      "primary-foreground": "#191919"
+    }
+  },
+  "苹果": {
+    "note": "白底、浅灰侧栏、系统蓝、圆润的控件，像 macOS 和 iCloud 网页版",
+    "style": "luma",
+    "gray": "gray",
+    "radius": "0.75rem",
+    "control-r": "999px",
+    "shell": "inset",
+    "light": {
+      "foreground": "#1d1d1f",
+      "primary": "#0071e3",
+      "primary-foreground": "#ffffff",
+      "muted": "#f5f5f7",
+      "accent": "#f5f5f7",
+      "muted-foreground": "#6e6e73",
+      "border": "#e3e3e8",
+      "input": "#d2d2d7",
+      "sidebar": "#f5f5f7",
+      "sidebar-accent": "#e4e4e9",
+      "sidebar-muted": "#626267",
+      "destructive": "#d70015"
+    },
+    "dark": {
+      "background": "#1c1c1e",
+      "foreground": "#f5f5f7",
+      "card": "#2c2c2e",
+      "popover": "#2c2c2e",
+      "primary": "#0974df",
+      "primary-foreground": "#ffffff",
+      "chart-1": "#409cff",
+      "muted": "#2c2c2e",
+      "accent": "#3a3a3c",
+      "muted-foreground": "#a1a1a6",
+      "border": "#38383a",
+      "input": "#48484a",
+      "sidebar": "#141415",
+      "sidebar-accent": "#2c2c2e",
+      "sidebar-muted": "#a1a1a6",
+      "destructive": "#ff6961"
+    }
+  },
+  "通用": {
+    "note": "白底、蓝色主按钮、侧栏贴边，企业软件最熟悉的样子",
+    "line": true,
+    "style": "vega",
+    "gray": "slate",
+    "accent": "indigo",
+    "control-r": "0.375rem",
+    "shell": "flush"
+  },
+  "柔和": {
+    "note": "暖灰底、橙红主色、大圆角、间距宽松，适合面向普通人的产品",
+    "style": "maia",
+    "gray": "sand",
+    "accent": "tomato",
+    "radius": "1rem",
+    "control": "2.25rem",
+    "control-r": "999px",
+    "row": "0.75rem",
+    "font": "Figtree",
+    "shell": "float",
+    "light": {
+      "sidebar": "#f4f2f0",
+      "sidebar-accent": "#ffffff",
+      "sidebar-border": "#e9e8e6"
+    }
+  },
+  "紧凑": {
+    "note": "深色、字小行密、面板贴边，一屏放很多数据，适合监控、交易、运维",
+    "style": "mira",
+    "gray": "slate",
+    "accent": "blue",
+    "control": "1.75rem",
+    "control-r": "0.375rem",
+    "row": "0.375rem",
+    "small": true,
+    "shell": "flush",
+    "mode": "dark",
+    "dark": {
+      "primary": "#0d74ce",
+      "primary-foreground": "#ffffff",
+      "chart-1": "#70b8ff"
+    }
+  },
+  "直角": {
+    "note": "白底、直角、细线、等宽数字、橙色主色，适合技术类产品和开发者工具",
+    "line": true,
+    "style": "lyra",
+    "gray": "gray",
+    "accent": "orange",
+    "radius": "0rem",
+    "control-r": "0px",
+    "font": "IBM Plex Sans",
+    "digits": "Geist Mono",
+    "shell": "flush",
+    "light": {
+      "sidebar": "#ffffff",
+      "border": "#d9d9d9",
+      "sidebar-border": "#d9d9d9"
+    }
+  },
+  "杂志": {
+    "note": "宋体标题、直角、墨绿主色、留白大，适合品牌、出版、展览、酒店的后台",
+    "line": true,
+    "style": "sera",
+    "gray": "sage",
+    "radius": "0rem",
+    "control": "2.25rem",
+    "control-r": "0px",
+    "row": "0.875rem",
+    "heading": "Source Serif 4",
+    "shell": "flush",
+    "light": {
+      "primary": "#1f4a3a",
+      "primary-foreground": "#ffffff",
+      "sidebar": "#eef1f0",
+      "sidebar-accent": "#dfe5e2",
+      "sidebar-border": "#dfe2e0"
+    },
+    "dark": {
+      "primary": "#a3cfbb",
+      "primary-foreground": "#14211b"
+    }
+  },
+  "雾蓝": {
+    "note": "浅雾蓝侧栏、青蓝主色、圆润，适合医疗、教育、公共服务",
+    "style": "rhea",
+    "gray": "slate",
+    "control-r": "0.625rem",
+    "shell": "inset",
+    "light": {
+      "primary": "#0f6c86",
+      "primary-foreground": "#ffffff",
+      "muted": "#eef3f6",
+      "accent": "#eef3f6",
+      "border": "#dce4e9",
+      "input": "#c5d1d9",
+      "sidebar": "#e8eff3",
+      "sidebar-accent": "#ffffff",
+      "sidebar-border": "#dce4e9",
+      "sidebar-muted": "#546670",
+      "muted-foreground": "#566570"
+    },
+    "dark": {
+      "primary": "#4ccce6",
+      "primary-foreground": "#0d2b33"
+    }
+  },
+  "毛玻璃": {
+    "note": "照片做底，内容放在磨砂玻璃上，像 macOS 的窗口。个人工具、媒体、天气、家居、展示用的后台",
+    "style": "luma",
+    "gray": "gray",
+    "radius": "0.75rem",
+    "control-r": "999px",
+    "shell": "glass",
+    "light": {
+      "foreground": "#1d1d1f",
+      "primary": "#0062c4",
+      "primary-foreground": "#ffffff",
+      "muted": "rgb(0 0 0 / 0.055)",
+      "muted-foreground": "#4b4b52",
+      "accent": "rgb(0 0 0 / 0.06)",
+      "border": "rgb(0 0 0 / 0.1)",
+      "input": "rgb(0 0 0 / 0.16)",
+      "destructive": "#b3001b",
+      "sidebar": "transparent",
+      "sidebar-foreground": "#1d1d1f",
+      "sidebar-accent": "rgb(0 0 0 / 0.09)",
+      "sidebar-border": "rgb(0 0 0 / 0.1)",
+      "sidebar-muted": "#38383e",
+      "field": "rgb(255 255 255 / 0.62)",
+      "track": "rgb(0 0 0 / 0.08)"
+    },
+    "dark": {
+      "background": "#1c1c1f",
+      "foreground": "#f5f5f7",
+      "primary": "#0a6fd8",
+      "primary-foreground": "#ffffff",
+      "muted": "rgb(255 255 255 / 0.09)",
+      "muted-foreground": "#c0c0c7",
+      "accent": "rgb(255 255 255 / 0.1)",
+      "border": "rgb(255 255 255 / 0.13)",
+      "input": "rgb(255 255 255 / 0.18)",
+      "destructive": "#ff8078",
+      "sidebar": "transparent",
+      "sidebar-foreground": "#f5f5f7",
+      "sidebar-accent": "rgb(255 255 255 / 0.13)",
+      "sidebar-border": "rgb(255 255 255 / 0.12)",
+      "sidebar-muted": "#c0c0c7",
+      "field": "rgb(255 255 255 / 0.08)",
+      "track": "rgb(255 255 255 / 0.12)",
+      "chart-1": "#6cb4ff"
+    },
+    "wallpaper": "dunes"
+  },
+  "液态玻璃": {
+    "note": "在毛玻璃上，侧栏或底部页签换成会弯折光线的玻璃，像 iOS 26。手机应用、播放器、相册、地图",
+    "style": "luma",
+    "gray": "gray",
+    "radius": "0.75rem",
+    "control-r": "999px",
+    "shell": "glass",
+    "light": {
+      "foreground": "#1d1d1f",
+      "primary": "#0062c4",
+      "primary-foreground": "#ffffff",
+      "muted": "rgb(0 0 0 / 0.055)",
+      "muted-foreground": "#4b4b52",
+      "accent": "rgb(0 0 0 / 0.06)",
+      "border": "rgb(0 0 0 / 0.1)",
+      "input": "rgb(0 0 0 / 0.16)",
+      "destructive": "#b3001b",
+      "sidebar": "transparent",
+      "sidebar-foreground": "#1d1d1f",
+      "sidebar-accent": "rgb(0 0 0 / 0.09)",
+      "sidebar-border": "rgb(0 0 0 / 0.1)",
+      "sidebar-muted": "#38383e",
+      "field": "rgb(255 255 255 / 0.62)",
+      "track": "rgb(0 0 0 / 0.08)"
+    },
+    "dark": {
+      "background": "#1c1c1f",
+      "foreground": "#f5f5f7",
+      "primary": "#0a6fd8",
+      "primary-foreground": "#ffffff",
+      "muted": "rgb(255 255 255 / 0.09)",
+      "muted-foreground": "#c0c0c7",
+      "accent": "rgb(255 255 255 / 0.1)",
+      "border": "rgb(255 255 255 / 0.13)",
+      "input": "rgb(255 255 255 / 0.18)",
+      "destructive": "#ff8078",
+      "sidebar": "transparent",
+      "sidebar-foreground": "#f5f5f7",
+      "sidebar-accent": "rgb(255 255 255 / 0.13)",
+      "sidebar-border": "rgb(255 255 255 / 0.12)",
+      "sidebar-muted": "#c0c0c7",
+      "field": "rgb(255 255 255 / 0.08)",
+      "track": "rgb(255 255 255 / 0.12)",
+      "chart-1": "#6cb4ff"
+    },
+    "liquid": true,
+    "wallpaper": "delta"
+  }
+}

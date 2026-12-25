@@ -1,0 +1,67 @@
+/* 玻璃材质。后面要有照片或会滚动的内容，纯色背景上看不出是玻璃。
+   .frost        毛玻璃，放内容：面板、侧栏、弹窗。磨砂把后面打散，字看得清
+   [data-liquid] 液态玻璃，放控件：浮着的导航、按钮、播放条。边缘会弯折后面的画面，由 liquid-glass.js 加上
+   玻璃里面不再放玻璃，里面的分组用细线或 --on-glass 底色。 */
+:root {
+  --glass: 255 255 255; --glass-ink: #1d1d1f; --glass-ink-2: #45454b; --glass-line: rgb(0 0 0 / 0.1); --on-glass: rgb(0 0 0 / 0.055);
+  /* 光从左上来：左上和右下的边亮，另外两角暗 */
+  --glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.35), inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.95), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.7);
+  --glass-drop: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 12px 40px -8px rgb(0 0 0 / 0.28);
+}
+.dark, [data-tone="dark"] {
+  --glass: 30 30 34; --glass-ink: #f5f5f7; --glass-ink-2: #c7c7cc; --glass-line: rgb(255 255 255 / 0.14); --on-glass: rgb(255 255 255 / 0.1);
+  --glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.12), inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.4), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.24);
+  --glass-drop: 0 0 0 0.5px rgb(0 0 0 / 0.4), 0 12px 40px -8px rgb(0 0 0 / 0.55);
+}
+.frost { background: rgb(var(--glass) / var(--frost, 0.74)); color: var(--glass-ink); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); box-shadow: var(--glass-rim), var(--glass-drop); }
+[data-liquid] { background: rgb(var(--glass) / var(--tint, 0.46)); color: var(--glass-ink); box-shadow: var(--glass-rim), var(--glass-drop); }
+[data-liquid="clear"] { --tint: 0.2; --glass: 0 0 0; --glass-ink: #fff; --glass-rim: inset 0 0 0 0.5px rgb(255 255 255 / 0.16), inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.75), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.5), inset 0 0 14px rgb(255 255 255 / 0.1); }
+/* 主按钮：把主色染进玻璃，一屏只有一个 */
+[data-liquid="tint"] { background: color-mix(in srgb, var(--primary, var(--accent)) 86%, transparent); color: var(--primary-foreground, #fff); }
+
+/* ---- 下面让 admin、phone、blank 三个起点变成玻璃 ---- */
+body[data-shell="glass"] { background: none; }
+body[data-shell="glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(wallpaper.jpg) center / cover; }
+.dark body[data-shell="glass"]::before { filter: brightness(0.62); }
+[data-shell="glass"] :is([data-popover], .command, dialog.sheet > div, dialog.alert-dialog > *) { background: rgb(var(--glass) / 0.84); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); border-color: var(--glass-line); }
+[data-shell="glass"] .toaster .toast { background: rgb(var(--glass) / 0.94); }
+
+/* 后台：侧栏是一块浮着的玻璃，内容是一块更厚的玻璃 */
+[data-shell="glass"] .frame { position: relative; z-index: 0; border: 0; border-radius: 1.25rem; background: none; box-shadow: none; }
+/* 磨砂放在 ::before 上，这样里面的浮条和手机全屏层仍然按屏幕定位 */
+[data-shell="glass"] .frame::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(var(--glass) / 0.84); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); box-shadow: var(--glass-rim), var(--glass-drop); }
+[data-shell="glass"] .sidebar > nav { background: rgb(var(--glass) / 0.72); -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8); box-shadow: var(--glass-rim), var(--glass-drop); }
+[data-shell="glass"] .queue { overflow: hidden; border-radius: 0 0 1.25rem 1.25rem; }
+@media (width >= 48rem) {
+  [data-shell="glass"] .sidebar > nav { inset-block: 0.75rem; left: 0.75rem !important; width: calc(var(--sidebar-width) - 0.75rem); border-radius: 1.25rem; }
+  [data-shell="glass"] .frame-pad { padding: 0.75rem; }
+  [data-shell="glass"] .frame { min-height: calc(100svh - 1.5rem); }
+  [data-shell="glass"] .queue { height: calc(100svh - 5rem); }
+}
+@media (width < 48rem) {
+  [data-shell="glass"] .frame { border-radius: 0; }
+  [data-shell="glass"] .frame::before { background: rgb(var(--glass) / 0.92); box-shadow: none; }
+  [data-shell="glass"] .sidebar > nav { background: rgb(var(--glass) / 0.86); }
+  [data-shell="glass"] .queue { overflow: visible; }
+}
+
+/* 手机应用：整屏是照片，内容放在一块厚玻璃上，底部页签浮在内容上面 */
+[data-shell="glass"] .app { z-index: 0; background: none; }
+[data-shell="glass"] .app::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(var(--glass) / 0.74); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); }
+[data-shell="glass"] .tabbar > div { background: rgb(var(--glass) / 0.62); box-shadow: var(--glass-rim), var(--glass-drop); }
+[data-shell="glass"] .tabbar > [data-bar][data-liquid] { background: rgb(var(--glass) / 0.42); }
+[data-shell="glass"] .tabbar > button { box-shadow: var(--glass-rim), var(--glass-drop); }
+[data-shell="glass"] .tray { background: rgb(var(--glass) / 0.86); -webkit-backdrop-filter: blur(36px) saturate(1.8); backdrop-filter: blur(36px) saturate(1.8); }
+@media (width >= 48rem) {
+  [data-shell="glass"] .app { height: calc(100svh - 4rem); margin-top: 2rem; border-radius: 2.25rem; box-shadow: var(--glass-rim), var(--glass-drop); }
+}
+[data-shell="glass"] .sidebar > nav[data-liquid] { background: rgb(var(--glass) / 0.64); }
+/* 半透明的灰字在玻璃上看不清，换成实色 */
+[data-shell="glass"] .sidebar > nav h3 { color: var(--sidebar-muted); }
+
+/* 系统里关了透明，或打开了高对比度：全部换成实色 */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .frost, [data-liquid]:not([data-liquid="tint"]) { background: rgb(var(--glass)); }
+  .frost, [data-liquid] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  [data-shell="glass"] :is(.sidebar > nav, .tabbar > div, .tray, [data-popover], .command, dialog.sheet > div, dialog.alert-dialog > *), [data-shell="glass"] :is(.frame, .app)::before { background: rgb(var(--glass)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}

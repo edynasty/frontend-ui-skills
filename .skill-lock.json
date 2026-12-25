@@ -1,0 +1,73 @@
+{
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "antigravity-cli",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-code-cli",
+    "opencode",
+    "warp",
+    "zed",
+    "claude-code"
+  ],
+  "skills": {
+    "desktop-principles": {
+      "commit": "b7f831ddcd36e1bc11f30c050a8ffccb15b57de0",
+      "installedAt": "2026-12-17T03:21:10.218Z",
+      "skillFolderHash": "6a2585f4381cb63963e906e63d57616ef43c3964",
+      "skillPath": "skills/_jutsu/desktop-principles/SKILL.md",
+      "source": "AThevon/genjutsu",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/AThevon/genjutsu.git",
+      "updatedAt": "2026-12-17T03:21:10.218Z"
+    },
+    "find-skills": {
+      "installedAt": "2026-07-13T01:33:20.770Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-07-13T01:33:20.770Z"
+    },
+    "macos-design-guidelines": {
+      "commit": "38dad6e1e3c7f0c430a87903b3237f52922e0f4c",
+      "installedAt": "2026-12-17T03:20:58.800Z",
+      "skillFolderHash": "e0d7bccfcde02ddc429c2c1cd40f8c20be9ebb30",
+      "skillPath": "skills/macos/SKILL.md",
+      "source": "ehmo/platform-design-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ehmo/platform-design-skills.git",
+      "updatedAt": "2026-12-17T03:20:58.800Z"
+    },
+    "native-feel-cross-platform-desktop": {
+      "commit": "9bd88c6378e1a80a4da165f3ee7bebb761a74945",
+      "installedAt": "2026-12-17T03:20:53.082Z",
+      "skillFolderHash": "9bd88c6378e1a80a4da165f3ee7bebb761a74945",
+      "skillPath": "SKILL.md",
+      "source": "yetone/native-feel-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/yetone/native-feel-skill.git",
+      "updatedAt": "2026-12-17T03:20:53.082Z"
+    },
+    "wails": {
+      "commit": "383c2f8916313b7f1260a6d15d92a468e4ecc89e",
+      "installedAt": "2026-12-17T03:21:03.526Z",
+      "skillFolderHash": "c76999d97819a84702fc362fd84cdf3222c45fbc",
+      "skillPath": "wails/SKILL.md",
+      "source": "spf13/go-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/spf13/go-skills.git",
+      "updatedAt": "2026-12-17T03:21:03.526Z"
+    }
+  },
+  "version": 3
+}

@@ -1,0 +1,108 @@
+{
+  "installedAt": "2026-10-22",
+  "updatedAt": "2026-12-25",
+  "note": "Local maintenance overlay; CLI-owned upstream records stay in .skill-lock.json. Never replace customized directories wholesale. Compare base/local/upstream with skills-doctor before merging; retain attribution and rerun behavior checks. localVersion is independent of upstream versions.",
+  "skills": {
+    "ui-ux-pro-max": {
+      "management": "customized",
+      "localVersion": "1.1.0",
+      "localChanges": ["focused lookup routing", "installed-tree test discovery"],
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "96cb393334889490f551333ebbc0257852df712e",
+      "license": "MIT",
+      "origin": "rendered by repo cli template (universal, global, offline, bundled assets) into a temp HOME; only ui-ux-pro-max copied"
+    },
+    "impeccable": {
+      "repo": "https://github.com/pbakaus/impeccable",
+      "commit": "d2467a4db581015a38ace64c73ed188ce4e1fd00",
+      "version": "4.13.20 (tag skill-v4.13.20)",
+      "license": "Apache-2.0",
+      "origin": ".agents/skills/impeccable"
+    },
+    "frontend-design": {
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "license": "Apache-2.0 (skill LICENSE.txt)",
+      "origin": "skills/frontend-design"
+    },
+    "ui-animation": {
+      "repo": "https://github.com/mblode/agent-skills",
+      "commit": "62166b669cc8e4accd4ae9faf8b23e00197fc7e3",
+      "license": "MIT",
+      "origin": "skills/ui-animation"
+    },
+    "ui-verification": {
+      "management": "customized",
+      "localVersion": "1.1.0",
+      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe"],
+      "repo": "https://github.com/mblode/agent-skills",
+      "commit": "62166b669cc8e4accd4ae9faf8b23e00197fc7e3",
+      "license": "MIT",
+      "origin": "skills/ui-verification"
+    },
+    "ui-design": {
+      "version": "6.0.0",
+      "localVersion": "6.0.0",
+      "management": "local",
+      "origin": "locally authored, framework-neutral toolkit; a project-specific entry takes precedence inside that project",
+      "summary": "Six task modes, scoped routing, opt-in starter generation, offline fonts, headless Chrome coverage and interaction checks. See ui-design/references/sources.md.",
+      "license": "MIT"
+    },
+    "design-foundations": {
+      "localVersion": "1.1.0",
+      "management": "local",
+      "origin": "authored 2026-12-24; generic cross-project edition summarizing six official design systems",
+      "summary": "unified spacing/grid/breakpoint rules from Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, Ant Design",
+      "license": "MIT"
+    },
+    "go-best-practices": {
+      "management": "customized",
+      "localVersion": "2.1.0",
+      "origin": "local",
+      "localChanges": ["opt-in activity-aware worktree cleanup"],
+      "license": "MIT"
+    },
+    "interaction-design": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "locally authored",
+      "license": "MIT"
+    },
+    "design-system": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "locally authored",
+      "license": "MIT"
+    },
+    "data-visualization": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "locally authored",
+      "license": "MIT"
+    },
+    "frontend-performance": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "locally authored",
+      "license": "MIT"
+    },
+    "api-design": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "locally authored",
+      "license": "MIT"
+    },
+    "testing-strategy": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "locally authored",
+      "license": "MIT"
+    },
+    "skills-doctor": {
+      "management": "local",
+      "localVersion": "1.0.0",
+      "origin": "local read-only inventory and isolated regression suite",
+      "license": "MIT"
+    }
+  }
+}

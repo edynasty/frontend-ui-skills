@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>样例手帐</title>
+{{head}}
+<style>
+/* 手机应用的外壳：一栏内容，底部页签，中间一个主操作。电脑上打开时居中显示成一栏 */
+body { background: var(--sidebar); }
+.app { position: relative; display: flex; flex-direction: column; max-width: 27rem; height: 100svh; margin-inline: auto; background: var(--background); overflow: hidden; }
+.app > [data-view] { flex: 1; overflow-y: auto; padding: calc(1rem + env(safe-area-inset-top)) 1.25rem 7rem; overscroll-behavior: contain; outline: none; }
+/* 手机上的字比电脑大一档：列表 17px，次要文字 15px */
+:root { --text-sm: 0.9375rem; --text-sm--line-height: 1.375rem; --text-base: 1.0625rem; --text-base--line-height: 1.5rem; }
+.app, .tray { font-size: var(--text-base); line-height: var(--text-base--line-height); }
+.row:focus-visible, .keys button:focus-visible, .kinds button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.row { display: flex; align-items: center; gap: 0.875rem; width: 100%; min-height: 3.75rem; text-align: start; }
+/* 圆底加实心图标，底色是图标颜色的淡色 */
+.mark { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); }
+.dark .mark { color: color-mix(in oklab, var(--c) 55%, white); background: color-mix(in srgb, var(--c) 32%, transparent); }
+.mark svg { width: 1.375rem; height: 1.375rem; }
+/* 从底部升起的面板 */
+.tray { position: fixed; inset: auto 0 0; width: 100%; max-width: 27rem; max-height: 92svh; margin: 0 auto; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); border: 0; border-radius: 1.5rem 1.5rem 0 0; background: var(--background); color: var(--foreground); overflow-y: auto; }
+.tray[open] { animation: rise 280ms cubic-bezier(0.32, 0.72, 0, 1); }
+.tray::backdrop { background: rgb(0 0 0 / 0.35); }
+@keyframes rise { from { transform: translateY(100%); } }
+.kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+.kinds button { display: grid; justify-items: center; gap: 0.375rem; padding-block: 0.5rem; border-radius: var(--radius-lg); font-size: 0.8125rem; line-height: 1.125rem; }
+.kinds .mark { width: 3.25rem; height: 3.25rem; }
+.kinds .mark svg { width: 1.625rem; height: 1.625rem; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.375rem; }
+.keys button { min-height: 3.25rem; border-radius: min(calc(var(--control-r) * 2), 1rem); background: var(--fill); box-shadow: inset 0 0 0 1px var(--fill-line); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.keys button:active { background: color-mix(in srgb, var(--foreground) 10%, var(--fill)); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 今天：一个大数字，下面按天的列表 -->
+  <section data-view id="today" data-name="今天">
+    <h1 class="text-sm font-medium text-muted-foreground">12 月还能花</h1>
+    <p class="mt-1 text-5xl font-semibold tabular-nums" id="left"></p>
+    <div class="mt-4 h-1.5 rounded-full bg-muted"><div class="h-1.5 rounded-full bg-primary origin-left transition-transform duration-200 motion-reduce:transition-none" id="used"></div></div>
+    <p class="mt-2 text-sm text-muted-foreground tabular-nums" id="pace"></p>
+    <div class="mt-8" id="days"></div>
+  </section>
+
+  <!-- 统计：先说结论，再是占比，再是每一类 -->
+  <section data-view id="stats" data-name="花在哪了" hidden>
+    <h1 class="text-2xl font-semibold" id="verdict"></h1>
+    <div class="mt-6 flex h-3 gap-0.5 overflow-hidden rounded-full" id="share" aria-hidden="true"></div>
+    <ul class="mt-6 divide-y" id="kinds-sum"></ul>
+    <h2 class="mt-8 font-medium">最近 7 天</h2>
+    <div class="chart-box mt-3 h-44"><canvas class="chart" id="week"></canvas></div>
+  </section>
+
+  <nav class="tabbar" aria-label="主菜单">
+    <div data-bar>
+      <a href="#today"><i data-solid="calendar-dots"></i>今天</a>
+      <a href="#stats"><i data-solid="chart-pie-slice"></i>花在哪了</a>
+    </div>
+    <button type="button" id="add" aria-label="记一笔"><i data-lucide="plus" class="size-7"></i></button>
+  </nav>
+</div>
+
+<!-- 快速记录：先按数字，再点分类就存好，一共两步 -->
+<dialog class="tray" id="tray" aria-label="记一笔">
+  <div class="flex items-center justify-between"><h2 class="font-medium">记一笔</h2><button type="button" class="btn rounded-full" data-variant="secondary" data-size="icon" data-close aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <output class="mt-2 block text-5xl font-semibold tabular-nums" id="amount" aria-live="polite">¥0</output>
+  <p class="mt-1 min-h-5 text-sm text-muted-foreground" id="hint">按完金额，点一个分类就存好</p>
+  <div class="kinds mt-4" id="kinds" role="group" aria-label="分类"></div>
+  <div class="keys mt-4" id="keys"></div>
+</dialog>
+
+<ol id="toaster" class="toaster" role="list" aria-label="通知" style="bottom:6rem"></ol>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  // ---- 数据：整段换成你的。改动存在 localStorage，刷新后还在 ----
+  const budget = 3000, now = new Date(2026, 11, 24, 19, 30), key = 'sample-notes';
+  const kinds = { 吃饭: ['fork-knife', '#c2410c'], 交通: ['train', '#0369a1'], 日用: ['basket', '#4d7c0f'], 咖啡: ['coffee', '#92400e'], 玩: ['ticket', '#7e22ce'], 衣服: ['t-shirt', '#be185d'], 住: ['house', '#0f766e'], 其他: ['dots-three', '#57534e'] };
+  const first = [[0, '吃饭', 28, '样例牛肉面'], [0, '交通', 4, '地铁'], [0, '咖啡', 19, ''], [1, '吃饭', 86, '样例火锅'], [1, '日用', 42.5, '洗衣液'], [2, '玩', 45, '电影票'], [2, '吃饭', 22, ''], [3, '衣服', 259, '毛衣'], [4, '吃饭', 31, ''], [5, '交通', 38, '打车'], [6, '日用', 67, ''], [9, '住', 186, '水电费'], [12, '吃饭', 480, '月初到现在']];
+  let list = JSON.parse(localStorage.getItem(key) ?? 'null') ?? first.map(([ago, kind, cost, note], i) => ({ id: i + 1, day: ago, kind, cost, note }));
+  const save = () => { localStorage.setItem(key, JSON.stringify(list)); draw(); if (!$('#stats').hidden) drawWeek(); };
+  const sum = (a) => a.reduce((x, r) => x + r.cost, 0);
+  const short = (n) => money(n, Number.isInteger(n) ? 0 : 2);
+  const dayName = (ago) => { const d = new Date(now); d.setDate(d.getDate() - ago); return ['今天', '昨天'][ago] ?? `${d.getMonth() + 1} 月 ${d.getDate()} 日`; };
+
+  const draw = () => {
+    const spent = sum(list), left = budget - spent, days = 31 - now.getDate() + 1;
+    $('#left').textContent = short(left);
+    $('#used').style.transform = `scaleX(${Math.min(1, spent / budget)})`;
+    $('#pace').textContent = left > 0 ? `已经花了 ${short(spent)}，剩 ${days} 天，平均每天 ${money(left / days, 0)}` : `超出预算 ${short(-left)}`;
+    const byDay = Map.groupBy([...list].sort((a, b) => a.day - b.day || b.id - a.id), (r) => r.day);
+    $('#days').innerHTML = [...byDay].map(([ago, rows]) => `<section class="mb-6"><h2 class="flex justify-between text-sm text-muted-foreground tabular-nums"><span>${dayName(ago)}</span><span>${short(sum(rows))}</span></h2><ul class="mt-1 divide-y">${rows.map((r) => `<li><button type="button" class="row" data-id="${r.id}"><span class="mark" style="--c:${kinds[r.kind][1]}">${solid(kinds[r.kind][0])}</span><span class="min-w-0 flex-1 truncate">${esc(r.note || r.kind)}</span><span class="tabular-nums">${short(r.cost)}</span></button></li>`).join('')}</ul></section>`).join('') || '<section class="empty min-h-60"><header><h3>这个月还没有记录</h3><p>点右下角的加号，记第一笔。</p></header></section>';
+    const parts = Object.entries(Object.groupBy(list, (r) => r.kind)).map(([kind, rows]) => ({ kind, cost: sum(rows), n: rows.length })).sort((a, b) => b.cost - a.cost);
+    $('#verdict').textContent = parts.length ? `${parts[0].kind}花得最多，占 ${Math.round((parts[0].cost / spent) * 100)}%` : '这个月还没有花钱';
+    // 占比只用一个颜色，从深到浅。图标的颜色已经在分类了，这里不再用一遍
+    const shade = (i) => `color-mix(in oklab, var(--chart-1) ${Math.max(50, 100 * 0.82 ** i)}%, var(--popover))`;
+    $('#share').innerHTML = parts.map((p, i) => `<span style="flex:${p.cost};background:${shade(i)}"></span>`).join('');
+    $('#kinds-sum').innerHTML = parts.map((p, i) => `<li class="flex items-center gap-3 py-3"><span class="size-2.5 rounded-full" style="background:${shade(i)}"></span><span class="flex-1">${p.kind}<span class="ms-2 text-sm text-muted-foreground tabular-nums">${p.n} 笔</span></span><span class="tabular-nums">${short(p.cost)}</span></li>`).join('');
+  };
+  const drawWeek = () => trend('#week', { type: 'bar', label: 'day', format: (v) => money(v, 0), data: [6, 5, 4, 3, 2, 1, 0].map((ago) => ({ day: ago ? dayName(ago).replace(' 月 ', '/').replace(' 日', '') : '今天', cost: sum(list.filter((r) => r.day === ago)) })), series: { cost: { label: '花了' } } });
+
+  // ---- 记一笔 ----
+  let typed = '';
+  const tray = $('#tray');
+  const show = () => { $('#amount').textContent = `¥${typed || '0'}`; $('#hint').textContent = '按完金额，点一个分类就存好'; };
+  $('#kinds').innerHTML = Object.entries(kinds).map(([k, [name, color]]) => `<button type="button" data-kind="${esc(k)}"><span class="mark" style="--c:${color}">${solid(name)}</span>${esc(k)}</button>`).join('');
+  $('#keys').innerHTML = [...'123456789.0'].map((k) => `<button type="button" data-key="${k}">${k}</button>`).join('') + `<button type="button" data-key="back" aria-label="删一位">${icon('delete', 'mx-auto')}</button>`;
+  const press = (k) => {
+    if (k === 'back') typed = typed.slice(0, -1);
+    else if (/^\d{0,6}(\.\d{0,2})?$/.test(typed + k)) typed = (typed + k).replace(/^0+(?=\d)/, '').replace(/^\./, '0.');
+    show();
+  };
+  $('#keys').onclick = (e) => { const b = e.target.closest('[data-key]'); if (b) press(b.dataset.key); };
+  tray.onkeydown = (e) => { const k = e.key === 'Backspace' ? 'back' : e.key; if (/^[\d.]$|^back$/.test(k)) { e.preventDefault(); press(k); } };
+  $('#kinds').onclick = (e) => {
+    const input = e.target.closest('[data-kind]');
+    if (!input) return;
+    if (!+typed) { $('#hint').textContent = '先按金额'; return; }
+    const item = { id: Date.now(), day: 0, kind: input.dataset.kind, cost: +typed, note: '' };
+    list.push(item); save(); tray.close();
+    toast(`已记下${item.kind} ${short(item.cost)}`, { undo: () => { list = list.filter((r) => r !== item); save(); } });
+  };
+  $('#add').onclick = () => { typed = ''; show(); tray.showModal(); };
+  tray.onclick = (e) => { if (e.target === tray || e.target.closest('[data-close]')) tray.close(); };
+
+  $('#days').onclick = (e) => {
+    const b = e.target.closest('[data-id]'), item = b && list.find((r) => r.id === +b.dataset.id);
+    if (item) openMenu(b, [{ label: '删除这一笔', icon: 'trash-2', danger: true, run: () => { const at = list.indexOf(item); list.splice(at, 1); save(); toast('已删除', { undo: () => { list.splice(at, 0, item); save(); } }); } }]);
+  };
+
+  draw();
+  views((id) => { if (id === 'stats') drawWeek(); });
+});
+</script>
+</body>
+</html>
