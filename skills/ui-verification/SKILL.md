@@ -3,7 +3,7 @@ name: ui-verification
 description: Verify UI findings, compare screenshots, re-measure fixes or try to break a feature. Runs browser probes for focus, hit targets, overflow, themes, request failures and performance, plus native macOS SwiftUI/AppKit checks for narrow panes, hover shifts and Liquid Glass. Reports evidence against UI rule IDs.
 metadata:
   compatibility: Web probes use browser automation (Playwright page API or DevTools). Native probes require macOS; the optional XCTest/XCUITest helper targets Xcode 26+.
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # UI Verification

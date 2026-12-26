@@ -8,7 +8,7 @@ Quick-reference for all 11 categories and 64 rules. See `../SKILL.md` for full d
 
 | Rule | Summary |
 |------|---------|
-| 1.1 | Provide standard menus: App, File, Edit, View, Window, Help |
+| 1.1 | Provide standard menus: App, File, Edit, View, Window, Help (incl. `Edit` at launch for accessory apps with text inputs) |
 | 1.2 | Keyboard shortcut for every menu item; follow standard conventions |
 | 1.3 | Dynamic menu updates: disable unavailable items, update titles contextually |
 | 1.4 | Right-click context menus on all interactive elements |
@@ -28,7 +28,7 @@ Quick-reference for all 11 categories and 64 rules. See `../SKILL.md` for full d
 | 2.3 | Support multiple simultaneous windows |
 | 2.4 | Title bar shows document name, proxy icon, edited state |
 | 2.5 | Persist window position, size, and state across launches |
-| 2.6 | Never hide or reposition traffic light buttons |
+| 2.6 | Preserve traffic light buttons; keep `titlebarAppearsTransparent = false` on scrolling unified-toolbar windows |
 | 2.7 | Budget the actual pane, padding and localized actions; reflow before clipping |
 
 **Key principle:** Users control window size and position. Never fight window management.
@@ -39,11 +39,11 @@ Quick-reference for all 11 categories and 64 rules. See `../SKILL.md` for full d
 
 | Rule | Summary |
 |------|---------|
-| 3.1 | Use unified title bar + toolbar style |
+| 3.1 | Unified title bar + toolbar: scroll-edge separation, bidirectional double-click zoom/restore, and linked SDK check |
 | 3.2 | Allow user customization of toolbar items |
 | 3.3 | Segmented controls for view mode switching |
 | 3.4 | Search field in trailing area of toolbar |
-| 3.5 | Toolbar items have both icon (SF Symbol) and text label |
+| 3.5 | Toolbar items use icon + text label; avoid duplicate SwiftUI `Menu` indicators |
 
 **Key principle:** Toolbars provide fast access to frequent actions and should be user-configurable.
 
@@ -86,7 +86,7 @@ Quick-reference for all 11 categories and 64 rules. See `../SKILL.md` for full d
 | 6.1 | Stable hover slots; preserve neighboring text, keyboard and VoiceOver access |
 | 6.2 | Right-click context menus on every interactive element |
 | 6.3 | Drag and drop for reordering, moving, importing, exporting |
-| 6.4 | Support smooth trackpad and discrete mouse wheel scrolling |
+| 6.4 | Smooth scrolling; avoid `LazyVStack` blank voids, `HStack` max-height rails, premature pagination offsets, and IME interrupts |
 | 6.5 | Cursor changes to indicate affordance (pointer, I-beam, crosshair, resize) |
 | 6.6 | Cmd+Click for non-contiguous, Shift+Click for range selection |
 

@@ -4,14 +4,14 @@ description: Native Mac design and review for SwiftUI and AppKit. Use for macOS 
 license: MIT
 metadata:
   author: platform-design-skills
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # macOS Human Interface Guidelines
 
 Mac apps serve power users who expect deep keyboard control, persistent menu bars, resizable multi-window layouts, and tight system integration. These guidelines codify Apple's HIG into actionable rules with SwiftUI and AppKit examples.
 
-For **overlap, hover jitter or glass bleed**, check the pane's width budget (2.7), the action's footprint (6.1) and the material grouping (9.7) separately. A correct outer frame does not prove its children fit or that the compositor keeps them visually distinct. Use `ui-verification/probes/macos-layout.md` for a native reproduction, not a browser approximation.
+For **overlap, hover jitter, toolbar/scroll bugs, or glass bleed**, check the pane's width budget (2.7), unified toolbar scroll-edge / double-click zoom / linked SDK (3.1), the action's footprint (6.1), scroll stability (6.4), and material grouping (9.7) separately. A correct outer frame or passing `swift test` fixture does not prove the packaged `.app` attaches `NSToolbar`, fits its children, scrolls cleanly, or keeps glass visually distinct. Use `ui-verification/probes/macos-layout.md` for a native reproduction, not a browser approximation.
 
 ---
 
@@ -57,6 +57,29 @@ let redoItem = NSMenuItem(title: "Redo", action: #selector(UndoManager.redo), ke
 editMenu.addItem(undoItem)
 editMenu.addItem(redoItem)
 editMenu.addItem(.separator())
+```
+
+**Menu-bar / accessory apps (`LSUIElement = true` or `NSApp.setActivationPolicy(.accessory)`):** if the app ever opens a window, panel, or popover with editable or selectable text (`TextField`, `TextEditor`, `NSTextView`), install a standard `Edit` menu (`Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `Select All`) on `NSApp.mainMenu` at launch—not lazily when a settings window opens. Without it, `⌘X`, `⌘C`, `⌘V`, `⌘A`, and `⌘Z` fail to route through the responder chain.
+
+```swift
+// AppKit — Install a standard Edit menu at launch for accessory/menu-bar apps with text inputs
+func installEditMenuIfNeeded() {
+    if NSApp.mainMenu == nil {
+        NSApp.mainMenu = NSMenu()
+    }
+    guard NSApp.mainMenu?.items.contains(where: { $0.submenu?.title == "Edit" || $0.title == "Edit" }) != true else { return }
+    let editItem = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
+    let editMenu = NSMenu(title: "Edit")
+    editMenu.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+    editMenu.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+    editMenu.addItem(.separator())
+    editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+    editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+    editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+    editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+    editItem.submenu = editMenu
+    NSApp.mainMenu?.addItem(editItem)
+}
 ```
 
 ### Rule 1.2 — Keyboard Shortcuts for All Menu Items
@@ -236,14 +259,16 @@ WindowGroup(id: "main") {
 
 ### Rule 2.6 — Traffic Light Buttons
 
-Never hide or reposition the close (red), minimize (yellow), or zoom (green) buttons. They must remain in the top-left corner. If using a custom title bar, the buttons must still be visible and functional.
+Never hide or reposition the close (red), minimize (yellow), or zoom (green) buttons. They must remain in the top-left corner. Keep standard unified-toolbar and scrolling split-view windows on `window.titlebarAppearsTransparent = false` with `window.toolbarStyle = .unified` so AppKit preserves traffic lights, titlebar hit testing, and the scroll-edge material pocket.
 
 ```swift
-// AppKit — Custom title bar that preserves traffic lights
-window.titlebarAppearsTransparent = true
+// AppKit — Standard unified toolbar above scrolling content (keeps scroll-edge separation)
+window.titlebarAppearsTransparent = false
+window.toolbarStyle = .unified
 window.styleMask.insert(.fullSizeContentView)
-// Traffic lights remain functional and visible
 ```
+
+Set `window.titlebarAppearsTransparent = true` with `.fullSizeContentView` **only** on non-scrolling custom canvases or media views, or where content is explicitly inset below `window.contentLayoutRect` with its own top mask. Enabling `titlebarAppearsTransparent = true` on a scrolling unified toolbar strips the native titlebar background and macOS 26+ scroll-edge blur pocket, allowing scrolled cards and buttons to collide directly with toolbar titles and floating capsules.
 
 ### Rule 2.7 — Size from the pane, not the screen
 
@@ -282,6 +307,12 @@ WindowGroup {
 window.titleVisibility = .hidden
 window.toolbarStyle = .unified
 ```
+
+Three platform details govern unified toolbars on macOS 13–26+:
+
+- **Scroll-edge separation and single title:** Keep `window.titlebarAppearsTransparent = false` above scrolling panes so macOS renders the unified toolbar's scroll-edge pocket/material (on macOS 26+, customize only via `.scrollEdgeEffectStyle(_:for: .top)` when needed). Do not repeat the same app title in both the sidebar header and the adjacent unified toolbar.
+- **Bidirectional double-click zoom/restore:** Respect the user's `AppleActionOnDoubleClick` setting (`Maximize`/zoom, `Minimize`, or `None`) across non-interactive toolbar and sidebar-header regions in **both** directions—expand and restore. When a window restores already filling the screen via `setFrameAutosaveName`, persist or fall back to a sensible unzoomed user frame so restore stays reachable. Check two SwiftUI hit-test dead zones: `.navigationSubtitle(_:)` places a full-width `NSStackView` across the lower band of a 52 pt unified toolbar that swallows double-clicks, and `.fullSizeContentView` `NavigationSplitView` columns let `NSHostingView` intercept double-clicks in the empty band above the sidebar.
+- **Linked SDK gating (`LC_BUILD_VERSION`):** AppKit and SwiftUI gate modern `NSToolbar` attachment and macOS 26+ Liquid Glass window chrome on the main executable's Mach-O `LC_BUILD_VERSION` **`sdk`** version, not just `minos`. When building a standalone `.app` with SwiftPM and an older deployment target (such as `.macOS(.v13)`), pass `-Xlinker -platform_version -Xlinker macos -Xlinker <minOS> -Xlinker <hostSDK>` (or build via Xcode) and verify the packaged `.app` binary with `otool -l`. `swift test` runs inside Xcode's current-SDK `xctest` host and can show a working 52 pt toolbar even when a `swift build` `.app` links an older `sdk` and drops `NSToolbar` at runtime.
 
 ### Rule 3.2 — User-Customizable Toolbars
 
@@ -342,6 +373,8 @@ NavigationSplitView {
 ### Rule 3.5 — Toolbar Labels and Icons
 
 Toolbar items should have both an icon (SF Symbol) and a text label. In compact mode, show icons only. Prefer labeled icons for discoverability. Use `Label` to supply both.
+
+**SwiftUI `Menu` indicator:** macOS `Menu` styles (including `.borderlessButton` and button-styled menus) draw a system disclosure chevron automatically. Omit `chevron.down` from the `Menu` label, or set `.menuIndicator(.hidden)` (macOS 12+) when rendering a custom chevron—never render both.
 
 ---
 
@@ -621,6 +654,37 @@ ForEach(items) { item in
 ### Rule 6.4 — Scroll Behavior
 
 Support both trackpad (smooth/inertial) and mouse wheel (discrete) scrolling. Use elastic/bounce scrolling at content boundaries. Support horizontal scrolling where appropriate.
+
+- **Variable-height rows and bottom pinning:** `ScrollView` + `LazyVStack` estimates unrealized row heights. Large expandable disclosures or multi-hundred-line items paired with `ScrollViewReader.scrollTo(_:anchor: .bottom)` can severely overestimate `NSScrollView` document height, leaving multi-thousand-point blank voids or jumping into an empty viewport. Key group/row IDs to the item or turn start (never changing when children append), place vertical content padding *inside* the top/bottom scroll sentinels, cap oversized inline text behind a collapsible preview (~12–16 lines, avoiding huge single text layers that hit Metal texture height limits), and use an eager `VStack` for bounded pages (up to ~100–200 items) when exact bottom pinning is required.
+- **Decorations in non-lazy `VStack` rows:** Inside `ScrollView -> VStack`, never place vertical timeline rails or dividers with `.frame(maxHeight: .infinity)` directly in a row's `HStack`, which stretches non-terminal rows vertically. Attach rails in `.background` or `.overlay` so row height comes purely from content.
+- **Prepended history and live tailing:** When loading older pages on upward scroll, compensate scroll offset only after `documentView` height actually increases from inserted items—never when a loading spinner appears. Auto-scroll on live updates only when the user is near the latest edge, and protect active CJK IME composition (`NSTextInputClient.hasMarkedText()`; see `interaction-design`).
+
+```swift
+struct LogRow: View {
+    let summary: String
+    let isLast: Bool
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Circle()
+                .frame(width: 8, height: 8)
+            Text(summary)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 6)
+        .background(alignment: .topLeading) {
+            // Keep rails out of HStack height negotiation so non-terminal rows stay compact.
+            if !isLast {
+                Rectangle()
+                    .fill(Color.secondary.opacity(0.35))
+                    .frame(width: 1)
+                    .padding(.leading, 3.5)
+                    .padding(.top, 14)
+            }
+        }
+    }
+}
+```
 
 ### Rule 6.5 — Cursor Changes
 
@@ -1083,6 +1147,7 @@ Before shipping a Mac app, verify:
 
 ### Menu Bar
 - [ ] App has a complete menu bar with standard menus
+- [ ] Accessory/menu-bar apps (`LSUIElement` / `.accessory`) that open text-input surfaces install a standard `Edit` menu at launch
 - [ ] All actions have keyboard shortcuts
 - [ ] Menu items dynamically update (enable/disable, title changes)
 - [ ] Context menus on all interactive elements
@@ -1096,11 +1161,14 @@ Before shipping a Mac app, verify:
 - [ ] Window position and size persist across launches
 - [ ] Traffic light buttons visible and functional
 - [ ] Document title and edited state shown (if document-based)
+- [ ] Non-interactive toolbar and sidebar-top areas support bidirectional double-click zoom/restore (respecting `AppleActionOnDoubleClick`, including autosave-restored filled windows)
 
 ### Toolbars
-- [ ] Toolbar present with common actions
+- [ ] Toolbar present with common actions (packaged `.app` `LC_BUILD_VERSION` links current `sdk`, not just `minos`)
+- [ ] Unified toolbar above scrolling panes keeps `titlebarAppearsTransparent = false` and shows clean scroll-edge separation at mid-scroll; app title is not duplicated in sidebar and toolbar
 - [ ] Toolbar is user-customizable
 - [ ] Search field available in toolbar
+- [ ] SwiftUI `Menu` controls do not render duplicate dropdown chevrons (`.menuIndicator(.hidden)` when using a custom arrow)
 
 ### Sidebars
 - [ ] Sidebar for navigation (if app has multiple sections)
@@ -1121,6 +1189,7 @@ Before shipping a Mac app, verify:
 - [ ] Drag and drop for content manipulation
 - [ ] Cmd+Click for multi-selection
 - [ ] Appropriate cursor changes
+- [ ] Scroll-to-bottom after expand/collapse and long-text rows leaves no blank void; row rails do not stretch `VStack` rows; upward pagination preserves offset after items insert; live refresh preserves CJK IME `hasMarkedText()`
 
 ### Notifications
 - [ ] Notifications only for important events

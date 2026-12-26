@@ -32,6 +32,28 @@
         "Leaves existing confirm, cancel, and focus behavior unchanged",
         "Does not introduce a state machine, new request mechanism, or flow spec document"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our desktop messaging view polls every 2.5s to refresh messages and subscriptions. Whenever I type Chinese Pinyin in the composer (`TextEditor`), the candidate popup keeps disappearing and refreshing briefly shows a spinner. How should I fix the state and input flow?",
+      "expected_output": "Split draft/composer state from polled list state, diff silent poll responses before mutating observable state so unchanged polls trigger zero redraws, skip/defer polling or avoid overwriting/remounting the native editor while IME composition is active (`NSTextInputClient.hasMarkedText()` on macOS; `event.isComposing` / `compositionstart`–`compositionend` on Web), and suppress loading spinners on silent polls.",
+      "files": [],
+      "assertions": [
+        "Separates composer/draft state from polled list state and diffs silent poll payloads before mutating observable state.",
+        "Guards active IME composition via `NSTextInputClient.hasMarkedText()` (macOS) or `isComposing`/`compositionstart`–`compositionend` (Web) without overwriting or remounting the editor.",
+        "Suppresses loading spinners during silent background polls and verifies by typing through a poll cycle."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "When the user clicks Archive Project and the backend refuses it, our code sets `projectsError` and then runs `refreshProjects()` in `defer` (which resets `projectsError = nil` immediately), so the button looks completely dead. How do we fix this?",
+      "expected_output": "Decouple mutation error state from read-refresh state (or pass an explicit `preserveActionError` guard) so a follow-up refresh never wipes an unread write error. Clear the error only on retry, explicit dismissal, or scope change, and map backend refusal reasons to concrete user-facing messages.",
+      "files": [],
+      "assertions": [
+        "Prevents follow-up or `defer`/`finally` refreshes from clearing unread mutation errors.",
+        "Defines explicit clearing conditions (retry, dismissal, or scope change) and surfaces specific domain refusal reasons instead of a silent no-op.",
+        "Verifies the failure sequence end to end rather than assuming a refresh fixes state."
+      ]
     }
   ]
 }

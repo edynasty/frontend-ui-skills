@@ -135,6 +135,28 @@
         "Separates glass blending from layout overlap and does not infer the result from a numeric spacing rule.",
         "Requires composited before/after evidence for the actual backdrop and focus state, not just cached content."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "Our `swift test` top-of-page capture shows a clean 52 pt unified toolbar, so can we close the report that the packaged macOS `.app` (built with SwiftPM `.macOS(.v13)` and `titlebarAppearsTransparent = true`) loses its toolbar, overlaps scrolled cards under the toolbar, and fails to restore on double-click?",
+      "expected_output": "No. Check the packaged `.app` binary with `otool -l` (`LC_BUILD_VERSION` `sdk` vs `minos`) and live `AXToolbar` presence, capture the pane mid-scroll beneath the unified toolbar (not only at offset 0), and test bidirectional double-click zoom and restore across title/subtitle bands, sidebar-top chrome, and autosave-restored filled frames.",
+      "files": [],
+      "assertions": [
+        "Does not accept `swift test` (`xctest`) screenshots as proof for the packaged `.app` build and checks `otool -l` `LC_BUILD_VERSION` (`sdk` vs `minos`) plus live `AXToolbar`.",
+        "Requires a mid-scroll capture beneath the unified toolbar rather than only scroll offset `0`.",
+        "Requires testing double-click both to expand and to restore across title/subtitle, sidebar-top, and autosave-restored filled frames, keeping unexercised states `unknown`."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Our native Mac log transcript passes top-of-page peer-overlap checks, but users say scrolling to the bottom after expanding and collapsing long entries leaves a 7,000 pt blank void and upward pagination jumps when the spinner shows. How should we verify fixes?",
+      "expected_output": "Scroll to the bottom sentinel after expanding and collapsing variable-height items (including multi-hundred-line fixtures) and compare the last visible item's `maxY` against `NSScrollView.documentView` height; for upward pagination, verify offset preservation after older rows actually insert, not merely when a loading spinner appears.",
+      "files": [],
+      "assertions": [
+        "Does not treat top-of-page peer-overlap checks as proof against scroll-to-bottom blank voids.",
+        "Compares the last visible item's `maxY` to `NSScrollView.documentView` height after expand/collapse with long-text fixtures.",
+        "Verifies upward-pagination scroll offset preservation after document height grows from inserted rows rather than when the loading indicator appears."
+      ]
     }
   ]
 }

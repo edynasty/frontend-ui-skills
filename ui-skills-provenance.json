@@ -38,21 +38,21 @@
     },
     "macos-design-guidelines": {
       "management": "customized",
-      "localVersion": "1.1.0",
-      "localChanges": ["pane width and localization budgets", "stable hover example", "native Liquid Glass and fallback guidance"]
+      "localVersion": "1.2.0",
+      "localChanges": ["pane width and localization budgets", "stable hover example", "native Liquid Glass and fallback guidance", "unified toolbar scroll-edge, double-click zoom and SDK linkage", "accessory Edit menu, Menu indicator and ScrollView virtualization rules"]
     },
     "ui-verification": {
       "management": "customized",
-      "localVersion": "1.2.0",
-      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe", "native macOS geometry, hover and material probe"],
+      "localVersion": "1.3.0",
+      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe", "native macOS geometry, hover and material probe", "packaged app SDK, mid-scroll toolbar and scroll-void checks"],
       "repo": "https://github.com/mblode/agent-skills",
       "commit": "62166b669cc8e4accd4ae9faf8b23e00197fc7e3",
       "license": "MIT",
       "origin": "skills/ui-verification"
     },
     "ui-design": {
-      "version": "6.1.0",
-      "localVersion": "6.1.0",
+      "version": "6.1.1",
+      "localVersion": "6.1.1",
       "management": "local",
       "origin": "locally authored, framework-neutral toolkit; a project-specific entry takes precedence inside that project",
       "summary": "Six task modes, native Mac vs web routing, opt-in web starter generation, offline fonts, headless Chrome coverage and interaction checks. See ui-design/references/sources.md.",
@@ -67,7 +67,8 @@
     },
     "interaction-design": {
       "management": "local",
-      "localVersion": "1.0.0",
+      "localVersion": "1.1.0",
+      "localChanges": ["live polling IME composition safety and mutation error preservation"],
       "origin": "locally authored",
       "license": "MIT"
     },

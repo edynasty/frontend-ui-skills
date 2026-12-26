@@ -31,6 +31,38 @@
         "Does not treat accessibility labels or disjoint frames as proof of complete visible values.",
         "Checks the full rendered count and timestamp at the compact width and while hovering."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "A SwiftPM macOS app (`platforms: [.macOS(.v13)]`) sets `titlebarAppearsTransparent = true`, `.fullSizeContentView`, `toolbarStyle = .unified`, `.navigationTitle(\"App\")`, and `.navigationSubtitle(section)`. `swift test` screenshots at the top show a 52 pt toolbar, but the packaged `.app` either loses its toolbar, lets scrolled cards bleed behind toolbar items, or zooms once on double-click and will not restore. What caused each issue and how do you fix it?",
+      "expected_output": "Check the packaged `.app` Mach-O `LC_BUILD_VERSION` `sdk` version (passing `-Xlinker -platform_version` or building via Xcode because `xctest` uses the host SDK while `swift build` can link an older `sdk`), restore `titlebarAppearsTransparent = false` for scrolling unified toolbars so the scroll-edge pocket masks content, and handle bidirectional double-click zoom/restore respecting `AppleActionOnDoubleClick` while accounting for `.navigationSubtitle` lower-band `NSStackView` dead zones, sidebar-top `NSHostingView` interception, and autosave-restored filled frames.",
+      "files": [],
+      "assertions": [
+        "Distinguishes `LC_BUILD_VERSION` `sdk` from `minos` and explains why `swift test` (`xctest`) can diverge from a `swift build` `.app` bundle.",
+        "Replaces `titlebarAppearsTransparent = true` with `false` on scrolling unified-toolbar windows (and notes `.scrollEdgeEffectStyle(_:for: .top)` only on macOS 26+).",
+        "Addresses bidirectional double-click zoom and restore, `.navigationSubtitle` hit-test dead zones, sidebar-top interception, and `setFrameAutosaveName` filled windows."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "My macOS menu-bar app (`LSUIElement = true`, `.accessory`) opens a message composer window, but `Cmd+V` does not paste until I open the Settings window. Also my SwiftUI `Menu` with `.menuStyle(.borderlessButton)` and `Image(systemName: \"chevron.down\")` shows two dropdown arrows. How do I fix both?",
+      "expected_output": "Install a standard `Edit` menu (`Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `Select All`) on `NSApp.mainMenu` at app launch (not lazily inside Settings) so shortcuts route through the responder chain, and either remove the custom `chevron.down` from the `Menu` label or apply `.menuIndicator(.hidden)`.",
+      "files": [],
+      "assertions": [
+        "Installs the standard `Edit` menu at launch for `.accessory`/`LSUIElement` apps with text inputs rather than waiting for a secondary window.",
+        "Explains that macOS `Menu` styles draw a system indicator automatically and removes the duplicate arrow or uses `.menuIndicator(.hidden)`."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "On macOS, a SwiftUI `ScrollViewReader` + `ScrollView` + `LazyVStack` log view has expandable rows (some 14,000 chars) and a top `ProgressView` for upward pagination. Scrolling to the bottom leaves thousands of points of blank space. When I switched `LazyVStack` to `VStack`, every row stretched to 200 pt because each row's `HStack` has a vertical timeline `Rectangle().frame(width: 1).frame(maxHeight: .infinity)`. How do I fix both?",
+      "expected_output": "Use stable IDs (keyed to row/turn start), put vertical padding inside top/bottom sentinels, cap huge inline text behind a collapsible preview (~12-16 lines), use an eager `VStack` for bounded pages when exact bottom pinning is required, move the timeline rail out of the `HStack` into `.background`/`.overlay` so it does not inflate row height, and compensate upward-pagination scroll offset only after `documentView` height actually increases from inserted items.",
+      "files": [],
+      "assertions": [
+        "Addresses `LazyVStack` height-estimation blank voids via stable IDs, inside-sentinel padding, collapsible long-text previews, and bounded eager `VStack`.",
+        "Moves `.frame(maxHeight: .infinity)` timeline rails out of the row `HStack` into `.background` or `.overlay`.",
+        "Defers upward-pagination offset compensation until `documentView` height actually increases from inserted rows, not when the spinner appears."
+      ]
     }
   ]
 }

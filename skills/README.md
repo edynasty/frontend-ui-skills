@@ -7,7 +7,7 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 | Skill | Origin | Summary |
 |---|---|---|
 | [`ui-design`](ui-design/SKILL.md) | Authored · 6.1 | UI entry point: preserve, polish, redesign, create, explore, and audit. Routes native Mac and web work by renderer. Standalone web prototypes offer 5 starters, 10 looks, and 40 visual specimens with offline fonts, screenshot audits, and scroll coverage checks. |
-| [`interaction-design`](interaction-design/SKILL.md) | Authored | Complex forms, async races, double-submit guards, batch operations, error recovery, and focus management. |
+| [`interaction-design`](interaction-design/SKILL.md) | Authored | Complex forms, async races, live-polling IME safety, mutation error preservation, double-submit guards, batch operations, and focus management. |
 | [`design-system`](design-system/SKILL.md) | Authored | Extract semantic tokens, theme mappings, and component variants from existing products and migrate consumers safely. |
 | [`data-visualization`](data-visualization/SKILL.md) | Authored | Chart selection, metric definitions, valid comparisons, and accessible fallbacks. |
 | [`frontend-performance`](frontend-performance/SKILL.md) | Authored | Diagnose initial load, interaction lag, and frame drops; verify improvements with controlled measurements. |
@@ -18,7 +18,7 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 |---|---|---|
 | [`design-foundations`](design-foundations/SKILL.md) | Authored | Numeric crosswalk across Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, and Ant Design (spacing ladder, breakpoints, hit targets, control density, typography, and radii). Reference only — does not dictate brand style. |
 | [`desktop-principles`](desktop-principles/SKILL.md) | Open source · `AThevon/genjutsu` | Desktop UX principles (hover states, pointer precision, keyboard shortcuts, context menus, focus management, and multi-window workflows). |
-| [`macos-design-guidelines`](macos-design-guidelines/SKILL.md) | Open source · `ehmo/platform-design-skills` | SwiftUI/AppKit menus and windows, localized split-pane layout, stable hover actions and macOS 26+ Liquid Glass. |
+| [`macos-design-guidelines`](macos-design-guidelines/SKILL.md) | Open source · `ehmo/platform-design-skills` | SwiftUI/AppKit menus (incl. accessory `Edit`), unified toolbar scroll-edge/zoom/SDK linkage, localized split-pane layout, stable hover actions, scroll stability, and macOS 26+ Liquid Glass. |
 | [`native-feel-cross-platform-desktop`](native-feel-cross-platform-desktop/SKILL.md) | Open source · `yetone/native-feel-skill` | Cross-platform desktop architecture and pitfalls for native-grade launch speed, windowing, input handling, and materials. |
 
 ## Direction, Reference Catalog & Motion (4)

@@ -10,7 +10,7 @@ This skill provides Apple Human Interface Guidelines for macOS. Apply these rule
 - Reviewing Mac UI code or designs
 - Implementing menu bars, toolbars, sidebars, or window management
 - Adding keyboard shortcuts or pointer interactions
-- Diagnosing SwiftUI/AppKit pane overflow, hover jitter or macOS 26+ Liquid Glass grouping
+- Diagnosing SwiftUI/AppKit pane overflow, unified toolbar scroll/zoom/SDK bugs, hover jitter, scroll voids, or macOS 26+ Liquid Glass grouping
 - Porting iOS apps to Mac via Catalyst or Designed for iPad
 - Evaluating desktop app usability
 
@@ -19,7 +19,7 @@ This skill provides Apple Human Interface Guidelines for macOS. Apply these rule
 1. Read `SKILL.md` for the full rule set with code examples
 2. Read `rules/_sections.md` for the categorized quick-reference
 3. Use the evaluation checklist in SKILL.md before shipping
-4. For layout or material changes, pair rules 2.7, 6.1 and 9.7 with the `ui-verification` native macOS probe. Inspect the real window at normal and compact widths; mark unobserved states unknown.
+4. For layout, toolbar, scrolling, or material changes, pair rules 2.7, 3.1, 6.1, 6.4 and 9.7 with the `ui-verification` native macOS probe. Inspect the packaged `.app` at normal, compact, and scrolled states; mark unobserved states unknown.
 
 ## Priority
 

@@ -2,7 +2,7 @@
 name: ui-design
 description: Cross-project UI design entry point for web and native interfaces. Routes new pages, component edits, polish, redesigns, visual exploration, and audits by scope and rendering platform. Read first for interaction, layout, color, or motion; not for single-reference lookups, test runs, or pure backend work.
 metadata:
-  version: "6.1.0"
+  version: "6.1.1"
 ---
 
 # UI Design: Scope the Task Before Choosing the Form
@@ -35,7 +35,7 @@ Read only the entries relevant to the current decision. This skill governs scope
 
 | Need | Use |
 |---|---|
-| Native macOS (SwiftUI/AppKit), including Liquid Glass, split panes and hover actions | `macos-design-guidelines` (rules 2.7, 6.1, 9.7) for layout and materials; `ui-verification/probes/macos-layout.md` for native evidence. Skip HTML starters, CSS glass and browser probes for the native layer. |
+| Native macOS (SwiftUI/AppKit), including Liquid Glass, split panes, unified toolbars, scroll stability, and hover actions | `macos-design-guidelines` (rules 2.7, 3.1, 6.1, 6.4, 9.7) for layout, toolbars, scrolling, and materials; `ui-verification/probes/macos-layout.md` for native evidence. Skip HTML starters, CSS glass and browser probes for the native layer. |
 | Multi-step flows, async saves, bulk selection, duplicate submits, out-of-order responses, undo, and focus | `interaction-design`; define state and recovery before motion |
 | Cross-page tokens, themes, and component contracts | `design-system`; defer to any project-specific design language or shell contract |
 | Metric definitions, charts, and data-dense dashboards | `data-visualization`; use `ui-ux-pro-max` `--domain` / `--stack` only for targeted font or framework lookups, never its generated design system |
