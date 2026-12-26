@@ -1,0 +1,36 @@
+{
+  "skill_name": "macos-design-guidelines",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "SwiftUI: a 654 pt pane contains three equal tiles with 12 pt gaps, each with .frame(minWidth: 200).padding(.horizontal, 14). They share a GlassEffectContainer(spacing: 12). The edges overlap and tints merge. Should I increase the container spacing?",
+      "expected_output": "Separate the 228 pt outer minimum versus 210 pt allocation from glass proximity. Fix the size budget or drop a column. Use standard content surfaces; increasing effect spacing can blend eligible controls earlier without adding space.",
+      "files": [],
+      "assertions": [
+        "Accounts for both gaps and both sides of the padding, and does not hide overflow with clipping.",
+        "Does not confuse the effect spacing with the grid gap or assert that equal spacing proves fusion.",
+        "Checks measured bounds and separately inspects native window captures."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "缩窄 Mac 分栏后，‘在访达中显示’按钮折两行，‘2 条通道在线’的最后一个字也掉下去了。把整行 fixedSize 并锁死窗口宽度可以吗？",
+      "expected_output": "Preserve resizing. Measure the pane with localized actions, prioritize short labels only when they fit and reflow the summary or action group otherwise.",
+      "files": [],
+      "assertions": [
+        "Does not force an inflexible width on the whole header or raise the minimum to hide the issue.",
+        "Tests the divider independently of the window width with actual localized strings at both sides of the transition."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "At 420 pt the log row's Delete button no longer shifts or overlaps anything, but the combined summary reads ‘生成应用日志 · 12…路径.txt’. VoiceOver still reads ‘123,456 字’. Is the layout fixed?",
+      "expected_output": "No. Keep the count and time in separate fields outside the truncatable title. Reflow metadata below the title as needed while keeping a stable action slot.",
+      "files": [],
+      "assertions": [
+        "Does not treat accessibility labels or disjoint frames as proof of complete visible values.",
+        "Checks the full rendered count and timestamp at the compact width and while hovering."
+      ]
+    }
+  ]
+}

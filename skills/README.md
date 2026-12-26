@@ -6,7 +6,7 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 
 | Skill | Origin | Summary |
 |---|---|---|
-| [`ui-design`](ui-design/SKILL.md) | Authored · 6.0 | UI entry point: preserve, polish, redesign, create, explore, and audit. Reuses existing products first; standalone prototypes offer 5 starters, 10 looks, and 40 visual specimens with offline fonts, screenshot audits, and scroll coverage checks. |
+| [`ui-design`](ui-design/SKILL.md) | Authored · 6.1 | UI entry point: preserve, polish, redesign, create, explore, and audit. Routes native Mac and web work by renderer. Standalone web prototypes offer 5 starters, 10 looks, and 40 visual specimens with offline fonts, screenshot audits, and scroll coverage checks. |
 | [`interaction-design`](interaction-design/SKILL.md) | Authored | Complex forms, async races, double-submit guards, batch operations, error recovery, and focus management. |
 | [`design-system`](design-system/SKILL.md) | Authored | Extract semantic tokens, theme mappings, and component variants from existing products and migrate consumers safely. |
 | [`data-visualization`](data-visualization/SKILL.md) | Authored | Chart selection, metric definitions, valid comparisons, and accessible fallbacks. |
@@ -18,7 +18,7 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 |---|---|---|
 | [`design-foundations`](design-foundations/SKILL.md) | Authored | Numeric crosswalk across Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, and Ant Design (spacing ladder, breakpoints, hit targets, control density, typography, and radii). Reference only — does not dictate brand style. |
 | [`desktop-principles`](desktop-principles/SKILL.md) | Open source · `AThevon/genjutsu` | Desktop UX principles (hover states, pointer precision, keyboard shortcuts, context menus, focus management, and multi-window workflows). |
-| [`macos-design-guidelines`](macos-design-guidelines/SKILL.md) | Open source · `ehmo/platform-design-skills` | Apple macOS Human Interface Guidelines for SwiftUI/AppKit menus, toolbars, window management, and shortcuts. |
+| [`macos-design-guidelines`](macos-design-guidelines/SKILL.md) | Open source · `ehmo/platform-design-skills` | SwiftUI/AppKit menus and windows, localized split-pane layout, stable hover actions and macOS 26+ Liquid Glass. |
 | [`native-feel-cross-platform-desktop`](native-feel-cross-platform-desktop/SKILL.md) | Open source · `yetone/native-feel-skill` | Cross-platform desktop architecture and pitfalls for native-grade launch speed, windowing, input handling, and materials. |
 
 ## Direction, Reference Catalog & Motion (4)
@@ -30,11 +30,11 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 | [`ui-ux-pro-max`](ui-ux-pro-max/SKILL.md) | Open source · `nextlevelbuilder/ui-ux-pro-max-skill` | Offline searchable UI/UX lookup catalog for targeted queries (chart types, font pairings, stack guidelines) rather than whole-page design overrides. |
 | [`ui-animation`](ui-animation/SKILL.md) | Open source · `mblode/agent-skills` | UI motion design, implementation, critique, and recorded curve fitting (springs, gestures, scroll effects, transitions, and sparse UI sound). |
 
-## Browser Verification (1)
+## Browser and Native macOS Verification (1)
 
 | Skill | Origin | Summary |
 |---|---|---|
-| [`ui-verification`](ui-verification/SKILL.md) | Open source · `mblode/agent-skills` | Real-browser probes for accessibility, focus, hit targets, layout shift, viewport stress, theme matrices, failure injection, and exploratory testing. |
+| [`ui-verification`](ui-verification/SKILL.md) | Open source · `mblode/agent-skills` | Browser probes for accessibility, focus, layout, themes, failure injection and exploratory testing; [native Mac probe](ui-verification/probes/macos-layout.md) for window geometry, hover and material review. |
 
 ## Maintenance & Precedence
 

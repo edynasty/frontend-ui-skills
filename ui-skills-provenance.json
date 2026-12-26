@@ -1,6 +1,6 @@
 {
   "installedAt": "2026-10-22",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "note": "Local maintenance overlay; CLI-owned upstream records stay in .skill-lock.json. Never replace customized directories wholesale. Compare base/local/upstream with scripts/doctor.py before merging; retain attribution and rerun behavior checks. localVersion is independent of upstream versions.",
   "skills": {
     "ui-ux-pro-max": {
@@ -31,21 +31,31 @@
       "license": "MIT",
       "origin": "skills/ui-animation"
     },
-    "ui-verification": {
+    "desktop-principles": {
+      "management": "customized",
+      "localVersion": "1.0.0",
+      "localChanges": ["stable hover action slots and input parity"]
+    },
+    "macos-design-guidelines": {
       "management": "customized",
       "localVersion": "1.1.0",
-      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe"],
+      "localChanges": ["pane width and localization budgets", "stable hover example", "native Liquid Glass and fallback guidance"]
+    },
+    "ui-verification": {
+      "management": "customized",
+      "localVersion": "1.2.0",
+      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe", "native macOS geometry, hover and material probe"],
       "repo": "https://github.com/mblode/agent-skills",
       "commit": "62166b669cc8e4accd4ae9faf8b23e00197fc7e3",
       "license": "MIT",
       "origin": "skills/ui-verification"
     },
     "ui-design": {
-      "version": "6.0.0",
-      "localVersion": "6.0.0",
+      "version": "6.1.0",
+      "localVersion": "6.1.0",
       "management": "local",
       "origin": "locally authored, framework-neutral toolkit; a project-specific entry takes precedence inside that project",
-      "summary": "Six task modes, scoped routing, opt-in starter generation, offline fonts, headless Chrome coverage and interaction checks. See ui-design/references/sources.md.",
+      "summary": "Six task modes, native Mac vs web routing, opt-in web starter generation, offline fonts, headless Chrome coverage and interaction checks. See ui-design/references/sources.md.",
       "license": "MIT"
     },
     "design-foundations": {

@@ -22,6 +22,8 @@ A primary rule that the probe could not run for stays `unknown`. A confirming ru
 
 ## Coverage table
 
+**Native macOS override:** Use [macos-layout](../probes/macos-layout.md) for `layout-long-content-safety` (pane/peer bounds and text), `states-layout-shift` (hover sequence), `interaction-keyboard-operable` and `interaction-focus-visible` (actual keyboard walk). `runtime:glass-separation` requires visual review of the composited window; no geometry assertion decides it. Other unmapped native checks stay source-only or `unknown`. The table below is for the browser.
+
 | Rule id | Probe | Role |
 |---|---|---|
 | `a11y-color-only-meaning` | axe-scan | confirming |
@@ -90,7 +92,7 @@ A primary rule that the probe could not run for stays `unknown`. A confirming ru
 
 The ids above are the vocabulary for findings; there is no separate file per rule. A finding with no matching id uses `foundations:<slug>`, `axe:<violation-id>`, `runtime:<signature>`, or `explore:<slug>`.
 
-`states-layout-shift` and `layout-long-content-safety` can only be judged in a browser, so both are primary here.
+`states-layout-shift` and `layout-long-content-safety` need measurements in the target renderer, so both are primary here.
 
 ## One-line runtime confirmations
 

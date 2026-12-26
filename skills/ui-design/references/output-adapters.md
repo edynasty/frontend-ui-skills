@@ -47,7 +47,7 @@ This file is the single source of truth for audit findings, the three-state coun
 | `status` | Yes | `fail`, `pass`, or `unknown` (cannot verify; must state why, never treat as pass) |
 | `title` | Yes | One-sentence problem statement |
 | `where` | Yes | Source location (file + line) and/or runtime location (route + selector) |
-| `observed` | When `status` is `fail` | Actual value; replace static inference with browser measurements when available |
+| `observed` | When `status` is `fail` | Actual value; replace static inference with measurements from the target renderer when available |
 | `expected` | When threshold exists | Rule requirement |
 | `fix` | When `status` is `fail` | Concrete change recommendation |
 | `applied` | Yes | Whether applied during this edit; applied fixes require `clearedBy` rerun evidence |

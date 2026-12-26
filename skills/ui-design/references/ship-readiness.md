@@ -13,9 +13,9 @@ Audits assign a severity tier to every `fail` finding and produce one ship verdi
 
 Rules:
 
-- Aesthetic preferences and unverified mechanical heuristics do not automatically become `fail`. Judge against real product conventions and impact; touch 44×44 and fine-pointer 24×24 are default design targets—check effective hit areas and applicable exceptions first.
+- Aesthetic preferences and unverified mechanical heuristics do not automatically become `fail`. Touch 44×44 and fine-pointer 24×24 are web defaults in CSS pixels, not native macOS point thresholds. Check platform conventions, effective hit areas and applicable exceptions first.
 - Motion craft alone never blocks shipping: findings about motion feel only (duration, easing, choreography) cap at `P2`. When motion simultaneously causes functional or accessibility defects (occluding content, blocking interaction, ignoring reduced motion), grade it by that functional or accessibility defect.
-- Browser measurements (`result: reproduced`) do not alter the assigned tier; `unknown` never counts as pass.
+- Runtime measurements (`result: reproduced`) do not alter the assigned tier; `unknown` never counts as pass.
 - Merge repeated instances of the same issue into one finding listing every location, graded at the highest severity instance.
 
 ## Ship Verdicts

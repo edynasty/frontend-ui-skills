@@ -1,15 +1,15 @@
 # frontend-ui-skills
 
-A focused, framework-neutral collection of **14 frontend UI & desktop design Agent Skills** covering UI design, interaction, design systems, data visualization, frontend performance, motion, platform guidelines, and real-browser verification. Compatible with macOS and Linux (ARM64 / x86_64).
+A focused, framework-neutral collection of **14 frontend UI & desktop design Agent Skills** covering UI design, interaction, design systems, data visualization, frontend performance, motion, platform guidelines, and verification in browsers and native Mac windows. Compatible with macOS and Linux (ARM64 / x86_64).
 
 See [skills/README.md](skills/README.md) for the full skill catalog.
 
 ## Included Skills (14)
 
-- **Entry & core disciplines (5)**: `ui-design` (6.0), `interaction-design`, `design-system`, `data-visualization`, `frontend-performance`
+- **Entry & core disciplines (5)**: `ui-design` (6.1), `interaction-design`, `design-system`, `data-visualization`, `frontend-performance`
 - **Foundations & platform conventions (4)**: `design-foundations`, `desktop-principles`, `macos-design-guidelines`, `native-feel-cross-platform-desktop`
 - **Direction, reference catalog & motion (4)**: `impeccable`, `frontend-design`, `ui-ux-pro-max`, `ui-animation`
-- **Browser verification (1)**: `ui-verification`
+- **Browser and native macOS verification (1)**: `ui-verification`
 
 ## Quick Install
 
@@ -96,6 +96,10 @@ python3 scripts/doctor.py --root ~/.agents/skills
 # Run automated protection and browser regressions
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/regression.py
 ```
+
+### Native macOS verification
+
+For SwiftUI/AppKit, use `macos-design-guidelines` with the [native layout probe](skills/ui-verification/probes/macos-layout.md). Its optional XCTest helper requires a Mac with Xcode 26+ and a test target. Compare real pane widths and localized text, measure hover movement, and inspect the composited window for Liquid Glass. Browser checks cover web content, not native controls.
 
 ### Headless Linux Notes (ARM64 / x86_64)
 

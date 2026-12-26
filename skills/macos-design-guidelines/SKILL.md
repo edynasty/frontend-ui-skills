@@ -1,15 +1,17 @@
 ---
 name: macos-design-guidelines
-description: Apple Human Interface Guidelines for Mac. Use when building macOS apps with SwiftUI or AppKit, implementing menu bars, toolbars, window management, or keyboard shortcuts. Triggers on tasks involving Mac UI, desktop apps, or Mac Catalyst.
+description: Native Mac design and review for SwiftUI and AppKit. Use for macOS 26+ Liquid Glass, resizable windows and split panes, localized layout, hover actions, menus, pickers, toolbars, keyboard shortcuts, accessibility and Mac Catalyst conventions. Not for CSS imitations of macOS.
 license: MIT
 metadata:
   author: platform-design-skills
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # macOS Human Interface Guidelines
 
 Mac apps serve power users who expect deep keyboard control, persistent menu bars, resizable multi-window layouts, and tight system integration. These guidelines codify Apple's HIG into actionable rules with SwiftUI and AppKit examples.
+
+For **overlap, hover jitter or glass bleed**, check the pane's width budget (2.7), the action's footprint (6.1) and the material grouping (9.7) separately. A correct outer frame does not prove its children fit or that the compositor keeps them visually distinct. Use `ui-verification/probes/macos-layout.md` for a native reproduction, not a browser approximation.
 
 ---
 
@@ -242,6 +244,13 @@ window.titlebarAppearsTransparent = true
 window.styleMask.insert(.fullSizeContentView)
 // Traffic lights remain functional and visible
 ```
+
+### Rule 2.7 — Size from the pane, not the screen
+
+- Measure the **usable pane in points** after sidebars, dividers, inspector, scroll insets and outer margins. Re-evaluate on divider drag and sidebar toggles, even if the window size didn't change. Don't raise the window minimum just to hide a broken row.
+- For `n` equal columns, each gets `(usableWidth − (n − 1) × gap) / n`. Budget **outer** tile widths: an inner `minWidth: 200` followed by 14 pt padding on both sides needs 228 pt, not 200. With 654 pt and two 12 pt gaps, three columns get 210 pt each. Let flexible content shrink (`.frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)`) and remove conflicting inner minima. If the content genuinely needs 228 pt, reduce the column count. In AppKit, give the flexible label lower compression resistance than the action group.
+- Keep time, count and actions distinct from the flexible summary. Budget the **longest localized** short action (e.g. “在访达中显示” / “Show in Finder”). Use `.lineLimit(1)` and, **only if it fits**, `.fixedSize(horizontal: true, vertical: false)` on that control, not the row. [Fixed size can exceed a parent's bounds](https://developer.apple.com/documentation/swiftui/view/fixedsize(horizontal:vertical:)). Don't mask overflow with `.clipped()` or shrink all text.
+- When the row cannot fit, move the summary or actions to another line, group a count with its unit, and demote optional badges before truncating essential text. Give truncated paths a way to reveal the full value. On macOS 13+, [ViewThatFits](https://developer.apple.com/documentation/swiftui/viewthatfits) with `.horizontal` compares **ideal widths** in preference order: supply a compact last choice that actually works. Use the measured pane when ideal size doesn't represent the required columns.
 
 ---
 
@@ -524,29 +533,62 @@ Mac is a pointer-driven platform. Every interactive element must respond to hove
 
 ### Rule 6.1 — Hover States
 
-All interactive elements must have a visible hover state. Buttons highlight, rows show a selection indicator, links change cursor. Use `.onHover` in SwiftUI.
+Change emphasis, not layout. Keep the full trailing action slot in the row at rest. Inserting a button into an `HStack` on hover changes both the available text width and the stack's spacing. Keep the action outside the adaptive content so it retains focus. Never include counts or timestamps in a string that can truncate; pass localized metadata separately.
 
 ```swift
-// SwiftUI — Hover effect
+@available(macOS 13.0, *)
 struct HoverableRow: View {
+    let summary: String
+    let countLabel: String
+    let timestamp: String
+    let onDelete: () -> Void
     @State private var isHovered = false
 
+    private var title: some View {
+        Text(summary).lineLimit(1).truncationMode(.middle).help(summary)
+    }
+
+    private var metadata: some View {
+        HStack(spacing: 8) {
+            Text(countLabel)
+            Text(timestamp)
+        }
+        .font(.callout).monospacedDigit()
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
     var body: some View {
-        HStack {
-            Text(item.name)
-            Spacer()
-            if isHovered {
-                Button("Edit") { edit() }
-                    .buttonStyle(.borderless)
+        HStack(spacing: 8) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    title
+                    Spacer(minLength: 0)
+                    metadata
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    title
+                    metadata
+                }
             }
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+            Button(role: .destructive, action: onDelete) {
+                Label("Delete entry", systemImage: "trash")
+                    .labelStyle(.iconOnly)
+                    .frame(minWidth: 24, minHeight: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .fixedSize()
         }
         .padding(8)
-        .background(isHovered ? Color.primary.opacity(0.05) : .clear)
-        .cornerRadius(6)
-        .onHover { hovering in isHovered = hovering }
+        .background(isHovered ? Color.primary.opacity(0.06) : .clear,
+                    in: RoundedRectangle(cornerRadius: 6))
+        .onHover { isHovered = $0 }
     }
 }
 ```
+
+If an action must appear on hover, keep a constant slot and vary visibility, not its size. A trailing `.overlay` **does not reserve space**: inset the text by the full target width plus a gap in every state. Don't nest buttons. `opacity(0)` alone is not an input policy: disable hit testing and keyboard focus for hidden duplicates, hide them from accessibility, and keep an equivalent named action available by keyboard and VoiceOver. Never hide a focused control on pointer exit.
 
 ### Rule 6.2 — Right-Click Context Menus
 
@@ -835,6 +877,31 @@ var body: some View {
 
 Use 20pt standard margins, 8pt spacing between related controls, 20pt spacing between groups. Align controls to a grid. Use SwiftUI's built-in spacing or AppKit's Auto Layout with system spacing constraints.
 
+### Rule 9.7 — Liquid Glass on macOS 26+
+
+- Use [Apple's material hierarchy](https://developer.apple.com/design/human-interface-guidelines/materials): Liquid Glass is for the **control and navigation layer**, not repeated content. Start with system sidebars, toolbars, `Button`, `Menu` for commands and `Picker` for selection. Preserve native menus, keyboard navigation and selection indicators. Use semantic backgrounds or standard materials for independent cards, log rows and tables, not one glass group across the grid.
+- For a custom floating control, size and pad the content **before** `.glassEffect(_:in:)`. Don't stack it on a control already styled with `.glass` or `.glassProminent`. Prefer regular glass; reserve clear glass for media with tested contrast. Use a compatible SDK and guard new symbols at runtime without raising the deployment target. `#available` alone cannot teach an older SDK a new symbol.
+
+```swift
+struct ApplyAction: View {
+    let apply: () -> Void
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    var body: some View {
+        let button = Button("Apply", action: apply)
+        if #available(macOS 26.0, *), !reduceTransparency {
+            button.buttonStyle(.glassProminent)
+        } else {
+            button.buttonStyle(.borderedProminent)
+        }
+    }
+}
+```
+
+- [GlassEffectContainer(spacing:)](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views) groups related effects for rendering and morphing. Its spacing controls **proximity for blending**, not layout. `HStack`, grid or constraints set the gap. Larger effect spacing blends sooner and can join shapes at rest. [NSGlassEffectContainerView](https://developer.apple.com/documentation/appkit/nsglasseffectcontainerview) has the same distinction.
+- When controls must stay visually separate, leave headroom below the **smallest measured edge gap** (e.g. effect spacing 4 pt for a 12 pt gap), or remove shared blending. This is a design margin, not an exact equality rule. Check resting and moving shapes after resizing; never use effect spacing to fix intersecting frames. A deliberate morph is a different requirement.
+- Inspect labels, selection and boundaries over the actual backdrop, in light/dark and key/inactive windows. Respect Reduce Transparency, Increase Contrast and Reduce Motion; use opaque semantic surfaces for custom fallbacks. Neither nonintersecting frames nor an offscreen bitmap proves the glass stayed separate.
+
 ---
 
 ## 10. Popovers (MEDIUM)
@@ -1023,6 +1090,7 @@ Before shipping a Mac app, verify:
 
 ### Windows
 - [ ] Windows are freely resizable with sensible minimums
+- [ ] Default, minimum and breakpoint-adjacent pane widths fit real localized actions, long values and counts without clipped text, empty badges or orphaned units
 - [ ] Fullscreen and Split View work
 - [ ] Multiple windows supported (if appropriate)
 - [ ] Window position and size persist across launches
@@ -1048,6 +1116,7 @@ Before shipping a Mac app, verify:
 
 ### Pointer
 - [ ] Hover states on interactive elements
+- [ ] Entering the row, crossing onto its action and leaving do not shift the title, timestamp, count or neighboring rows; no invisible hit/focus traps
 - [ ] Right-click context menus everywhere
 - [ ] Drag and drop for content manipulation
 - [ ] Cmd+Click for multi-selection
@@ -1070,6 +1139,7 @@ Before shipping a Mac app, verify:
 - [ ] System accent color respected
 - [ ] Translucency respects accessibility setting
 - [ ] Consistent spacing on 8pt grid
+- [ ] On macOS 26+, inspect real window captures for unintended fusion, tint bleed and inactive-window contrast; check the supported fallback independently
 
 ### Popovers
 - [ ] Popover is anchored to its source element with an arrow pointing at it

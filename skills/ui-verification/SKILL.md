@@ -1,16 +1,18 @@
 ---
 name: ui-verification
-description: Runs scoped browser probes for focus, hit targets, overflow, themes, request failures, and performance attribution, with evidence linked to UI rule IDs, plus an exploratory pass that uses a finished feature like a real user. Use when asked to "verify this in the browser", "reproduce this UI finding", "re-measure after the UI fix", "review before and after screenshots", or "try to break this feature".
+description: Verify UI findings, compare screenshots, re-measure fixes or try to break a feature. Runs browser probes for focus, hit targets, overflow, themes, request failures and performance, plus native macOS SwiftUI/AppKit checks for narrow panes, hover shifts and Liquid Glass. Reports evidence against UI rule IDs.
 metadata:
-  compatibility: Requires access to the target app and browser automation. Bundled JavaScript recipes use the Playwright page API.
-  version: "1.1.0"
+  compatibility: Web probes use browser automation (Playwright page API or DevTools). Native probes require macOS; the optional XCTest/XCUITest helper targets Xcode 26+.
+  version: "1.2.0"
 ---
 
 # UI Verification
 
-Owns scoped, evidence-based browser verification. ui-design’s quick capture is triage, not proof of keyboard operation, contrast completeness, or flow correctness. Use only authorized sessions and non-destructive steps; use a disposable environment for writes and failure injection.
+Verify the target renderer. `ui-design`’s quick capture is triage, not proof of keyboard operation, contrast completeness, or flow correctness. Use only authorized sessions and non-destructive steps; use a disposable environment for writes and failure injection.
 
-- **IS:** booting the app, driving it with a browser, and running the probes that decide a rule at runtime: computed boxes, injected failures, observed layout shift, a scripted Tab walk, an axe scan per theme. Output is findings keyed to rule ids with reproducible evidence, plus the clearing re-run after a fix. Also the exploratory pass: a fresh tester driving a finished feature like a user to find the cases its contract never listed.
+**Native macOS:** For SwiftUI/AppKit layout, hover, menus or Liquid Glass, use [the native macOS probe](probes/macos-layout.md) instead of the browser setup and steps 1–3. Continue at step 4 with native evidence. No Mac or no observable state means `unknown`, not a substitute HTML rendering. For hybrid windows verify WebView content and native chrome separately, including their boundary. The browser recipes below apply to web content only.
+
+- **IS:** driving the app and measuring what happens at runtime: rendered boxes, input and focus, layout shifts and visible states. Output is findings keyed to rule ids with reproducible evidence, plus the clearing re-run after a fix. Also the exploratory pass: a fresh tester driving a finished feature like a user to find the cases its contract never listed.
 - **IS NOT:** finding defects by reading source or deciding their tier and ship verdict (`ui-design` owns both); building or restyling UI (`ui-design`); authoring a durable test suite (write Playwright tests); building or maintaining a whole app's persistent verify CLI, doctor command, and feature map (`app-verification`, call it by name); persistent pixel-baseline approval workflows (Chromatic, Percy); field performance (RUM or CrUX; Lighthouse is a lab tool).
 
 The division of labour is the point. A static audit reports what the code will probably do; it cannot see a 40px control whose hit area a pseudo-element already expands to 44, or a retry button wired to nothing. This skill reproduces or kills each of those, so a finding arrives with a measurement instead of a confidence.
@@ -34,6 +36,7 @@ The division of labour is the point. A static audit reports what the code will p
 
 | Situation | What this skill does |
 |---|---|
+| A native Mac window has a layout, pointer or material issue | Run `probes/macos-layout.md` at the relevant window and pane sizes; do not start a browser session for native controls |
 | A `ui-design` audit emitted findings and the user wants them confirmed | Run only the probes those rule ids map to, in `references/rule-coverage.md` |
 | No audit ran; the user points at a route or a running app | Detect features, run the full battery on the resolved routes |
 | A fix just landed for a previously reproduced finding | Run the clearing re-run only (step 5) |
@@ -50,6 +53,7 @@ Each file is one probe: what it measures, the driver calls, the false positives 
 
 | Probe | Measures | Primary for |
 |---|---|---|
+| [probes/macos-layout.md](./probes/macos-layout.md) | Native XCTest geometry, XCUITest hover and window capture review | `layout-long-content-safety`, `states-layout-shift`, `runtime:glass-separation` (visual inspection) |
 | [probes/chrome-devtools-quick.md](./probes/chrome-devtools-quick.md) | One-shot `chrome-devtools` MCP script for overflow, hit targets, CJK negative tracking, numeric alignment, and zero-height containers | `layout-long-content-safety`, `interaction-target-size`, `foundations:*` |
 | [probes/axe-scan.md](./probes/axe-scan.md) | axe-core violations per route and theme, including computed contrast | contrast, accessible names, landmarks |
 | [probes/target-size.md](./probes/target-size.md) | Bounding box and effective hit area of every visible interactive element | `interaction-target-size` |
@@ -118,7 +122,7 @@ Three outcomes, and the middle one is the one that earns this skill its keep.
 
 A `not-reproduced` result is a real deliverable, not a wasted run. It is what removes the false positives a large rule corpus asserts with `file:line` confidence, and it feeds the rejection section `ui-design` already requires.
 
-Where a probe finds something no static rule predicted, emit it as a new finding against the rule id the probe is primary for. Where no rule covers it (an axe violation with no ui-design counterpart, a console error), emit it under `axe:<violation-id>`, `runtime:<signature>`, or `explore:<slug>` from an exploratory pass, and say plainly that it came from the browser and not the corpus.
+Where a probe finds something no static rule predicted, emit it as a new finding against the rule id the probe is primary for. Where no rule covers it (an axe violation with no ui-design counterpart, a runtime error), emit it under `axe:<violation-id>`, `runtime:<signature>`, or `explore:<slug>` from an exploratory pass, and name the runtime that surfaced it.
 
 ## 5. Clearing re-run
 

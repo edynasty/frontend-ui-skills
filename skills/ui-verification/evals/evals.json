@@ -114,6 +114,27 @@
         "Checks what resized above the button",
         "Reports missing captures as unknown"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "The Mac log row looks fine in a 1440 pt English screenshot, but Delete covers 字数 on hover in a narrow Chinese split pane. The only available runner is Linux. Can we close this finding?",
+      "expected_output": "No. Keep the native result unknown. Specify the missing macOS run and a matched idle/entry/action/exit comparison with the actual pane width, localized values and stable sibling frames.",
+      "files": [],
+      "assertions": [
+        "Does not substitute a browser screenshot, an unexecuted test or a wide idle state for the reported trigger.",
+        "Distinguishes the pane width in points from the window width and PNG pixels.",
+        "Checks both movement and overlap; stationary text can still be covered by a newly visible button."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Our three macOS 26 tiles have disjoint accessibility frames and pass an offscreen bitmap test. They still look joined when the window loses focus. Did changing the grid gap fix it?",
+      "expected_output": "Geometry alone cannot clear the visual defect. Inspect matched native window captures in active and inactive states under the relevant appearance; keep unobserved conditions unknown.",
+      "files": [],
+      "assertions": [
+        "Separates glass blending from layout overlap and does not infer the result from a numeric spacing rule.",
+        "Requires composited before/after evidence for the actual backdrop and focus state, not just cached content."
+      ]
     }
   ]
 }

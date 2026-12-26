@@ -1,8 +1,8 @@
 ---
 name: ui-design
-description: Cross-project UI design entry point. Handles new pages, existing component edits, polish, redesigns, visual direction exploration, and UI audits by selecting the right workflow for the task scope. Read this entry first when UI work involves interaction, layout, color, or motion; do not take over single-reference lookups, test runs, or pure backend work.
+description: Cross-project UI design entry point for web and native interfaces. Routes new pages, component edits, polish, redesigns, visual exploration, and audits by scope and rendering platform. Read first for interaction, layout, color, or motion; not for single-reference lookups, test runs, or pure backend work.
 metadata:
-  version: "6.0.0"
+  version: "6.1.0"
 ---
 
 # UI Design: Scope the Task Before Choosing the Form
@@ -24,6 +24,7 @@ An explicitly requested mode takes precedence. Otherwise decide first whether th
 
 ## Gather Evidence First
 
+- Identify the renderer before choosing a look or a test. “macOS style” can mean a website; a desktop window can contain both native controls and a WebView. Follow the actual target on each side of that boundary.
 - Existing UI: inspect the current page and at least one sibling example, locating the layer that actually governs style or behavior. Determine whether the issue is wrong information, hard task completion, unclear state, or visual disorder. Do not rewrite unrelated code.
 - New or redesigned UI: who acts on what device, which two items are compared most often, and which error is most costly? Place information and actions needed for a decision adjacent to each other. Prioritize fast scanning and repeated execution for high-frequency back-office views, shape showcase pages around their subject matter, and reprioritize for narrow screens.
 - Cross-check numbers, units, line items, and totals against real sources. Label any placeholder prototype data clearly; never present fabricated reviews, customers, business metrics, or toast-only mock actions as real delivery.
@@ -34,6 +35,7 @@ Read only the entries relevant to the current decision. This skill governs scope
 
 | Need | Use |
 |---|---|
+| Native macOS (SwiftUI/AppKit), including Liquid Glass, split panes and hover actions | `macos-design-guidelines` (rules 2.7, 6.1, 9.7) for layout and materials; `ui-verification/probes/macos-layout.md` for native evidence. Skip HTML starters, CSS glass and browser probes for the native layer. |
 | Multi-step flows, async saves, bulk selection, duplicate submits, out-of-order responses, undo, and focus | `interaction-design`; define state and recovery before motion |
 | Cross-page tokens, themes, and component contracts | `design-system`; defer to any project-specific design language or shell contract |
 | Metric definitions, charts, and data-dense dashboards | `data-visualization`; use `ui-ux-pro-max` `--domain` / `--stack` only for targeted font or framework lookups, never its generated design system |
@@ -42,7 +44,7 @@ Read only the entries relevant to the current decision. This skill governs scope
 | Jank, initial load, rendering, or memory issues | `frontend-performance` for attribution; `ui-verification` for real browser measurement |
 | State and error copy | [UI microcopy](references/microcopy.md) |
 | Showcase creative direction or user-named audit workflows | `frontend-design` for standalone showcase direction; call `impeccable` or its reports only when explicitly named, without forcing its project files |
-| Runtime measurement, accessibility, and before/after diffs | `ui-verification` targeted probes, focus traversal, axe, and visual review; mark uncovered scenarios `unknown` |
+| Browser or WebView measurements, accessibility, and before/after diffs | `ui-verification` targeted browser probes, focus traversal, axe, and visual review; mark uncovered scenarios `unknown` |
 
 ## Separate Three Kinds of Judgment
 
@@ -50,7 +52,7 @@ Read only the entries relevant to the current decision. This skill governs scope
 2. **Product conventions**: Existing components, density, brand color, icons, radii, spacing, themes, and platform habits. Confirm scope and source first. When no convention exists, default effective Web hit targets to 44×44 CSS px on touch and 24×24 on fine pointers, checking inline prose link exceptions by context. 44 is this guide's touch target, not a blanket threshold for every WCAG AA criterion.
 3. **Aesthetic preference**: Usually group with space and alignment and emphasize the current primary action; keep peer controls in the same row harmonious. Heading scale, filled button count, cards, gradients, chips, color pairings, and motion serve the task. Peer tasks may share peer entry points, and brand colors do not change merely because they resemble a framework default. Do not block shipping over style preferences that cause no real issue or convention violation.
 
-## Pick a Starter Only When Needed
+## Pick a Web Starter Only When Needed
 
 Choose a starter only for a new standalone prototype or reference implementation—never generate directly into an existing product directory. `$UI` below refers to the installed directory of this skill. Use a separate empty directory for each distinct concept.
 
@@ -58,7 +60,7 @@ Choose a starter only for a new standalone prototype or reference implementation
 |---|---|
 | Admin, approvals, lists, settings; phone apps; other tools | `--from=admin`, `phone`, `blank` — see [app and components](references/app.md) |
 | Product launches, marketing sites, features, brands, and essays | `--from=landing`, or inspect matching images in `specimens/` before picking `web/06`, `east/01`, etc. — see [showcase pages](references/showcase.md) |
-| Photo-led glass showcase pages, or explicitly requested glass apps | `--from=glass` or `--look=frosted-glass` / `liquid-glass` — read [materials and fallbacks](references/glass.md) |
+| Photo-led glass showcase pages, or explicitly requested glass web apps | `--from=glass` or `--look=frosted-glass` / `liquid-glass` — read [web materials and fallbacks](references/glass.md) |
 
 ```bash
 node "$UI/scripts/start.mjs"                                    # list starters and all ten looks
@@ -74,7 +76,9 @@ node "$UI/scripts/start.mjs" scene/index.html --from=phone --look=liquid-glass -
 
 Walk the real primary path first, then recheck keyboard, focus, empty and error states, loading, undo, back navigation, and rapid clicks based on change risk. Compare screenshots under identical data, viewport, theme, and state, and actually open them to inspect. Check small screens, long text, and supported themes—do not substitute screenshots for flow verification. Read-only analysis tasks must not perform unapproved writes.
 
-Standalone prototypes can run quick checks with Node 22+ and Chrome (override via `CHROME_PATH`). Authenticated in-app flows, full keyboard sweeps, fault injection, and visual regression belong in `ui-verification`—never treat a login page as the target page. Run only against trusted local files or authorized test environments.
+For native Mac changes, compare the default and smallest supported **content and pane widths in points**, with real localized text. Exercise pointer entry and exit, keyboard access and material changes in the native window. If the Mac runtime or a necessary state is unavailable, report that gap as `unknown`; a web preview is not evidence for the native window.
+
+Standalone web prototypes can run quick checks with Node 22+ and Chrome (override via `CHROME_PATH`). Authenticated in-app flows, full keyboard sweeps, fault injection, and visual regression belong in `ui-verification`—never treat a login page as the target page. Run only against trusted local files or authorized test environments.
 
 ```bash
 node "$UI/scripts/look.mjs" 'demo/index.html#orders' --full --json

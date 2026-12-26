@@ -1,4 +1,6 @@
-# Frosted Glass and Liquid Glass
+# Frosted Glass and Liquid Glass on the Web
+
+These recipes simulate glass in HTML/CSS, including WebView content. For native SwiftUI/AppKit controls use `macos-design-guidelines` rule 9.7 and the `ui-verification` macOS layout probe instead. A photo backdrop, CSS filters, and `look.mjs` are not requirements or tests for Apple's Liquid Glass.
 
 Two distinct materials for different roles:
 

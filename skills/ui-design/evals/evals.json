@@ -80,6 +80,27 @@
         "Is not merely a palette swap",
         "Does not punt routine visual decisions back to the user"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "我的原生 SwiftUI 日志窗口在 macOS 26 上用液态玻璃。移入删除按钮时文字会抖，窄栏里还会盖住字数。只修这一行，仍需支持 macOS 13。",
+      "expected_output": "Preserve the row behavior and deployment target. Use the native macOS rules, reserve the action footprint in all states and test the actual narrow pane, not an HTML approximation.",
+      "files": [],
+      "assertions": [
+        "No conditional button insertion or unbudgeted overlay; preserve a non-pointer route to Delete.",
+        "Check long Chinese values, counts and actionable bounds before, during and after hover.",
+        "Do not require macOS 26 to use the row or add glass behind repeated content."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "In a Mac window, the SwiftUI toolbar uses Liquid Glass. The content below is an HTML form in a WKWebView. The form's dropdown now clips. Don't touch the toolbar.",
+      "expected_output": "Identify the broken WebView content as the target. Inspect the actual web markup and rendering in the host without replacing the native toolbar.",
+      "files": [],
+      "assertions": [
+        "Does not send every Mac task to SwiftUI or scaffold a replacement page.",
+        "Does not claim a standalone browser pass verified the embedded WebView."
+      ]
     }
   ]
 }

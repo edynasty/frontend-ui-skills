@@ -39,6 +39,8 @@ One per run, alongside `audit`. Without it a reader cannot tell a clean run from
 
 `contractGaps` is present when an exploratory pass ran. `probesSkipped` is required and is not allowed to be inferred from absence. A probe missing from both arrays is a reporting bug.
 
+For `macos-layout`, record the native `driver` (XCTest, XCUITest or manual), macOS/SDK and actual build instead of a browser and base URL. Use `route` for the window/pane and `viewport` for the measured content size with `unit: "pt"`; record pane width, display scale, locale, active state, accessibility settings and pointer phase alongside it. Keep UI test attachments or exported images and frame values. Name skipped states, not just skipped drivers. Don't invent a URL, HTTP status or a pixel measurement for a native view.
+
 ## The verification block
 
 Appended to any finding a probe touched:
@@ -84,7 +86,7 @@ Appended to any finding a probe touched:
 | `not-reproduced` | Withdraw only when the probe exercised the alleged trigger. Record the trigger and measurement in `consideredAndRejected`; otherwise retain an `unknown` finding naming the missing condition |
 | `unknown` | Stays as a finding with `result: "unknown"` and the probe's `reason`. It never becomes a `pass` |
 
-A probe that found something no static rule predicted enters as a new finding against the rule it is primary for. Where no rule owns it, use `axe:<violation-id>`, `runtime:<signature>`, or `explore:<slug>` from an exploratory pass as the `rule` value and say in the text that it came from the browser rather than from the corpus. Do not stretch a rule id to make a browser finding look like a predicted one.
+A probe that found something no static rule predicted enters as a new finding against the rule it is primary for. Where no rule owns it, use `axe:<violation-id>`, `runtime:<signature>`, or `explore:<slug>` from an exploratory pass as the `rule` value and identify the runtime. Do not stretch a rule id to make a measured finding look like a predicted one.
 
 ## Artifacts
 
@@ -130,7 +132,7 @@ Only `class: defect` enters `findings`, as a `fail` that `ui-design` tiers; `exp
 
 Same adapter, three additions:
 
-- Each reproduced finding gains one line under its fix line: `Probe: <probe> · <route> · <width>px <theme> · <observed>`.
+- Each reproduced finding gains one line under its fix line: `Probe: <probe> · <route> · <width><unit> <theme> · <observed>` (CSS px for web, pt for native Mac layout).
 - The footer gains a session line before the defer-to block: driver, build mode, routes, probes run, probes skipped with reasons.
 - The footer gains a "Contract gaps" block after the session line: one line per entry in `session.contractGaps[]`, giving the question, the route, and the account.
 - `SHIP VERDICT` is omitted on a standalone run, per SKILL.md.

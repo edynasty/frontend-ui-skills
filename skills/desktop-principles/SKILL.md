@@ -1,6 +1,8 @@
 ---
 name: desktop-principles
 description: "Desktop-specific UX principles - hover states, pointer precision, keyboard shortcuts, multi-window, focus management. Covers macOS, Windows, Linux, web desktop."
+metadata:
+  version: "1.0.0"
 ---
 
 # Desktop Principles
@@ -9,7 +11,9 @@ description: "Desktop-specific UX principles - hover states, pointer precision, 
 
 ## Hover States Are Mandatory
 
-Hover is the primary affordance signal on desktop, the inverse of mobile. Every clickable surface must show an immediate `0ms` colour/surface shift on `:hover` and fade out smoothly over `120ms` on pointer leave, without translating or scaling the hovered target itself.
+Prefer the platform's built-in hover feedback for native controls. For custom web controls on fine pointers, use an immediate `0ms` colour/surface shift on `:hover` and a `120ms` fade on leave unless the product's motion or reduced-motion policy says otherwise. Don't move or scale the target to signal hover.
+
+Keep the **neighbors** still too. Reserve the action's full footprint including gaps before hover; an overlay needs the same space reserved in the text column. Prefer an always-reachable control with changing emphasis. Invisible actions must not intercept clicks or become invisible focus stops. Verify the row, text, timestamp and next row on entry, over the action and on exit, including the narrowest pane. Offer the same command without a pointer.
 
 **CSS - hover styles for interactive elements:**
 ```css
@@ -374,7 +378,7 @@ button:focus-visible {
 | Keyboard patterns deep-dive | `references/keyboard-patterns.md` |
 | Multi-window state | `references/multi-window.md` |
 | SwiftUI / UI animations | `../ui-animation/SKILL.md` |
-| macOS SwiftUI / AppKit HIG | `~/.agents/skills/macos-design-guidelines/SKILL.md` (for Compose Multiplatform, refer to the official CMP documentation) |
+| macOS SwiftUI / AppKit HIG | `macos-design-guidelines` (rule 6.1 for stable row actions); for Compose Multiplatform, refer to the official CMP documentation |
 
 ---
 

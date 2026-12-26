@@ -1,6 +1,6 @@
 # macOS Design Guidelines — Section Index
 
-Quick-reference for all 11 categories and 62 rules. See `../SKILL.md` for full details, code examples, and rationale.
+Quick-reference for all 11 categories and 64 rules. See `../SKILL.md` for full details, code examples, and rationale.
 
 ---
 
@@ -29,6 +29,7 @@ Quick-reference for all 11 categories and 62 rules. See `../SKILL.md` for full d
 | 2.4 | Title bar shows document name, proxy icon, edited state |
 | 2.5 | Persist window position, size, and state across launches |
 | 2.6 | Never hide or reposition traffic light buttons |
+| 2.7 | Budget the actual pane, padding and localized actions; reflow before clipping |
 
 **Key principle:** Users control window size and position. Never fight window management.
 
@@ -82,7 +83,7 @@ Quick-reference for all 11 categories and 62 rules. See `../SKILL.md` for full d
 
 | Rule | Summary |
 |------|---------|
-| 6.1 | Visible hover states on all interactive elements |
+| 6.1 | Stable hover slots; preserve neighboring text, keyboard and VoiceOver access |
 | 6.2 | Right-click context menus on every interactive element |
 | 6.3 | Drag and drop for reordering, moving, importing, exporting |
 | 6.4 | Support smooth trackpad and discrete mouse wheel scrolling |
@@ -132,6 +133,7 @@ Quick-reference for all 11 categories and 62 rules. See `../SKILL.md` for full d
 | 9.4 | Full Dark Mode support with semantic colors |
 | 9.5 | Respect "Reduce transparency" accessibility setting |
 | 9.6 | 20pt margins, 8pt control spacing, 20pt group spacing |
+| 9.7 | macOS 26+ Liquid Glass for controls; separate effect proximity from layout gaps |
 
 **Key principle:** Use system-provided colors, fonts, and materials. Your app should feel like it belongs on the Mac.
 
@@ -169,10 +171,10 @@ Quick-reference for all 11 categories and 62 rules. See `../SKILL.md` for full d
 
 | Priority | Sections | Rule Count |
 |----------|----------|------------|
-| CRITICAL | Menu Bar, Windows, Keyboard, Accessibility | 26 rules |
-| HIGH | Toolbars, Sidebars, Pointer/Mouse, Visual Design | 22 rules |
+| CRITICAL | Menu Bar, Windows, Keyboard, Accessibility | 27 rules |
+| HIGH | Toolbars, Sidebars, Pointer/Mouse, Visual Design | 23 rules |
 | MEDIUM | Notifications, System Integration, Popovers | 14 rules |
-| **Total** | **11 sections** | **62 rules** |
+| **Total** | **11 sections** | **64 rules** |
 
 ---
 
