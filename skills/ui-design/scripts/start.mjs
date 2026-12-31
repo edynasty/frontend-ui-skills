@@ -2,7 +2,7 @@
 import { constants, copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { accentFrom, chinese, contrast, credit } from './color.mjs';
+import { accentFrom, chinese, contrast, credit, derivePalette, PALETTES, paletteOptions, rgb, STARTER_PALETTES } from './color.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendor = join(root, 'vendor');
@@ -18,9 +18,13 @@ const specimens = readdirSync(join(root, 'specimens'), { withFileTypes: true }).
   .flatMap((d) => readdirSync(join(root, 'specimens', d.name)).filter((f) => f.endsWith('.html')).map((f) => `${d.name}/${f.slice(0, -5)}`));
 
 if (!page) {
-  console.log(`Usage: node start.mjs <page.html> --from=<starter> [--look=<look>] [--accent=<color>] [--dark] [--wallpaper=<bg>]
+  console.log(`Usage: node start.mjs <page.html> --from=<starter> [--look=<look>] [--palette=<family>] [--accent=<color>] [--weight=light|balanced|split|dark] [--vibrancy=natural|muted|macaron|vivid] [--harmony=split|analogous|complementary|triadic|monochrome] [--undertow=0.012] [--dark] [--wallpaper=<bg>]
 
-Existing files are never overwritten by default. Pass --force to overwrite a full set of regular files. Specimens strip remote fonts unless --allow-network is passed; --offline also disables zhongguose.com color lookups.
+Palettes (compare with color.mjs --palettes --json; --accent and individual controls override a family)
+${Object.entries(PALETTES).map(([id, row]) => `  ${id.padEnd(10)} ${row.name} · ${row.fit}`).join('\n')}
+Unspecified demo colors: ${Object.entries(STARTER_PALETTES).map(([from, id]) => `${from}=${id}`).join(', ')}. An explicit --look keeps its own colors unless a palette or algorithm option is supplied.
+
+Existing files are never overwritten by default. Pass --force to overwrite a full set of regular files. Specimens strip remote fonts unless --allow-network is passed; --offline also blocks remote zhongguose.com fetches (cached or UI_CHINESE_COLORS_PATH colors still work).
 
 Starters
   admin     Dashboard with overview, order list, split review queue, and settings (sidebar, charts, receipt card, command palette)
@@ -45,7 +49,7 @@ Wallpapers (for frosted-glass and liquid-glass, or pass a path to your own image
 const from = opt('from');
 if (!from) stop('Specify a starter with --from=<name>. Run without arguments to list available starters.');
 const warnIgnored = (allowed = []) => {
-  const skipped = ['look', 'accent', 'wallpaper'].filter((k) => !allowed.includes(k) && opt(k)).map((k) => `--${k}`);
+  const skipped = ['look', 'palette', 'accent', 'weight', 'vibrancy', 'harmony', 'undertow', 'wallpaper'].filter((k) => !allowed.includes(k) && opt(k)).map((k) => `--${k}`);
   if (!allowed.includes('dark') && args.includes('--dark')) skipped.push('--dark');
   if (skipped.length) console.log(`Note: --from=${from} uses its own layout and palette; ignored ${skipped.join(', ')}.`);
 };
@@ -115,27 +119,48 @@ if (from === 'landing') {
   warnIgnored();
   process.exit(0);
 }
-const lookName = opt('look') ?? 'minimal';
-const look = looks[lookName] ?? stop(`Unknown look: ${opt('look')}. Available: ${Object.keys(looks).join(', ')}`);
+const explicitLook = opt('look');
+const lookName = explicitLook ?? 'minimal';
+const look = looks[lookName] ?? stop(`Unknown look: ${explicitLook}. Available: ${Object.keys(looks).join(', ')}`);
 const accent = opt('accent');
-let accentNote = '';
+const options = paletteOptions(opt, stop);
+const useAlgo = look.shell !== 'glass' && (!explicitLook || Object.keys(options).length > 0);
+if (look.shell === 'glass' && options.palette) console.log(`Note: --look=${lookName} keeps its own colors; ignored --palette.`);
+// Starter examples are not brand guidance. A custom seed uses its own chroma
+// and harmony unless the caller explicitly pairs it with a family.
+if (!explicitLook && !accent && !options.palette && !options.harmony && !options.vibrancy) {
+  options.palette = STARTER_PALETTES[from];
+}
+let accentNote = '', accentHex = '';
 if (accent && !palette.accent[accent]) {
   let hex = /^#[0-9a-f]{6}$/i.test(accent) ? accent.toLowerCase() : '';
   if (!hex) {
-    if (offline) stop('Offline mode cannot look up traditional colors; use a built-in color name or #rrggbb.');
-    const list = await chinese().catch((e) => stop(`Color lookup failed: ${e.message}. Pass a hex value directly, e.g. --accent=#126e82`));
+    const list = await chinese({ file: opt('colors-file'), allowNetwork: !offline }).catch((e) => stop(`Color lookup failed: ${e.message}. Pass a hex value directly, e.g. --accent=#126e82`));
     const q = accent.toLowerCase();
     hex = list.find((c) => c.name === accent || c.pinyin.toLowerCase() === q)?.hex;
     if (hex) accentNote = `\n${credit}`;
   }
   if (!hex) stop(`Unknown color: ${accent}. Pass a hex value like #0f6c86, a color name or pinyin from zhongguose.com, or one of: ${Object.keys(palette.accent).join(' ')}`);
-  const set = palette.accent[accent] = accentFrom(hex);
-  if (set.light !== hex) accentNote = `\nWhite text is hard to read on ${accent} (${hex}) (contrast ratio ${contrast(hex, '#ffffff').toFixed(1)}:1). Darkened the button fill to ${set.light}. You can still use the original color for large blocks or illustrations with dark text.${accentNote}`;
+  accentHex = hex;
+  if (!useAlgo) palette.accent[accent] = accentFrom(hex);
+} else if (accent && palette.accent[accent]) {
+  accentHex = palette.accent[accent].light;
+}
+const lookSeed = explicitLook && !options.palette ? look.light?.primary || palette.accent[look.accent]?.light : undefined;
+if (!options.palette && !options.weight && look.mode === 'dark') options.weight = 'dark';
+const synthesized = useAlgo ? derivePalette(accentHex || lookSeed, options) : null;
+const startsDark = args.includes('--dark') || (synthesized?.meta.weight ?? options.weight) === 'dark';
+const initialTokens = synthesized?.tokens[startsDark ? 'dark' : 'light'];
+if (accentHex && contrast(accentHex, '#ffffff') < 4.5) {
+  const fill = initialTokens?.primary ?? palette.accent[accent][startsDark ? 'dark' : 'light'];
+  const ink = initialTokens?.['primary-foreground'] ?? palette.accent[accent][startsDark ? 'dark-on' : 'light-on'] ?? '#ffffff';
+  if (ink === '#ffffff' && fill !== accentHex) accentNote = `\nWhite text is hard to read on ${accent} (${accentHex}) (contrast ratio ${contrast(accentHex, '#ffffff').toFixed(1)}:1). Darkened the button fill to ${fill}. You can still use the original color for large blocks or illustrations with dark text.${accentNote}`;
 }
 
 // Gray scale steps follow Radix Colors: 2 sidebar bg, 3 subtle surface, 4 selected, 5 hairline border, 7 control border, 11 muted text, 12 body text.
-const brand = (name, dark) => { const c = palette.accent[name]; return dark ? { primary: c.dark, 'primary-foreground': c['dark-on'], 'chart-1': c.line } : { primary: c.light, 'primary-foreground': '#ffffff' }; };
+const brand = (name, dark) => { const c = palette.accent[name]; return dark ? { primary: c.dark, 'primary-foreground': c['dark-on'], 'chart-1': c.line } : { primary: c.light, 'primary-foreground': c['light-on'] ?? '#ffffff' }; };
 const vars = (mode) => {
+  if (synthesized) return synthesized.tokens[mode];
   const dark = mode === 'dark', g = [null, ...palette.gray[look.gray][mode]], page = dark ? g[2] : '#ffffff';
   const v = {
     background: page, foreground: g[12], card: page, popover: dark ? g[3] : '#ffffff', secondary: g[4], muted: g[3], accent: g[3], 'muted-foreground': g[11],
@@ -143,13 +168,23 @@ const vars = (mode) => {
     'chart-2': '#12a594', 'chart-3': '#e2a336', 'chart-4': '#e54666', 'chart-5': '#6e56cf',
     ...(look.accent && brand(look.accent, dark)), ...look[mode], ...(accent && brand(accent, dark)),
   };
-  for (const k of ['card', 'popover', 'secondary', 'accent', 'sidebar', 'sidebar-accent']) v[`${k}-foreground`] = v.foreground;
+  for (const k of ['card', 'popover', 'secondary', 'accent', 'sidebar', 'sidebar-accent']) v[`${k}-foreground`] ??= v.foreground;
   return { ...v, ring: v.primary, 'sidebar-ring': v.primary, 'sidebar-primary': v.primary, 'sidebar-primary-foreground': v['primary-foreground'], 'chart-1': v['chart-1'] ?? v.primary };
 };
 const shape = Object.fromEntries(['radius', 'control', 'control-r', 'row'].filter((k) => look[k]).map((k) => [k, look[k]]));
-if (look.line) Object.assign(shape, { fill: 'var(--field)', 'fill-line': 'var(--input)' });
+if (look.line || synthesized) Object.assign(shape, { fill: 'var(--field)', 'fill-line': 'var(--input)' });
+const effectiveShell = !explicitLook && (synthesized?.meta.weight === 'split' || synthesized?.meta.vibrancy === 'macaron') ? 'flush' : look.shell;
 const css = (o) => Object.entries(o).map(([k, v]) => `--${k}: ${v};`).join(' ');
-const colors = ['background', 'foreground', 'card', 'popover', 'primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'destructive', 'border', 'input', 'ring', 'sidebar', 'sidebar-foreground', 'sidebar-accent', 'sidebar-muted', 'sidebar-border', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'];
+const colors = ['background', 'foreground', 'card', 'popover', 'primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'destructive', 'border', 'input', 'ring', 'sidebar', 'sidebar-foreground', 'sidebar-accent', 'sidebar-accent-foreground', 'sidebar-muted', 'sidebar-border', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'];
+
+if (synthesized) colors.push(...[1, 2, 3, 4, 5].map(i => `chart-${i}-fill`));
+// Use related fills for the large joined strip, never for fine trend lines.
+const metricStyles = from === 'admin' && synthesized?.meta.vibrancy === 'macaron' ? `
+#metrics { --wash: 35%; } .dark #metrics { --wash: 10%; }
+#metrics > div { background: color-mix(in oklab, var(--tint) var(--wash), var(--card)); }
+#metrics svg { color: var(--trend); }
+${[1, 2, 3, 4].map(i => `#metrics > div:nth-child(${i}) { --tint: var(--chart-${i}-fill); --trend: var(--chart-${i}); }`).join('\n')}
+` : '';
 
 const ui = join(dirname(file), 'ui');
 assets.set(join(ui, 'style.css'), join(vendor, 'styles', `${look.style}.css`));
@@ -170,7 +205,7 @@ const head = `<style>@layer properties, theme, base, components, look, utilities
 <link rel="stylesheet" href="ui/style.css">
 <link rel="stylesheet" href="ui/base.css">
 <style>
-${faces}:root { ${css({ ...vars('light'), radius: '0.625rem', ...shape })} --font-sans: ${look.font ? `"${look.font}", ` : ''}${system}; }
+${faces}${metricStyles}:root { ${css({ ...vars('light'), radius: '0.625rem', ...shape })} --font-sans: ${look.font ? `"${look.font}", ` : ''}${system}; }
 .dark { ${css(vars('dark'))} color-scheme: dark; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }${look.small ? '\n:root { --text-xs: 0.75rem; --text-xs--line-height: 1.125rem; --text-sm: 0.8125rem; --text-sm--line-height: 1.25rem; --text-3xl: 1.625rem; --text-3xl--line-height: 2rem; }' : ''}${look.digits ? `\n:is(td, dd, li span).tabular-nums { font-family: "${look.digits}", var(--font-sans); }` : ''}${look.heading ? `\n:is(h1, h2):not([class*="text-sm"]), .text-3xl, .text-5xl { font-family: "${look.heading}", "Songti SC", "Noto Serif SC", SimSun, serif; }` : ''}
 @media (width < 48rem), (pointer: coarse) { :root { --control: 2.75rem; } }
@@ -205,9 +240,18 @@ body:has(.queue:not([hidden])) .toaster { bottom: 5rem; }
 <script src="ui/basecoat-chart.js" defer></script>
 <script src="ui/kit.js" defer></script>${look.shell === 'glass' ? '\n<link rel="stylesheet" href="ui/glass.css">\n<script src="ui/liquid-glass.js" defer></script>' : ''}`;
 let html = readFileSync(starter, 'utf8').replace('{{head}}', () => head);
-if (args.includes('--dark') || look.mode === 'dark') html = html.replace('<html lang="en">', '<html lang="en" class="dark">');
-html = html.replace('<body', `<body data-shell="${look.shell}"`);
+if (startsDark) html = html.replace('<html lang="en">', '<html lang="en" class="dark">');
+html = html.replace('<body', `<body data-shell="${effectiveShell}"`);
 if (look.liquid) html = html.replace('<div data-bar>', '<div data-bar data-liquid>').replace('id="add"', 'id="add" data-liquid="tint"').replace('<nav aria-label="Main menu">', '<nav aria-label="Main menu" data-liquid>');
 generate(html);
-console.log(`Generated ${page} (${from}, ${lookName}${accent ? `, ${accent}` : ''}) with assets in the adjacent ui/ directory.
+const algoSummary = synthesized
+  ? `${options.palette ? `, palette=${options.palette}` : ''}, seed=${synthesized.meta.seed}, weight=${synthesized.meta.weight}, vibrancy=${synthesized.meta.vibrancy}, harmony=${synthesized.meta.harmony}`
+  : '';
+let swatchLine = '';
+if (synthesized && (process.stdout.isTTY || args.includes('--ansi'))) {
+  const t = initialTokens;
+  const pill = (label, hex) => { const [r, g, b] = rgb(hex); return `\x1b[48;2;${r};${g};${b}m  \x1b[0m ${label}:${hex}`; };
+  swatchLine = `\nPalette: ${[pill('sidebar', t.sidebar), pill('bg', t.background), pill('primary', t.primary)].join('  ')}\nFills: ${[1, 2, 3, 4, 5].map(i => pill(i, t[`chart-${i}-fill`])).join('  ')}`;
+}
+console.log(`Generated ${page} (${from}${explicitLook ? `, ${lookName}` : ''}${accent && accent !== synthesized?.meta.seed ? `, ${accent}` : ''}${algoSummary}) with assets in the adjacent ui/ directory.${swatchLine}
 Replace all sample copy, [Sample ...] placeholders, and data with your own, and remove unused sections.${look.shell === 'glass' ? ' The wallpaper is ui/wallpaper.jpg; see references/glass.md for glass usage.' : ''}${accentNote}`);

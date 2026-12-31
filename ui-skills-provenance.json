@@ -1,6 +1,6 @@
 {
   "installedAt": "2026-10-22",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-29",
   "note": "Local maintenance overlay; CLI-owned upstream records stay in .skill-lock.json. Never replace customized directories wholesale. Compare base/local/upstream with scripts/doctor.py before merging; retain attribution and rerun behavior checks. localVersion is independent of upstream versions.",
   "skills": {
     "ui-ux-pro-max": {
@@ -26,10 +26,19 @@
       "origin": "skills/frontend-design"
     },
     "ui-animation": {
+      "management": "customized",
+      "localVersion": "1.0.0",
+      "localChanges": ["live input vs authored timeline routing", "precision controls and cancellation", "stable labels and dual-row accessible counters", "closed-form damped spring and ambient-to-pointer handoff", "offline seekable rail example"],
       "repo": "https://github.com/mblode/agent-skills",
       "commit": "62166b669cc8e4accd4ae9faf8b23e00197fc7e3",
       "license": "MIT",
       "origin": "skills/ui-animation"
+    },
+    "native-feel-cross-platform-desktop": {
+      "repo": "https://github.com/yetone/native-feel-skill",
+      "commit": "9bd88c6378e1a80a4da165f3ee7bebb761a74945",
+      "license": "MIT (skills/native-feel-cross-platform-desktop/LICENSE)",
+      "origin": "skills/native-feel-cross-platform-desktop"
     },
     "desktop-principles": {
       "management": "customized",
@@ -43,19 +52,19 @@
     },
     "ui-verification": {
       "management": "customized",
-      "localVersion": "1.3.0",
-      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe", "native macOS geometry, hover and material probe", "packaged app SDK, mid-scroll toolbar and scroll-void checks"],
+      "localVersion": "1.4.0",
+      "localChanges": ["evidence and replay policy", "accessible targets and matched visual regression", "quick browser probe with pseudo-element hit testing", "native macOS geometry, hover and material probe", "packaged app SDK, mid-scroll toolbar and scroll-void checks", "visual hierarchy review, live anchor sampling, moving-backdrop contrast recipe and out-of-order demo checks"],
       "repo": "https://github.com/mblode/agent-skills",
       "commit": "62166b669cc8e4accd4ae9faf8b23e00197fc7e3",
       "license": "MIT",
       "origin": "skills/ui-verification"
     },
     "ui-design": {
-      "version": "6.1.1",
-      "localVersion": "6.1.1",
+      "version": "6.2.0",
+      "localVersion": "6.2.0",
       "management": "local",
       "origin": "locally authored, framework-neutral toolkit; a project-specific entry takes precedence inside that project",
-      "summary": "Six task modes, native Mac vs web routing, opt-in web starter generation, offline fonts, headless Chrome coverage and interaction checks. See ui-design/references/sources.md.",
+      "summary": "Six task modes, task-led visual direction, micro-typography, optical canvas layering, agent streaming views, native Mac vs web routing, opt-in web starters, offline fonts and headless Chrome checks. See ui-design/references/sources.md.",
       "license": "MIT"
     },
     "design-foundations": {
@@ -67,8 +76,8 @@
     },
     "interaction-design": {
       "management": "local",
-      "localVersion": "1.1.0",
-      "localChanges": ["live polling IME composition safety and mutation error preservation"],
+      "localVersion": "1.2.0",
+      "localChanges": ["live polling IME composition safety and mutation error preservation", "streaming auto-scroll escape and human-in-the-loop tool approval binding"],
       "origin": "locally authored",
       "license": "MIT"
     },

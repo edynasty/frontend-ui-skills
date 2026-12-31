@@ -84,7 +84,8 @@ A primary rule that the probe could not run for stays `unknown`. A confirming ru
 | `slop-token-drift` | theme-locale-matrix | capture-only |
 | `slop-trending-display-serif` | theme-locale-matrix | capture-only |
 | `slop-unverifiable-proof` | theme-locale-matrix | capture-only |
-| `states-layout-shift` | layout-shift | primary |
+| `states-layout-shift` | layout-shift for data arrival; [motion-replay](../probes/motion-replay.md) for transient movement during interaction | primary |
+| `runtime:motion-replay` | [motion-replay](../probes/motion-replay.md) for authored seek consistency | primary |
 | `states-no-empty-state` | failure-injection | primary |
 | `states-no-error-state` | failure-injection | primary |
 | `type-hover-weight-shift` | layout-shift | confirming |

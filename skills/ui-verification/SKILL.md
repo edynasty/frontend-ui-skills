@@ -1,9 +1,9 @@
 ---
 name: ui-verification
-description: Verify UI findings, compare screenshots, re-measure fixes or try to break a feature. Runs browser probes for focus, hit targets, overflow, themes, request failures and performance, plus native macOS SwiftUI/AppKit checks for narrow panes, hover shifts and Liquid Glass. Reports evidence against UI rule IDs.
+description: Verify UI findings, compare screenshots, re-measure fixes or try to break a feature. Probe web focus, hit targets, overflow, themes, failures, performance, mid-animation jitter (动效抖动) and out-of-order demo seeks. Check native macOS SwiftUI/AppKit panes, hover and Liquid Glass. Report evidence, not a redesign.
 metadata:
   compatibility: Web probes use browser automation (Playwright page API or DevTools). Native probes require macOS; the optional XCTest/XCUITest helper targets Xcode 26+.
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # UI Verification
@@ -43,6 +43,7 @@ The division of labour is the point. A static audit reports what the code will p
 | A feature's acceptance checks pass and the user wants it tried like a real user, or asks to "try to break it" | Read [references/exploratory-test.md](references/exploratory-test.md): a fresh-context pass against a test environment that finds what the contract never listed |
 | The user asks for captures across themes or widths | `probes/theme-locale-matrix.md`, then visual review below |
 | The user asks to review a UI change or named screenshot states | Read [references/visual-review.md](references/visual-review.md) for matched before/after inspection and suspicious duplicates |
+| A web control jumps, loses legibility in motion or a demo changes after seeking | Use [motion replay](probes/motion-replay.md). Pick live input or authored time, and recheck the relevant reduced-motion path separately. |
 | A `design-system.md` claims a scale and someone needs it checked | Read the claimed values off computed styles on a real page; a theme value the build overrides never reaches the browser |
 
 Nothing here assigns a tier or a ship verdict. Hand reproduced findings back with their evidence and let `ui-design`'s `ui-design/references/ship-readiness.md` tier them; two skills tiering the same finding is how the tiers drift apart.
@@ -59,6 +60,7 @@ Each file is one probe: what it measures, the driver calls, the false positives 
 | [probes/target-size.md](./probes/target-size.md) | Bounding box and effective hit area of every visible interactive element | `interaction-target-size` |
 | [probes/focus-walk.md](./probes/focus-walk.md) | Scripted Tab traversal, focus-ring pixel delta, dialog trap and restoration | `focus-*`, `interaction-focus-visible`, `interaction-keyboard-operable` |
 | [probes/layout-shift.md](./probes/layout-shift.md) | Attributed `layout-shift` entries with the data response held open | `states-layout-shift`, `perf-image-dimensions-and-priority` |
+| [probes/motion-replay.md](./probes/motion-replay.md) | Frame-by-frame anchor bounds during input, or repeated authored frames sampled out of order | `states-layout-shift` during interaction, `runtime:motion-replay` |
 | [probes/viewport-stress.md](./probes/viewport-stress.md) | Horizontal overflow and clipped text at 320px and up, and under tripled strings | `layout-long-content-safety`, `mobile-viewport-scaling` |
 | [probes/failure-injection.md](./probes/failure-injection.md) | What renders when the data request returns 500, `[]`, malformed, or nothing | `states-no-error-state`, `states-no-empty-state`, `async-*`, `microcopy-*` |
 | [probes/theme-locale-matrix.md](./probes/theme-locale-matrix.md) | The same route captured across viewport, theme, pseudo-locale, and direction | `dark-i18n-untested`, `dark-i18n-rtl-untested` |

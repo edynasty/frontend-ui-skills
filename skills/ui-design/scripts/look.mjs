@@ -64,7 +64,8 @@ const audit = (allowStock = false) => {
   const lum = (c) => { const f = c.slice(0, 3).map((n) => { n /= 255; return n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const hsl = (c) => { const [r, g, b] = c.map((n) => n / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2; const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0; const h = !d ? 0 : mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l, d]; };
-  const seen = (el, cs, r) => r.width > 1 && r.height > 1 && cs.visibility !== 'hidden' && cs.display !== 'none' && (!el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  const vis = { checkOpacity: true, opacityProperty: true, checkVisibilityCSS: true, visibilityProperty: true };
+  const seen = (el, cs, r) => r.width > 1 && r.height > 1 && cs.visibility !== 'hidden' && cs.display !== 'none' && (!el.checkVisibility || el.checkVisibility(vis));
   const own = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('');
   const tag = (el, text) => `${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/)[0] : ''} "${(text ?? el.textContent).trim().replace(/\s+/g, ' ').slice(0, 16)}"`;
   const ground = (el) => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none') return null; const c = rgb(s.backgroundColor); if (alpha(c) > 0.95) return c; if (alpha(c) > 0) return null; if (s.position === 'fixed' || s.position === 'absolute') { if (!e.parentElement) break; } } const page = rgb(getComputedStyle(document.body).backgroundColor); return alpha(page) > 0.95 ? page : [255, 255, 255]; };
@@ -264,8 +265,9 @@ const audit = (allowStock = false) => {
   if (Object.keys(radii).length > 5) check.push(`${Object.keys(radii).length} distinct border radii: ${Object.keys(radii).join(', ')}`);
   if (Object.keys(hues).length > 3) check.push(`High-saturation colors span ${Object.keys(hues).length} hues (more than 3 looks noisy)`);
   if (texts > 20 && bold / texts > 0.4) check.push(`${Math.round((bold / texts) * 100)}% of text nodes are bold, weakening visual hierarchy`);
-  const nums = Object.keys(sizes).map(Number);
-  if (vw >= 1200 && texts > 20 && Math.max(...nums) < 20) check.push(`Largest text is only ${Math.max(...nums)}px; page lacks a visual focal point`);
+  const nums = Object.keys(sizes).map(Number), maxFs = Math.max(...nums), bodyFs = Number(most(sizes));
+  if (vw >= 1200 && texts > 20 && maxFs < 20) check.push(`Largest text is only ${maxFs}px; page lacks a visual focal point`);
+  else if (vw >= 1200 && texts > 20 && bodyFs >= 14 && maxFs / bodyFs < 1.4) check.push(`Weak type-scale contrast (largest ${maxFs}px vs ${bodyFs}px body, ${(maxFs / bodyFs).toFixed(2)}×); step headings up for a clear reading order`);
   return { fix, check, facts: { bg: bgHex, accent: accentHex, fontSizes: sizes, radii, fonts: [...families], height: document.documentElement.scrollHeight, viewport: `${vw}×${vh}` } };
 };
 
@@ -398,7 +400,7 @@ try {
     }
     if (!unknown.length) await run('document.fonts.ready.then(() => true)');
     const report = unknown.length ? { fix: [], check: [], facts: {} } : await run('(' + audit + ')(' + allowStock + ')');
-    const worn = cliche(report.facts.bg, report.facts.accent);
+    const worn = allowStock ? '' : cliche(report.facts.bg, report.facts.accent);
     if (worn) report.check.unshift(worn);
     const files = [], dim = new Set();
     const capture = async n => {

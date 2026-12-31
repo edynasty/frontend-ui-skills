@@ -1,6 +1,6 @@
 # Gesture and Drag Animations
 
-Drag, swipe, and gesture patterns where the user directly manipulates elements.
+First classify the gesture. **Precision input** (length, quantity, price): go straight to [detents](#detents-and-snapping). Do not apply dismissal thresholds, axis delays, rubber-banding or momentum to the reading. **Inertial browsing** can project a landing; **swipe to dismiss** alone uses the signed cancellation decision below.
 
 ## Contents
 - [Momentum-based dismissal](#momentum-based-dismissal)
@@ -19,26 +19,11 @@ Drag, swipe, and gesture patterns where the user directly manipulates elements.
 
 ## Momentum-based dismissal
 
-Don't require dragging past a distance threshold; compute velocity at release so a quick flick dismisses.
-
-```ts
-function onPointerUp(e: PointerEvent) {
-  const timeTaken = Date.now() - dragStartTime;
-  const velocity = Math.abs(swipeAmount) / timeTaken;
-
-  if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
-    dismiss();
-  } else {
-    snapBack();
-  }
-}
-```
-
-Default threshold: velocity > 0.11. Combine with a minimum distance (e.g. 20px) to prevent accidental dismissals.
+Use recent **signed** release velocity, not average speed since press. A flick back toward the origin cancels even after crossing the distance threshold. See [swipe-to-dismiss](#swipe-to-dismiss-pattern) for the decision. Never treat `pointercancel` or unexpected capture loss as a release: clear the active pointer, stop pending motion and restore the uncommitted preview without firing the action. On normal release clear the active pointer before releasing capture so the ensuing `lostpointercapture` cannot undo a commit.
 
 ## Velocity handoff
 
-When a gesture ends, the animation must continue at the finger's exact velocity so there is no visible seam between dragging and animating. This is the detail that most separates "fluid" from "fine". Pass the pointer's release velocity as the spring's initial velocity.
+For an inertial surface continuing after release, pass the pointer's release velocity to the spring to avoid a seam. This does not apply to selecting a precise value.
 
 Motion and Framer Motion take absolute px/s velocity directly via the `velocity` option, so hand them the raw release velocity:
 
@@ -58,7 +43,7 @@ To have velocity ready at release, track a short position and timestamp history 
 
 ## Momentum projection
 
-Don't snap to the nearest boundary from the release point. Use velocity to project where the gesture is heading, then snap to the target nearest that projected point. This is what makes a flick feel like it throws the element, exactly like scroll deceleration. Good bottom sheets and carousels (Vaul, Embla) work this way.
+For a bottom sheet or carousel that should coast, use velocity to project where the gesture is heading, then snap to the nearest valid target. Do not use momentum for a precision scale.
 
 ```ts
 // decelerationRate ~ 0.998 for a normal scroll feel; 0.99 for snappier
@@ -103,13 +88,13 @@ On drag start, capture all pointer events so the drag continues even if the poin
 
 ```ts
 function onPointerDown(e: PointerEvent) {
-  (e.target as HTMLElement).setPointerCapture(e.pointerId);
+  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   isDragging = true;
 }
 
 function onPointerUp(e: PointerEvent) {
-  (e.target as HTMLElement).releasePointerCapture(e.pointerId);
   isDragging = false;
+  (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
 }
 ```
 
@@ -189,7 +174,18 @@ function applyFriction(delta: number, isAtBoundary: boolean): number {
 }
 ```
 
-Hard stops feel broken; users expect physics. Apply friction for scroll containers, sliders, and drawers.
+Rubber-band only the visual overshoot of surfaces that allow it. A precision instrument's actual reading stays in range. For a decorative pointer follower, not the thumb or value, use elapsed-time damping: `x += (target - x) * -Math.expm1(-dt / tau)` where `dt` and the time constant `tau` use seconds (try `0.06` for `tau`). Unlike a fixed fraction per frame this has the same response at different refresh rates. Retarget from the displayed position, stop at rest and skip the trail under reduced motion.
+
+For a decorative showcase stage that breathes slowly at idle and tracks the pointer on hover, damp a blend weight `mix` (`0 ↔ 1`) instead of snapping between clocks on `pointerenter` / `pointerleave`:
+
+```js
+// Smoothly hand off between an ambient idle pose and damped pointer tracking.
+mix += ((hovering ? 1 : 0) - mix) * -Math.expm1(-dt / 0.14);
+px += (targetX - px) * -Math.expm1(-dt / 0.06);
+const x = idleX(seconds) * (1 - mix) + px * mix;
+```
+
+Pause the ambient loop off-screen via `IntersectionObserver`, and disable idle motion completely under `prefers-reduced-motion: reduce`. Never put ambient loops on functional controls or precision readings.
 
 ## Rotary drag
 
@@ -227,20 +223,22 @@ Two things fall out of this. A knob with a limited range (a volume dial, not an 
 
 ## Detents and snapping
 
-A ruler picker, tick slider, or segment scrubber has discrete stops. Do not snap during the drag: the value should follow the pointer continuously, and settle to the nearest detent only on release. Snapping live makes the control feel like it is fighting the finger.
+Use a native range input where possible. Derive the reading, thumb, keyboard steps and accessible value from one bounded model. Provide a non-drag pointer action such as tapping the track or step buttons. Label units and endpoints.
 
-```ts
-function onRelease(value: number, velocity: number) {
-  // Project where momentum would carry it, then snap that (see Momentum projection).
-  const projected = value + velocity * 0.15;
-  const target = Math.round(projected / STEP) * STEP;
-  animate(value, target, { type: "spring", stiffness: 500, damping: 40 });
+**Mechanical cue:** keep a fixed index over the moving scale. Draw longer major ticks at useful intervals and shorter minor ticks between them. For example, a 5 mm step on a measuring tool could use a long labeled tick every 25 mm. Fade only redundant marks, not labels or endpoints. Prefer this rhythm to sound, extra badges or bounce.
+
+- **Precision** (price, dose, cut length): track input directly. Anchor increments to the minimum: `min + round((raw - min) / step) * step`, clamped to valid stops. Keep the unit and index fixed. Direction reversal simply changes the preview; it **does not cancel**. On normal release accept that exact selection with no velocity projection. An explicit cancel or lost gesture restores the previous uncommitted selection. Do not roll digits behind live input. A released highlight may settle independently.
+- **Inertial browsing** (carousel, free-spinning picker): track continuously, then project a signed velocity in **value units per second** on release only. For integer step units with an inclusive, step-aligned maximum:
+
+```js
+function landing(value, velocity, min, max, step) {
+  const projected = value + velocity * 0.15; // 150 ms projection, tune in context
+  const tick = Math.round((projected - min) / step);
+  return Math.max(min, Math.min(max, min + tick * step));
 }
 ```
 
-Snapping the *projected* landing point rather than the release position is what makes a flick feel like it threw the control several notches, instead of dropping it at the nearest tick.
-
-The tick marks themselves carry the feedback during the drag. Scale or darken the tick under the indicator as it passes, on `transform` and `color` only. This is the visual stand-in for the haptic click a physical detent would give, and without it a continuous drag over a ruler reads as a smooth slider that happens to be drawn with lines. On a device that supports it, pair the passing tick with `navigator.vibrate(1)`.
+Commit the valid target per the interaction contract. Settle the visual only; a new grab takes over at the displayed position. Use scaled integers for fractional steps. Test a rapid reversal, both limits, cancellation, keyboard steps and the same selection without drag.
 
 ## Swipe-to-dismiss pattern
 

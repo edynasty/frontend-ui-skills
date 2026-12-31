@@ -1,4 +1,4 @@
-/* Shared base layer for all ten looks: type scale and line heights, control height, segmented tabs, inputs, tables, sidebar.
+/* Shared base layer for all twelve looks: type scale and line heights, control height, segmented tabs, inputs, tables, sidebar.
    Differences between looks live only in custom properties (see looks.json). This layer sits after component styles and before Tailwind utilities.
    Type scale references Ant Design line heights; control height references Primer and Ant Design; buttons, segmented tabs, and tabbar match measured iOS 26 values. */
 @layer look {

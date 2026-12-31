@@ -89,7 +89,7 @@ def cases(path):
     return items
 
 
-def inventory(root, check_mirrors=False):
+def inventory(root, check_mirrors=False, check_repo=False):
     result = {'skills': {}, 'errors': [], 'warnings': [], 'review': []}
     errors, warnings, review = result['errors'], result['warnings'], result['review']
     sources = {}
@@ -194,6 +194,29 @@ def inventory(root, check_mirrors=False):
                 errors.append(f'{key}: index entry missing, duplicated, or extraneous')
     elif check_mirrors:
         errors.append('missing skills/README.md index')
+    if check_mirrors or check_repo:
+        repo = root.parent
+        for doc in (repo / 'README.md', root / 'README.md', repo / 'THIRD_PARTY_NOTICES.md'):
+            if doc.is_file():
+                for item in set(LINK.findall(doc.read_text(encoding='utf8'))):
+                    if not re.match(r'(?:[\w+.-]+:|/|~|<)', item) and not (doc.parent / unquote(item)).exists():
+                        errors.append(f'{doc.relative_to(repo)}: broken link {item}')
+        notices = repo / 'THIRD_PARTY_NOTICES.md'
+        if notices.is_file():
+            for line in notices.read_text(encoding='utf8').splitlines():
+                row = re.match(r'^\|\s*`([a-z0-9-]+)`\s*\|[^|]+\|\s*([^|]+)\|', line)
+                if not row:
+                    continue
+                sname, ver_col = row[1], row[2]
+                if sname not in result['skills']:
+                    errors.append(f'THIRD_PARTY_NOTICES.md: unknown skill {sname}')
+                    continue
+                custom = re.search(r'customized\s+`([^`]+)`', ver_col)
+                expected = result['skills'][sname]['version'] or sources.get(sname, {}).get('localVersion')
+                if custom and custom[1] != expected:
+                    errors.append(f'THIRD_PARTY_NOTICES.md: {sname} customized version {custom[1]} != {expected}')
+                elif not custom and result['skills'][sname]['management'] == 'customized':
+                    errors.append(f'THIRD_PARTY_NOTICES.md: {sname} missing customized version ({expected})')
     if not texts:
         errors.append('no valid skills found')
     if re.search(r'new (?:project|page).*→ use `--design-system`', texts.get('ui-ux-pro-max', ''), re.I):
@@ -207,6 +230,7 @@ def inventory(root, check_mirrors=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=None, help='Standalone skills directory; skips host symlink checks')
+    parser.add_argument('--check-repo', action='store_true', help='Check repository README and THIRD_PARTY_NOTICES consistency')
     parser.add_argument('--json', action='store_true')
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument('--compare', nargs=2, metavar=('SKILL', 'UPSTREAM'))
@@ -225,7 +249,7 @@ def main():
     elif args.cases:
         result = cases(root / name)
     else:
-        result = inventory(root, check_mirrors=check_mirrors)
+        result = inventory(root, check_mirrors=check_mirrors, check_repo=args.check_repo)
     if args.json or name:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

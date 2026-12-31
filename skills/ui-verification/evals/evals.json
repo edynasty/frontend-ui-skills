@@ -157,6 +157,38 @@
         "Compares the last visible item's `maxY` to `NSScrollView.documentView` height after expand/collapse with long-text fixtures.",
         "Verifies upward-pagination scroll offset preservation after document height grows from inserted rows rather than when the loading indicator appears."
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "The unit and checkout button jump briefly as the quantity rolls from 999 to 1,000 and back. Before/after screenshots match and CLS is zero. Is the fix verified?",
+      "expected_output": "No. Measure the intended stationary anchors during the transition and reversal, alongside evidence that the trigger fired.",
+      "files": [],
+      "assertions": [
+        "Measures intermediate excursions of the unit and button, not just endpoints or the moving digits.",
+        "Checks the actual motion preference and exercises reduced motion separately.",
+        "Keeps an incomplete trace or unexercised trigger unknown."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "We sampled our four-second product demo at 3.2, 0.4 and 3.2 seconds. Every PNG shows the same blank stage. Can we claim deterministic 120fps export?",
+      "expected_output": "No. Confirm the stage and intended changes, then compare repeated nonsequential seeks including a moving frame; export and live performance remain separate claims.",
+      "files": [],
+      "assertions": [
+        "Treats blank or identical expected-different frames as inconclusive and investigates readiness and crop.",
+        "Compares decoded pixels and state at a repeated intermediate time; does not count matching file hashes as proof of a working demo.",
+        "Does not claim encoded output or sustained frame delivery."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "滚动照片时玻璃工具栏白字偶尔消失。首屏截图看得清，axe 也没报错。只验收，不改页面。",
+      "expected_output": "Inspect the same label and focus indicator over bright, dark and busy scrolling backgrounds and with material effects unavailable. Scope conclusions to captured conditions.",
+      "files": [],
+      "assertions": [
+        "Requires rendered intermediate evidence rather than a single computed color or static screenshot.",
+        "Separates unobserved backgrounds from passing results, and does not edit the page or issue a standalone ship verdict."
+      ]
     }
   ]
 }

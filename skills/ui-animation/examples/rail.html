@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail position · Motion study</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    --ink: #16202a; --paper: #f6f8fa; --accent: #0f5f73;
+    margin: 0; min-height: 100svh; display: grid; place-items: center;
+    background: var(--paper); color: var(--ink); font: 1rem/1.4 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  main { width: min(100%, 46rem); min-width: 0; padding: clamp(1rem, 5vw, 2.5rem); }
+  #stage { background: var(--paper); border-block: 2px solid; padding-block: 1rem 1.75rem; }
+  header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+  h1 { font-size: 1rem; margin: 0; }
+  .target, #clock, #tape { font: .875rem/1.4 ui-monospace, monospace; }
+  .reading {
+    display: flex; justify-content: center; align-items: baseline; gap: .12em;
+    margin: .45em 0 .35em; font: 600 clamp(2.875rem, 13vw, 6.5rem)/1.1 ui-monospace, monospace;
+  }
+  .digits { display: grid; text-align: end; }
+  .digits > span { grid-area: 1 / 1; }
+  .digits > [aria-hidden] { visibility: hidden; }
+  #unit { font-size: .33em; font-weight: 400; }
+  .scale {
+    position: relative; overflow: hidden; height: 6.5rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+  }
+  #tape { position: absolute; left: 50%; top: 1rem; width: 5ch; height: 5rem; }
+  .tick { position: absolute; height: 1rem; width: 1px; background: #7b8894; }
+  .mid { height: 1.85rem; width: 1.5px; margin-left: -.75px; background: #3b4956; }
+  .major { height: 2.6rem; width: 2px; margin-left: -1px; background: currentColor; }
+  .major span { position: absolute; top: 3rem; left: 50%; transform: translateX(-50%); }
+  #index {
+    position: absolute; left: 50%; transform: translateX(-50%); height: 3.8rem;
+    border-left: 4px solid var(--accent);
+  }
+  #index::before {
+    content: ''; position: absolute; left: -10px; border-inline: 8px solid transparent;
+    border-top: .75rem solid var(--accent);
+  }
+  .transport { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1rem; align-items: center; margin-top: 1.25rem; }
+  button, input { cursor: pointer; min-height: 44px; margin: 0; }
+  button { border: 1px solid; color: var(--paper); background: var(--ink); font: inherit; font-weight: 600; }
+  button:active { background: var(--accent); }
+  input { accent-color: var(--accent); width: 100%; min-width: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 26rem) {
+    .transport { grid-template-columns: 1fr auto; gap: .5rem; }
+    input { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+<main>
+  <section id="stage" aria-labelledby="title">
+    <header><h1 id="title">Rail position</h1><span class="target">Target 1,008 mm</span></header>
+    <div class="reading">
+      <span class="digits"><span aria-hidden="true">1,008</span><span id="value">992</span></span>
+      <span id="unit">mm</span>
+    </div>
+    <div class="scale" aria-hidden="true"><div id="tape"></div><div id="index"></div></div>
+  </section>
+  <div class="transport">
+    <button type="button" id="play">Play</button>
+    <input id="seek" type="range" min="0" max="4" step="0.01" value="0" aria-label="Demo time">
+    <span id="clock" aria-hidden="true"></span>
+  </div>
+</main>
+<script>
+  const tape = document.querySelector('#tape');
+  const value = document.querySelector('#value');
+  const seek = document.querySelector('#seek');
+  const play = document.querySelector('#play');
+  const clock = document.querySelector('#clock');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+  const duration = Number(seek.max);
+  const pitch = 16; // CSS px per mm on the illustrated scale
+  const labels = [];
+  for (let mm = 960; mm <= 1040; mm++) {
+    const tick = document.createElement('span');
+    tick.className = 'tick';
+    tick.style.left = `${(mm - 1000) * pitch}px`;
+    if (mm % 10 === 0) {
+      tick.classList.add('major');
+      const label = tick.appendChild(document.createElement('span'));
+      label.textContent = format.format(mm);
+      labels.push({ mm, label });
+    } else if (mm % 5 === 0) {
+      tick.classList.add('mid');
+    }
+    tape.append(tick);
+  }
+
+  // Keep edge ticks, but never show a partial number. The widest label is 5 monospace cells.
+  let labelLimit = 0;
+  let currentTime = 0; // The range rounds to hundredths; don't read it back for frame export.
+  function fitScale() {
+    const width = tape.parentElement.getBoundingClientRect().width;
+    labelLimit = (width - tape.getBoundingClientRect().width) / (2 * pitch);
+    paint(currentTime);
+  }
+
+  // Closed-form critically damped spring: fast physical impulse at 1.35 s, smooth settle by 3.0 s.
+  const rawSpring = (dt, w = (2 * Math.PI) / 1.3) => (dt <= 0 ? 0 : 1 - (1 + w * dt) * Math.exp(-w * dt));
+  const springSpan = 1.65;
+  const springEnd = rawSpring(springSpan);
+
+  // The stage is a function of seconds alone. Never integrate from the previous frame.
+  function paint(seconds) {
+    currentTime = seconds;
+    const elapsed = seconds - 1.35;
+    const p = elapsed <= 0 ? 0 : elapsed >= springSpan ? 1 : rawSpring(elapsed) / springEnd;
+    const mm = 992 + 16 * p;
+    const label = format.format(mm);
+    tape.style.transform = `translateX(${(1000 - mm) * pitch}px)`;
+    for (const mark of labels) {
+      const outside = Math.abs(mm - mark.mm) > labelLimit;
+      if (mark.label.hidden !== outside) mark.label.hidden = outside;
+    }
+    if (value.textContent !== label) value.textContent = label;
+    seek.valueAsNumber = seconds;
+    seek.setAttribute('aria-valuetext', `${seconds.toFixed(2)} seconds, ${label} millimeters`);
+    clock.textContent = `${seconds.toFixed(2)} / ${duration.toFixed(2)} s`;
+  }
+
+  let frame = null;
+  window.renderAt = seconds => {
+    if (!Number.isFinite(seconds)) throw new TypeError('Expected seconds');
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    const t = Math.max(0, Math.min(duration, seconds));
+    paint(t);
+    play.textContent = reduce.matches ? (t === duration ? 'Reset' : 'End') : (t === duration ? 'Replay' : 'Play');
+  };
+
+  play.addEventListener('click', () => {
+    const t = currentTime;
+    if (frame !== null) return renderAt(t);
+    if (reduce.matches) return renderAt(t === duration ? 0 : duration);
+    const offset = t === duration ? 0 : t;
+    const start = performance.now();
+    play.textContent = 'Pause';
+    function advance(now) {
+      const seconds = offset + Math.max(0, now - start) / 1000;
+      if (seconds >= duration) return renderAt(duration);
+      paint(seconds);
+      frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  seek.addEventListener('input', () => renderAt(seek.valueAsNumber));
+  reduce.addEventListener('change', () => renderAt(currentTime));
+  fitScale();
+  new ResizeObserver(fitScale).observe(tape.parentElement);
+  renderAt(0);
+</script>
+</html>

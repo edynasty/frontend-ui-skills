@@ -29,16 +29,7 @@ Darken the background on `:active` for instant press feedback. Press is 0ms; rel
 
 Scaling a button also scales its label and moves its edges away from its neighbours, so a row of buttons looks loose. Reserve scale for one expressive control on a showcase page, in the `0.96-0.98` range.
 
-Mask imperfect crossfade between button states with blur:
-
-```css
-.button-content.transitioning {
-  filter: blur(2px);
-  opacity: 0.7;
-}
-```
-
-Blur under 20px; heavy blur is expensive, especially in Safari.
+For a changing label, reserve both text widths and expose only the current state. See [text state swap](transition-recipes.md#text-state-swap). Do not blur a price, error or other text that must remain readable during the change.
 
 ## Toasts
 
@@ -124,7 +115,7 @@ When removing items, use `AnimatePresence mode="popLayout"` so the exiting eleme
 
 ## Hover effects
 
-Gate hover animations behind a media query to avoid false positives on touch. Tailwind `hover:` is not gated unless the project set `hoverOnlyWhenSupported` or a custom variant.
+Gate hover animations for hover-capable devices. Inspect generated CSS first: Tailwind v4 already gates `hover:` with `(hover: hover)`. Keep keyboard feedback independent of that query.
 
 ```css
 @media (hover: hover) and (pointer: fine) {

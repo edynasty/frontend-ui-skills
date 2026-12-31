@@ -72,7 +72,9 @@ Rows add recipe-specific signal beyond the ten standards; for the standard viola
 | Missing reflow (`void el.offsetWidth`) between class changes | Force reflow before re-adding classes to restart transitions |
 | Animating container instead of inner pieces | Apply transitions to child elements, not the wrapper |
 | Same bouncy spring on open and close | Bounce the open only; damp the close and roughly halve its duration |
-| Value snapped to its detent during the drag | Follow the pointer continuously; snap the projected landing point on release |
+| Precision control overshoots, lags or commits on cancellation | Track input directly, clamp to valid steps, and reserve projection for inertial browsing |
+| Label or counter shifts neighbors, exposes two names or finishes on stale data | Reserve formatted extremes, keep one semantic value and interrupt before settlement |
+| Authored demo changes after a backward seek | Compare a moving midpoint twice; derive every layer from the same absolute time |
 | CSS carousel scrolls the page | `touch-action: pan-x` and `overscroll-behavior-x: contain`; leave JS libraries on `pan-y` |
 | Hardcoded `stroke-dasharray` on SVG success path | Use `path.getTotalLength()` to measure the path |
 | `.is-error` and `.is-shaking` merged into one class | Keep them separate: `.is-shaking` controls animation only, `.is-error` controls visual state |

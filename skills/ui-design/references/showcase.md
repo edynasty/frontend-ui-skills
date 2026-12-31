@@ -2,7 +2,7 @@
 
 ## Pick a Specimen
 
-Images and source code for all specimens live under `specimens/`. Open the preview images first and pick by tone—the subject matter does not have to match.
+Use [direction by task](direction.md) first. Open candidate previews under `specimens/` and pick by the relationship you need, not just tone. A search-first publication needs an index even if its cover art could fill the viewport.
 
 | Tone or subject | Starter / specimen |
 |---|---|
@@ -39,19 +39,19 @@ Mobile apps start from `--from=phone`; use these images for tone: tasks and note
 
 ## Adapting a Specimen
 
-Always replace three things while keeping the skeleton, typographic scale, and tone:
+Keep only the parts that serve this brief. Change the skeleton if the content demands it:
 
 1. **Copy**: replace with real headlines and content. Write a claim or fact unique to this subject—if swapping the brand name still makes the headline work, rewrite it.
-2. **Color**: sample from one concrete object in the subject (a streetlamp, enamel plate, kraft shipping box). You know you found it when you can name the object it came from. Use 2–3 chromatic colors plus a neutral ramp. When unsure of exact values, query traditional colors with `color.mjs` (see [color.md](color.md)).
-3. **Hero visual**: swap in imagery belonging to the subject.
+2. **Color**: use the brand or sample from a concrete object in the subject (a streetlamp, enamel plate, kraft shipping box). Assign roles to those colors. For optional external lookups, check [color licensing](color.md) first.
+3. **Hero visual**: use subject-specific imagery. Mark the face, gaze, focal object or data that must stay visible. Place copy in quiet space and recheck the actual mobile crop; move it outside the image if necessary.
 
-Lock one type scale up front: one or two display sizes, one subheading, one body size, and one caption size. Draw every subsequent section from that set instead of improvising.
+Lock one type scale up front: one or two display sizes, one subheading, one body size, and one caption size. Draw every subsequent section from that set instead of improvising. Keep a decisive jump between display headings and body text (`2.5–4×` on showcase heroes, never a flat `22px` over `16px`), left-align multi-line copy and card groups for a steady reading axis, use `text-wrap: balance` on headings and `text-wrap: pretty` on body paragraphs to prevent single-word/character widows, and keep figures bound to their units (`1,008\u00A0mm`).
 
-Avoid these cliché palettes: beige background with terracotta or deep green, near-black background with neon glow, and white background with indigo-purple.
+A familiar palette is not a defect. If the concept disappears when you hide the logo, strengthen the subject, claim or composition before changing brand colors.
 
 ## Sections Below the Fold
 
-Specimens only cover the first screen. Before coding, draft a table listing what each section communicates, which layout form it uses, and what the hero visual is. Never repeat the same form in adjacent sections; if you cannot name the visual anchor, the section is not ready yet. Aim for 5 to 7 sections total.
+Specimens cover the first screen. For each following section identify the visitor's next question, the evidence that answers it and the best form below. Merge repeated claims. Repeat a layout for comparable items; change the rhythm when the reader's task changes. Stop when the visitor has enough to act, not at a section quota.
 
 | Form | Good for |
 |---|---|
@@ -94,4 +94,4 @@ Common CJK/multilingual options include `Noto Sans SC` 900 (heavy), `Noto Serif 
 
 ## Mobile
 
-Scale headlines so 5–8 CJK characters (or 2–4 short English words) fit on one line. Recompose the visual rather than scaling down proportionally. Keep the primary action visible above the fold at 44px height or taller.
+Recompose instead of shrinking the desktop layout. Break titles at meaningful phrases and test actual localized text at narrow widths and enlarged type. On action-led pages make the next step easy to find and touch. On reading surfaces let the title and opening lines lead; do not force a floating CTA over the text.

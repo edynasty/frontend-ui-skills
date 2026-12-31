@@ -132,8 +132,9 @@
       "sidebar-border": "#dfe2e0"
     },
     "dark": {
-      "primary": "#a3cfbb",
-      "primary-foreground": "#14211b"
+      "primary": "#1f7a5c",
+      "primary-foreground": "#ffffff",
+      "chart-1": "#6ee7b7"
     }
   },
   "mist-blue": {
@@ -156,8 +157,92 @@
       "muted-foreground": "#566570"
     },
     "dark": {
-      "primary": "#4ccce6",
-      "primary-foreground": "#0d2b33"
+      "primary": "#0f7a96",
+      "primary-foreground": "#ffffff",
+      "chart-1": "#5fd4ed"
+    }
+  },
+  "deep-ink": {
+    "note": "Deep steel-ink sidebar (#142334), crisp light workspace, and rich ultramarine primary — anchors visual weight without turning the whole page dark.",
+    "line": true,
+    "style": "vega",
+    "gray": "slate",
+    "control-r": "0.5rem",
+    "shell": "inset",
+    "light": {
+      "background": "#ffffff",
+      "foreground": "#131b26",
+      "card": "#ffffff",
+      "primary": "#1858c2",
+      "primary-foreground": "#ffffff",
+      "muted": "#eef2f7",
+      "accent": "#e8eef7",
+      "muted-foreground": "#526072",
+      "border": "#d6dfea",
+      "input": "#bcc8d8",
+      "sidebar": "#142334",
+      "sidebar-foreground": "#f1f5f9",
+      "sidebar-accent": "#1f344d",
+      "sidebar-accent-foreground": "#ffffff",
+      "sidebar-border": "#223852",
+      "sidebar-muted": "#9cb0c8",
+      "chart-1": "#1858c2"
+    },
+    "dark": {
+      "background": "#0f1722",
+      "foreground": "#eef2f7",
+      "card": "#152030",
+      "popover": "#182538",
+      "primary": "#2468d8",
+      "primary-foreground": "#ffffff",
+      "muted": "#1a273a",
+      "accent": "#213149",
+      "muted-foreground": "#9db0c7",
+      "border": "#25364e",
+      "input": "#314663",
+      "sidebar": "#0a1018",
+      "sidebar-foreground": "#f1f5f9",
+      "sidebar-accent": "#182638",
+      "sidebar-accent-foreground": "#ffffff",
+      "sidebar-border": "#1e2e44",
+      "sidebar-muted": "#94a8c0",
+      "chart-1": "#63a4ff"
+    }
+  },
+  "obsidian": {
+    "note": "Deep obsidian dark stage (#0b0f17), elevated slate panels, and electric cobalt accent at full comfortable scale for AI studios, creative tools, media, and precision apps.",
+    "line": true,
+    "style": "nova",
+    "gray": "slate",
+    "radius": "0.625rem",
+    "control-r": "0.5rem",
+    "digits": "Geist Mono",
+    "shell": "inset",
+    "mode": "dark",
+    "light": {
+      "primary": "#1858c2",
+      "primary-foreground": "#ffffff"
+    },
+    "dark": {
+      "background": "#0b0f17",
+      "foreground": "#eef2f8",
+      "card": "#121926",
+      "popover": "#161f2e",
+      "primary": "#1d63dc",
+      "primary-foreground": "#ffffff",
+      "secondary": "#1a2333",
+      "muted": "#151d2b",
+      "accent": "#1c2638",
+      "muted-foreground": "#9aa8bc",
+      "border": "#232f42",
+      "input": "#2e3d56",
+      "sidebar": "#070a10",
+      "sidebar-foreground": "#e8eef7",
+      "sidebar-accent": "#162032",
+      "sidebar-accent-foreground": "#ffffff",
+      "sidebar-border": "#1c2638",
+      "sidebar-muted": "#8e9db3",
+      "chart-1": "#5ea2ff"
     }
   },
   "frosted-glass": {

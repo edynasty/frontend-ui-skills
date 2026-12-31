@@ -6,7 +6,7 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 
 | Skill | Origin | Summary |
 |---|---|---|
-| [`ui-design`](ui-design/SKILL.md) | Authored · 6.1 | UI entry point: preserve, polish, redesign, create, explore, and audit. Routes native Mac and web work by renderer. Standalone web prototypes offer 5 starters, 10 looks, and 40 visual specimens with offline fonts, screenshot audits, and scroll coverage checks. |
+| [`ui-design`](ui-design/SKILL.md) | Authored · 6.2 | Preserve, polish, redesign, create, explore, and audit. Derive [direction from content and references](ui-design/references/direction.md) and route by renderer. Standalone web prototypes offer 5 starters, 12 looks, 40 visual specimens, offline fonts and screenshot audits. |
 | [`interaction-design`](interaction-design/SKILL.md) | Authored | Complex forms, async races, live-polling IME safety, mutation error preservation, double-submit guards, batch operations, and focus management. |
 | [`design-system`](design-system/SKILL.md) | Authored | Extract semantic tokens, theme mappings, and component variants from existing products and migrate consumers safely. |
 | [`data-visualization`](data-visualization/SKILL.md) | Authored | Chart selection, metric definitions, valid comparisons, and accessible fallbacks. |
@@ -28,13 +28,13 @@ This directory contains the 14 cross-project, framework-neutral frontend UI and 
 | [`impeccable`](impeccable/SKILL.md) | Open source · `pbakaus/impeccable` (`v4.13.20`) | On-demand design review workflows (`critique`, `audit`, `polish`, and `detect`). Start new builds and redesigns with `ui-design`. |
 | [`frontend-design`](frontend-design/SKILL.md) | Open source · `anthropics/skills` | Short visual-direction guidance for standalone showcase surfaces when explicitly requested. |
 | [`ui-ux-pro-max`](ui-ux-pro-max/SKILL.md) | Open source · `nextlevelbuilder/ui-ux-pro-max-skill` | Offline searchable UI/UX lookup catalog for targeted queries (chart types, font pairings, stack guidelines) rather than whole-page design overrides. |
-| [`ui-animation`](ui-animation/SKILL.md) | Open source · `mblode/agent-skills` | UI motion design, implementation, critique, and recorded curve fitting (springs, gestures, scroll effects, transitions, and sparse UI sound). |
+| [`ui-animation`](ui-animation/SKILL.md) | Open source · `mblode/agent-skills` | Live gestures, stable counters, springs, transitions, sparse UI sound, recorded curve fitting and [seekable product demos](ui-animation/examples/rail.html). |
 
 ## Browser and Native macOS Verification (1)
 
 | Skill | Origin | Summary |
 |---|---|---|
-| [`ui-verification`](ui-verification/SKILL.md) | Open source · `mblode/agent-skills` | Browser probes for accessibility, focus, layout, themes, failure injection and exploratory testing; [native Mac probe](ui-verification/probes/macos-layout.md) for window geometry, hover and material review. |
+| [`ui-verification`](ui-verification/SKILL.md) | Open source · `mblode/agent-skills` | Browser probes for accessibility, focus, layout, [motion replay](ui-verification/probes/motion-replay.md), themes, failure injection and exploratory testing; [native Mac probe](ui-verification/probes/macos-layout.md) for window geometry, hover and material review. |
 
 ## Maintenance & Precedence
 

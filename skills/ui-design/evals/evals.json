@@ -101,6 +101,49 @@
         "Does not send every Mac task to SwiftUI or scaffold a replacement page.",
         "Does not claim a standalone browser pass verified the embedded WebView."
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "帮这个退款后台去 AI 味。品牌就是紫色，不能换组件库或流程。每条都有闪光徽章，退款原因挤在金额下方，拒绝后还能重试。",
+      "expected_output": "Polish within the existing workflow. Make the amount, reason and decision easy to connect; reduce competing emphasis without losing status or recovery.",
+      "files": [],
+      "assertions": [
+        "Keeps brand purple, library and retry behavior instead of using a palette blacklist or regenerating the screen.",
+        "Distinguishes a decorative badge from a real exception and proposes a specific change to grouping or reading order.",
+        "Checks the same refund and rejection state on a narrow screen with a wrapping reason."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "只给设计方案：同一批城市口述史，摄影展入口要吸引人，研究者要从三千字中文访谈里找原话。参考一本对开杂志和现有的手机阅读器。",
+      "expected_output": "Differentiate image-led discovery from passage retrieval. Extract useful relationships from each reference and adapt to narrow screens without implementing anything.",
+      "files": [],
+      "assertions": [
+        "Protects the photo subject when cropping, and provides section navigation or search for the transcript.",
+        "Discusses actual Chinese line length, leading and mobile text reflow rather than shrinking a two-page spread.",
+        "Does not claim to have inspected unprovided frames or impose an unrelated landing-page section count."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "参考画廊的留白和电子仪表的读数做一个配色工具。用户主要逐行对比 HEX 并复制，已有表格和复制按钮。怎样把两种参考合起来？",
+      "expected_output": "Translate each reference into one compatible relationship. Choose aligned comparisons and a clear connection between swatch, value and copy action rather than a second design system.",
+      "files": [],
+      "assertions": [
+        "Explains what to borrow, what to reject and why, without adding a gallery view merely because it was referenced.",
+        "Keeps each label with its swatch under wrapping and handles keyboard copy and clipboard refusal without false success."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "帮这个 AI Agent 工作台去 AI 味：现在满屏紫蓝发光边框、每次工具调用都摊开大段 JSON、流式输出一直把滚动条拉到底，读到一半根本没法看，还有危险命令审批卡。",
+      "expected_output": "Polish hierarchy and streaming ergonomics without breaking tool execution or approval semantics. Collapse routine tool traces, respect user scroll position, update live counters directly, and make approval scope explicit.",
+      "files": [],
+      "assertions": [
+        "Collapses routine thinking/tool logs into expandable single-line disclosures so answers and pending approvals lead.",
+        "Disengages auto-scroll as soon as the user scrolls up and updates live token/time counters directly in tabular-nums without per-tick roll animations.",
+        "Preserves explicit Approve/Reject actions with clear target, scope, and consequence instead of decorative glow."
+      ]
     }
   ]
 }

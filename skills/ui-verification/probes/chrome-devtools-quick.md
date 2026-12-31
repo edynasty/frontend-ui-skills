@@ -17,9 +17,11 @@ Single-shot `evaluate_script` probe for the `chrome-devtools` MCP server. Run it
   const doc = document.documentElement;
   const overflowX = Math.max(0, doc.scrollWidth - vw);
 
+  const vis = { checkOpacity: true, opacityProperty: true, checkVisibilityCSS: true, visibilityProperty: true };
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) return false;
+    if (el.checkVisibility) return el.checkVisibility(vis);
     const cs = getComputedStyle(el);
     return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0;
   };
@@ -52,6 +54,14 @@ Single-shot `evaluate_script` probe for the `chrome-devtools` MCP server. Run it
     const w = Math.max(r.width, hit.width);
     const h = Math.max(r.height, hit.height);
     if (w < minTarget - 0.5 || h < minTarget - 0.5) {
+      // Account for ::before / ::after pseudo-elements or padded wrappers expanding the effective hit area.
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = minTarget / 2 - 0.5;
+      const inView = cx >= 0 && cy >= 0 && cx < vw && cy < vh;
+      const expanded = inView && [-d, 0, d].every((dx) => [-d, 0, d].every((dy) => {
+        const top = document.elementFromPoint(cx + dx, cy + dy);
+        return top && (top === el || el.contains(top) || top.contains(el));
+      }));
+      if (expanded) continue;
       undersizedTargets.push({
         el: label(el),
         text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 24),

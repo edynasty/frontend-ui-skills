@@ -5,7 +5,7 @@
 | `vendor/styles/`, `vendor/basecoat*.js` | [hunvreus/basecoat](https://github.com/hunvreus/basecoat) 1.5.2 | MIT |
 | Admin starter layout | `dashboard-01` from [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT |
 | `vendor/colors.json` neutrals and accents | [Radix Colors](https://www.radix-ui.com/colors) 3.0.0 | MIT |
-| Traditional Chinese colors queried by `scripts/color.mjs` | [zhongguose.com](https://zhongguose.com) (not bundled; queried on demand) | Free for personal non-commercial use with attribution; commercial use requires a license |
+| Traditional Chinese colors queried by `scripts/color.mjs` | [zhongguose.com](https://zhongguose.com) (not bundled in `vendor/`; fetched on demand and cached in `~/.cache/frontend-ui-skills/zhongguose-colors.json` with attribution metadata) | Free for personal non-commercial use with attribution; commercial use requires a license |
 | `vendor/base.css` font size and line-height scale | `genFontMapToken` from [Ant Design](https://ant.design) 6.7.5 | MIT |
 | `vendor/base.css` buttons, button groups, and bottom bar | Measured from iOS 26 system app screenshots | Dimensions only |
 | `vendor/tailwind.js` | [@tailwindcss/browser](https://tailwindcss.com) 4.3.5 | MIT |
@@ -22,3 +22,12 @@
 Full license texts live in `vendor/licenses/`. `vendor/kit.js`, `vendor/looks.json`, `vendor/base.css`, `vendor/glass.css`, and `scripts/` are original to this skill.
 
 `ui/tailwind.js` compiles styles in the browser and fits prototypes and internal pages. Production apps should compile Tailwind through its official build pipeline.
+
+## Design reading
+
+The direction and motion guidance draws on these articles, not on third-party component code or assets. No sign-in, library or hosted service is needed to use it.
+
+- [profpicsou](https://x.com/profpicsou/status/2137540509874770132) — choosing a direction, decomposing references and checking the result in a browser.
+- [tutuMochi](https://x.com/tutumochi/status/2137183809544319305) — attention, subtraction, reading comfort and task-specific composition.
+- [heyyashd](https://x.com/heyyashd/status/2130575302044827696) — geometry, state swaps and out-of-order demo seeks.
+- [VaneAILab](https://x.com/vaneailab/status/2129450720747466978) — physical references, tick hierarchy, damping and moving backdrops.

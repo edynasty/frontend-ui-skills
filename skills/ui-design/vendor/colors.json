@@ -124,98 +124,98 @@
  "accent": {
   "blue": {
    "light": "#0d74ce",
-   "dark": "#70b8ff",
-   "dark-on": "#113264",
+   "dark": "#0d74ce",
+   "dark-on": "#ffffff",
    "line": "#70b8ff"
   },
   "indigo": {
    "light": "#3e63dd",
    "dark": "#3e63dd",
    "dark-on": "#ffffff",
-   "line": "#3e63dd"
+   "line": "#8da4ef"
   },
   "violet": {
    "light": "#6e56cf",
    "dark": "#6e56cf",
    "dark-on": "#ffffff",
-   "line": "#6e56cf"
+   "line": "#baa7ff"
   },
   "plum": {
    "light": "#ab4aba",
    "dark": "#ab4aba",
    "dark-on": "#ffffff",
-   "line": "#ab4aba"
+   "line": "#e796f3"
   },
   "pink": {
    "light": "#cf3897",
-   "dark": "#ff8dcc",
-   "dark-on": "#651249",
+   "dark": "#cf3897",
+   "dark-on": "#ffffff",
    "line": "#ff8dcc"
   },
   "ruby": {
    "light": "#ca244d",
-   "dark": "#ff949d",
-   "dark-on": "#64172b",
+   "dark": "#d42652",
+   "dark-on": "#ffffff",
    "line": "#ff949d"
   },
   "red": {
    "light": "#ce2c31",
-   "dark": "#ff9592",
-   "dark-on": "#641723",
+   "dark": "#d62f35",
+   "dark-on": "#ffffff",
    "line": "#ff9592"
   },
   "tomato": {
    "light": "#d13415",
-   "dark": "#ff977d",
-   "dark-on": "#5c271f",
+   "dark": "#d13415",
+   "dark-on": "#ffffff",
    "line": "#ff977d"
   },
   "orange": {
    "light": "#cc4e00",
-   "dark": "#ffa057",
-   "dark-on": "#582d1d",
+   "dark": "#cc4e00",
+   "dark-on": "#ffffff",
    "line": "#ffa057"
   },
   "amber": {
    "light": "#ab6400",
-   "dark": "#ffca16",
-   "dark-on": "#4f3422",
+   "dark": "#f5a500",
+   "dark-on": "#1f1600",
    "line": "#ffca16"
   },
   "grass": {
    "light": "#2a7e3b",
-   "dark": "#71d083",
-   "dark-on": "#203c25",
+   "dark": "#2a7e3b",
+   "dark-on": "#ffffff",
    "line": "#71d083"
   },
   "green": {
    "light": "#218358",
-   "dark": "#3dd68c",
-   "dark-on": "#193b2d",
+   "dark": "#218358",
+   "dark-on": "#ffffff",
    "line": "#3dd68c"
   },
   "jade": {
    "light": "#208368",
-   "dark": "#1fd8a4",
-   "dark-on": "#1d3b31",
+   "dark": "#208368",
+   "dark-on": "#ffffff",
    "line": "#1fd8a4"
   },
   "teal": {
    "light": "#008573",
-   "dark": "#0bd8b6",
-   "dark-on": "#0d3d38",
+   "dark": "#008573",
+   "dark-on": "#ffffff",
    "line": "#0bd8b6"
   },
   "cyan": {
    "light": "#107d98",
-   "dark": "#4ccce6",
-   "dark-on": "#0d3c48",
+   "dark": "#107d98",
+   "dark-on": "#ffffff",
    "line": "#4ccce6"
   },
   "bronze": {
    "light": "#7d5e54",
-   "dark": "#d4b3a5",
-   "dark-on": "#43302b",
+   "dark": "#8c685d",
+   "dark-on": "#ffffff",
    "line": "#d4b3a5"
   }
  }

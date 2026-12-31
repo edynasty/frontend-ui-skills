@@ -45,8 +45,9 @@ node <skill-dir>/scripts/start.mjs index.html --from=phone --look=liquid-glass -
 4. **Use solid inks for text.** Stick to `--glass-ink` and `--glass-ink-2`; never use translucent gray text.
 5. **Use `data-liquid="clear"` for small photo overlays** with white text and icons, ensuring the underlying photo region is dark enough.
 6. **Buttons.** Place solid primary buttons on top of glass. Use `data-liquid="tint"` sparingly—at most one tinted glass button per viewport.
-7. **Concentric radii.** Inner radius equals outer radius minus padding. Make floating bars pills and panels 20–28px.
+7. **Concentric radii.** For parallel circular corners use `max(0, outer radius − edge-to-edge inset)`, including any border in the inset. Inspect the rendered corners; pills and uneven insets need optical adjustment.
 8. **Springy motion only on direct touch or interaction.** Switching slides the thumb with a slight overshoot (~400ms); dragging scales the thumb subtly. Glass surfaces themselves never float, shimmer, or loop.
+9. **Custom Canvas / WebGL optics stay off the text layer.** When building refractive shaders, liquid docks, or canvas gauges, size the `<canvas>` backing buffer to `Math.round(cssPx * Math.min(devicePixelRatio || 1, 2))` via `ResizeObserver` (`ctx.setTransform(dpr, 0, 0, dpr, 0, 0)`) so lines and rims never blur at 1× on Retina displays. Keep optical displacement and bloom on the background/material canvas; render readable labels, icons, focus rings, and hit targets in an undistorted foreground layer with a subtle dark halo or local scrim fallback over bright highlights.
 
 ## Adding Your Own Surface
 
@@ -68,4 +69,4 @@ Edge refraction renders only in Chromium browsers such as Chrome and Edge. Safar
 
 Users with reduced transparency or high-contrast mode enabled see solid surfaces. `glass.css` already handles this, and custom glass added with the markup above inherits the fallback.
 
-`look.mjs` samples real rendered pixels for text on glass and photos and reports illegible regions under `fix`.
+`look.mjs` samples rendered pixels, not every possible backdrop. For scrolling content, moving light or video, inspect bright, dark and busy moments under the **same text and focus indicator**. Use a stable local scrim, opaque backing or move the label if it loses contrast; blur, refraction and shadow alone guarantee nothing. Retest with effects unavailable and reduced transparency enabled. A still frame cannot clear an intermittent failure.

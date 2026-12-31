@@ -73,7 +73,7 @@ Confirm each resolved URL returns 200 and renders the changed component before p
 A probe that flips between runs is worse than no probe: it spends the credibility that measurement was supposed to buy.
 
 - **Fix the viewport and the device scale.** Never let the probe inherit whatever the window happened to be.
-- **Disable animation for captures** with reduced motion, and run motion-sensitive checks in a separate pass with it on. Reduced motion is also a code path, and it can be broken.
+- **Fix the motion preference.** For static comparisons use the same settled state in both captures; reduced motion does not necessarily stop all animation. For a motion issue run `no-preference` first and repeat the task with `reduce` separately. Do not disable animations in the motion pass.
 - **Freeze the data.** The same seeded fixture on every run, so a list length change does not read as a layout regression.
 - **Fresh context per probe.** Storage, service workers, and caches carried between probes are how one probe's injection leaks into the next one's result.
 - **Repeat uncertain results** when timing or inconsistent evidence warrants it. A deterministic captured failure needs no ritual second run. Record inconsistent results and their conditions as inconclusive.

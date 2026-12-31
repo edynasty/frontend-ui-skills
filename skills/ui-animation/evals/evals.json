@@ -44,6 +44,50 @@
         "Does not key the word elements by their text, since \"plan\" and \"the\" repeat",
         "Reduced motion renders the full line without per-word travel"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "给裁切长度的刻度尺加一点机械手感。范围 3–43 mm，步进 2 mm。用户会甩动、反向、取消，也有人只能点按或用键盘。",
+      "expected_output": "Make the selected length precise and authoritative. Keep the drag direct, with physical character in tick hierarchy or secondary feedback rather than momentum on the value.",
+      "files": [],
+      "assertions": [
+        "Uses the minimum as the step origin, respects both limits and avoids velocity projection or lag in the selected value.",
+        "Distinguishes major and minor ticks and identifies a fixed index or stable unit.",
+        "Cancel does not commit. Provides keyboard and non-drag pointer paths plus reduced-motion behavior."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "On our existing quantity picker, 999 items becomes 1,000 items and pushes Buy sideways. The label can reverse while fading. How should it behave if I tap twice quickly, then decrement?",
+      "expected_output": "Keep the control, unit and adjacent action stable. Give the latest real value priority over decorative digit motion and stale callbacks.",
+      "files": [],
+      "assertions": [
+        "Reserves the widest localized formatted value including the separator, not tabular digits alone.",
+        "Aligns digit changes by place in both directions or directly shows the latest value for rapid input.",
+        "Keeps focus and one current accessible label; no timer-mediated state commit or duplicate interactive layer."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Design a four-second HTML product demo for frame export at 60 and 120 fps. It must scrub backward and still make sense muted. This is not a screen recording to analyze.",
+      "expected_output": "Use an authored timeline with a clear focal action, visible result and final hold. Render from absolute seconds, independent of playback history.",
+      "files": [],
+      "assertions": [
+        "Derives frames from i / fps with 240 and 480 samples, no duplicated end frame or incremental timer physics.",
+        "Compares repeated nonsequential seeks including a moving beat and checks that distinct beats are distinct.",
+        "Separates preview controls from the exported stage and avoids claiming real-time FPS or a finished video from seek results."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "做一个零依赖液态折射悬浮工具栏：没人动时轻微呼吸循环，鼠标移入阻尼跟随，移出平滑回到循环，Retina 屏上图标和文字不能发糊变形。",
+      "expected_output": "Separate the HiDPI optical layer from crisp foreground UI, blend idle and pointer tracking via frame-rate-independent damping, and gate idle loops on visibility and reduced motion.",
+      "files": [],
+      "assertions": [
+        "Scales canvas backing resolution by capped devicePixelRatio and keeps readable text/icons outside optical displacement.",
+        "Damps a blend weight between the idle clock and pointer follower with elapsed-time exponential smoothing rather than snapping on enter/leave.",
+        "Pauses off-screen via IntersectionObserver and disables the ambient loop under prefers-reduced-motion."
+      ]
     }
   ]
 }

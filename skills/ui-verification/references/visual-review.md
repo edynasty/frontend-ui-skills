@@ -16,6 +16,12 @@ Use an existing diff tool to prioritize images when available, but inspect the r
 
 For a visible defect, attach the image and run a focused measurement where possible, such as the checkbox and label bounds. Report visual observations separately from measured rule results. Subjective design choices and severity still belong to `ui-design`; a capture review does not assign a ship verdict.
 
+## Check the intended reading order
+
+For a hierarchy or “too generic” review, look at the first viewport briefly at thumbnail size, then open it at actual size. Record the first thing you noticed, the intended action or comparison, and the competing element if they differ. Look again on a narrow screen: does the crop hide the subject, does each label still belong to its value, does an article remain readable past its opening lines? Distinguish your observation from a timed user test. A familiar color, card count or typeface is not a failure by itself.
+
+For moving text, counters or demos, inspect frames **during** the change with [motion replay](../probes/motion-replay.md). A matched pair at rest cannot rule out an intermediate jump or contrast loss.
+
 ## Suspicious duplicates
 
 When adding capture coverage or named states, compare frames that should differ under the same capture conditions. Prefer the existing image tooling's decoded-pixel equality, including dimensions; PNG file hashes can differ only because of metadata or encoding. If no comparator is available, inspect side by side and label the check manual rather than claiming an automated sweep.

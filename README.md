@@ -6,10 +6,16 @@ See [skills/README.md](skills/README.md) for the full skill catalog.
 
 ## Included Skills (14)
 
-- **Entry & core disciplines (5)**: `ui-design` (6.1), `interaction-design`, `design-system`, `data-visualization`, `frontend-performance`
+- **Entry & core disciplines (5)**: `ui-design` (6.2), `interaction-design`, `design-system`, `data-visualization`, `frontend-performance`
 - **Foundations & platform conventions (4)**: `design-foundations`, `desktop-principles`, `macos-design-guidelines`, `native-feel-cross-platform-desktop`
 - **Direction, reference catalog & motion (4)**: `impeccable`, `frontend-design`, `ui-ux-pro-max`, `ui-animation`
 - **Browser and native macOS verification (1)**: `ui-verification`
+
+## Working from references
+
+- **“Make this feel less generic.”** Start with `ui-design`’s [direction guide](skills/ui-design/references/direction.md). Identify what a person needs to see first, which relationship to borrow from each reference, and what to remove without losing function.
+- **“Give this control weight without lag.”** Use `ui-animation` for direct input and release. For scripted product demos, open the [offline rail example](skills/ui-animation/examples/rail.html) in a browser to play, scrub or seek a specific frame.
+- **“Does it still jump between screenshots?”** Use `ui-verification`’s [motion replay probe](skills/ui-verification/probes/motion-replay.md) to measure stationary elements during input or compare repeated demo frames out of order.
 
 ## Quick Install
 

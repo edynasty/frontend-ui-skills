@@ -1,14 +1,33 @@
 # Choreography
 
-A single fitted curve is rarely the whole story. Polish lives in *orchestration*: what
-leads, lags, and settles independently. Annotate these from the contact sheet and frame
-timeline, then express them per target.
+For a recording, annotate what leads, follows and settles from the contact sheet. For a new demo, design those offsets around the user's decision. This is not a reason to script input in a working product.
 
-## Contents
+## Author a seekable product demo
 
-- Patterns to look for
-- Reading timing offsets
-- Expressing it per target
+1. **Storyboard the outcome.** Start with the problem already visible. Pick one action, the detail that proves the change and a legible hold. If a pointer is needed, approach → contact → response; anchor a crop or zoom to the action. Watch muted. If the result needs narration, fix the sequence before adding flair.
+2. **Lock the stage.** Set the viewport, pixel ratio, locale, fonts, data and seed. Decode assets before capture. Keep transport controls outside the exported element. Reserve the widest formatted value (including sign, grouping and unit); measure stable peers through the transition.
+3. **Sample absolute time.** Use the host's seek API or a demo-only `renderAt(seconds)`. For each track compute `u = clamp((seconds - start) / duration, 0, 1)` and derive every visible property, including holds, from `u`. For physical motion, evaluate a closed-form damped spring from `elapsed = seconds - start` (or precompute a fixed-step track) instead of symmetric `ease-in-out`:
+
+   ```js
+   // Analytical unit-step response of a damped spring (0 -> 1), independent of frame rate or seek order.
+   function springAt(elapsed, response = 0.5, damping = 1) {
+     if (elapsed <= 0) return 0;
+     const w = (2 * Math.PI) / response;
+     if (damping === 1) return 1 - (1 + w * elapsed) * Math.exp(-w * elapsed);
+     if (damping < 1) {
+       const wd = w * Math.sqrt(1 - damping * damping);
+       return 1 - Math.exp(-damping * w * elapsed) * (Math.cos(wd * elapsed) + ((damping * w) / wd) * Math.sin(wd * elapsed));
+     }
+     const r = w * Math.sqrt(damping * damping - 1), a = damping * w;
+     return 1 - Math.exp(-a * elapsed) * (Math.cosh(r * elapsed) + (a / r) * Math.sinh(r * elapsed));
+   }
+   ```
+
+   A seek cancels preview playback, resets canvas transforms and clears prior pixels before drawing. No elapsed-frame accumulation, independent CSS transitions, unseeded randomness or pending timers. Await asynchronous painting before capture.
+4. **Use one clock.** In a preview, `requestAnimationFrame` supplies elapsed seconds; a scrub supplies absolute seconds. In export sample frame `i` at `i / fps` for `0 ≤ i < frameCount`. A four-second clip at 60 or 120 fps has 240 or 480 frames; put the final hold **inside** the clip. Do not duplicate the endpoint of a loop. Offline sampling says nothing about live frame delivery.
+5. **Challenge the render.** Seek late → early → middle → late → middle → early. For each repeated time compare the same crop's decoded pixels and semantic state; ensure distinct beats actually differ. Include a moving midpoint, not only two holds. Compare shared timestamps across frame rates. Check pause, replay, interruption and reduced motion separately. Report which times and conditions were sampled; don't claim an encoded video without checking the actual output.
+
+[Rail positioning](../examples/rail.html) runs offline. Open it directly, play or scrub, or call `window.renderAt(1.7)` and capture `#stage`. A fixed index reads a moving 1/5/10 mm scale with faded outer edges; the readout crosses 999 → 1,000 at `1.7 s` without moving the unit. The spring motion spans `1.35–3.0 s`, then holds to `4 s`. The scrubber controls demo time, **not** a real machine. Adapt the timing model, not its visual skin.
 
 ## Patterns to look for
 

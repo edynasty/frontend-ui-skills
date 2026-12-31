@@ -2,7 +2,7 @@
 name: interaction-design
 description: Design or fix state transitions, concurrency, error recovery, and accessible interaction for complex flows such as multi-step forms, batch actions, async search, and save conflicts. Do not use for visual polish alone, isolated motion tuning, pure backend concurrency, or browser-only verification.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Complex Interaction Design
@@ -29,6 +29,7 @@ For branching flows, clarify: **current state + event and guard -> next state, a
 | Batch action partially succeeds | Clarify up front whether the action targets the current page or all matching records. Report succeeded, definitively failed, and unknown items separately per record. Retry only retryable failures; verify unknown items first. |
 | Background polling or live stream ticks while the user types or composes IME text | Separate composer/draft state from polled list state, diff silent poll payloads before mutating observable state (zero redraws when unchanged), and never overwrite, re-bind, or remount an active text input during IME composition (`NSTextInputClient.hasMarkedText()` on macOS; `event.isComposing` / `compositionstart`–`compositionend` on Web). Defer non-urgent list mutations or keep the native editor view intact until composition commits, and suppress loading spinners on silent polls. |
 | Action fails, then an immediate or periodic refresh runs | Store mutation errors independently from read-refresh state (or guard refresh with `preserveActionError`). A follow-up refresh—even in `defer`/`finally`—must never clear an unread mutation error; clear it only on retry, explicit dismissal, or scope change, and surface specific domain refusal reasons rather than silent no-ops. |
+| Streaming AI response or live tool log appends while the user reads or approves an action | Auto-scroll only when the user is already pinned near the bottom edge; disengage immediately on upward scroll and show a non-intrusive jump-to-latest control without stealing composer focus. Keep human-in-the-loop approval gates keyed to the exact tool call ID and parameters so a timeout, cancellation, or retry never approves a mutated action silently. |
 
 Apply optimistic UI updates only for low-risk, reversible edits; on failure, roll back only that change without overwriting later actions. Undo must actually restore the underlying data. Before irreversible actions, state the target object, count, and consequence (for example, "Permanently delete 3 contracts").
 

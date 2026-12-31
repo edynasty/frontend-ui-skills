@@ -4,6 +4,8 @@ Holds the data response open long enough for the loading state to render, then m
 
 Two candidates the greps get wrong in both directions: a skeleton that declares `h-14` still shifts when the loaded row settles at 68px, and a skeleton with no declared height does not shift at all when its parent already reserves the space.
 
+For a control or unit that jumps **during input or a transition**, use [motion replay](motion-replay.md) to sample intermediate bounds. That path needs no request interception.
+
 ## What it measures
 
 Attributed `layout-shift` entries over the window between navigation and data arrival, plus the before and after height of each container that held a placeholder.

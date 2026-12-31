@@ -39,7 +39,7 @@ Match the UI pattern, then jump to its recipe.
 | Text updating in place | Text state swap |
 | Two icons in same slot | Icon swap |
 | Number arriving on its own | Number pop-in |
-| Number the user is driving | Odometer digit roll |
+| Occasional numeric step with meaningful direction | Odometer digit roll; direct update for continuous input |
 | Confirmation / success moment | Success celebration |
 | Hovering item in horizontal stack | Avatar group hover |
 | Form validation error | Error state shake |
@@ -65,7 +65,6 @@ Add this `:root` block once to your global stylesheet; every recipe reads these 
   /* Odometer digit roll */
   --odo-dur: 260ms;
   --odo-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --odo-dir: 1; /* 1 = value increased, -1 = decreased */
 
   /* Number pop-in */
   --digit-dur: 500ms;
@@ -86,9 +85,7 @@ Add this `:root` block once to your global stylesheet; every recipe reads these 
 
   /* Text state swap */
   --text-swap-dur: 150ms;
-  --text-swap-y: 4px;
-  --text-swap-blur: 2px;
-  --text-swap-ease: ease-in-out;
+  --text-swap-ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* Menu dropdown */
   --dropdown-open-dur: 250ms;
@@ -532,46 +529,35 @@ function closeModal(el) {
 
 ## Text state swap
 
-Swap text in place with a blurred vertical transition ("Processing..." → "Done"). JS coordinates the three phases.
+Stack two known labels in one grid cell. Both participate in sizing; only the current one is exposed. Retarget opacity on reversal, without a timer, remount or forced layout. Keep the same button and focus. For an async result, change state only on confirmation and announce it once via the product's status region. For a toggle with a stable name, update `aria-pressed` instead of changing its name.
 
 ```html
-<span class="t-text-swap">Processing...</span>
+<button type="button" class="t-text-swap">
+  <span>Copy link</span><span aria-hidden="true">Copied</span>
+</button>
 ```
 
 ```css
-.t-text-swap {
-  display: inline-block;
-  transition: opacity var(--text-swap-dur) var(--text-swap-ease),
-              transform var(--text-swap-dur) var(--text-swap-ease),
-              filter var(--text-swap-dur) var(--text-swap-ease);
+.t-text-swap { display: inline-grid; place-items: center; }
+.t-text-swap > span {
+  grid-area: 1 / 1;
+  transition: opacity var(--text-swap-dur) var(--text-swap-ease);
 }
-.t-text-swap.is-exit {
-  opacity: 0;
-  transform: translateY(calc(-1 * var(--text-swap-y)));
-  filter: blur(var(--text-swap-blur));
-}
-.t-text-swap.is-enter-start {
-  opacity: 0;
-  transform: translateY(var(--text-swap-y));
-  filter: blur(var(--text-swap-blur));
+.t-text-swap > [aria-hidden="true"] { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap > span { transition: none; }
 }
 ```
-
-**JS, three-phase orchestration:**
 
 ```js
-function swapText(el, newText) {
-  const dur = parseFloat(getComputedStyle(el).getPropertyValue("--text-swap-dur"));
-  el.classList.add("is-exit");
-  setTimeout(() => {
-    el.textContent = newText;
-    el.classList.remove("is-exit");
-    el.classList.add("is-enter-start");
-    void el.offsetWidth; // force reflow
-    el.classList.remove("is-enter-start");
-  }, dur);
+function showCopied(button, copied) {
+  const [action, result] = button.children;
+  action.setAttribute('aria-hidden', String(copied));
+  result.setAttribute('aria-hidden', String(!copied));
 }
 ```
+
+For text that becomes ambiguous mid-fade, keep the geometry and switch directly. Never put a second interactive control in the hidden layer.
 
 ---
 
@@ -689,59 +675,66 @@ function updateDigits(container, newValue) {
 
 ## Odometer digit roll
 
-Roll each changed digit vertically, in the direction the value moved: up for an increase, down for a decrease. Use this over Number pop-in when the number is being *driven* by the user (steppers, sliders, scrubbers, quantity controls), where direction is the feedback. Keep pop-in for values that arrive on their own, where there is no direction to convey.
+Roll only changed places on an occasional step. Continuous scrubbing, fast feeds and critical values should update directly. `tabular-nums` equalizes digits in supporting fonts, **not** signs, separators or the number of places. Reserve the widest formatted case using the actual font and locale; align by place, not the left edge. Keep one accessible value, never announce every animation frame.
 
-Two rules keep it readable. Only re-render the digits that actually changed, or a 199 to 200 tick rolls all three and reads as noise. And set `font-variant-numeric: tabular-nums`, or the row re-flows on every tick and the roll turns into a jitter.
+This example is a nonnegative integer count from 0 to 9,999 in `en-US`. The hidden sizer reserves the full width. For signed, fractional or other localized values use the product formatter and `formatToParts()` to identify groups and decimal places; if place mapping is ambiguous, show the complete formatted value directly.
 
 ```html
-<span class="t-odo" style="--odo-dir: 1">
-  <span class="t-odo-slot"><span class="t-odo-digit">4</span></span>
-  <span class="t-odo-slot"><span class="t-odo-digit" data-rolling>1</span></span>
-</span>
+<span class="t-odo">
+  <span class="t-live">999</span>
+  <span class="t-sizer" aria-hidden="true">9,999</span>
+  <span class="t-value" aria-hidden="true">999</span>
+</span> items
 ```
 
 ```css
-.t-odo {
-  display: inline-flex;
-  font-variant-numeric: tabular-nums;
-}
-.t-odo-slot {
-  display: inline-block;
-  overflow: hidden;      /* the window the digit rolls through */
-  height: 1em;
-  line-height: 1em;
-}
-
-@keyframes odo-roll {
-  from {
-    transform: translateY(calc(var(--odo-dir) * 1em));
-    opacity: 0;
-  }
-}
-
-.t-odo-digit[data-rolling] {
-  display: block;
-  animation: odo-roll var(--odo-dur) var(--odo-ease) both;
+.t-odo { position: relative; display: inline-grid; font-variant-numeric: tabular-nums; overflow: clip; }
+.t-odo > .t-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.t-odo > :not(.t-live) { grid-area: 1 / 1; text-align: end; }
+.t-odo > .t-sizer { visibility: hidden; }
+.t-value > [data-roll] { display: inline-grid; grid-auto-rows: 1lh; height: 1lh; overflow: clip; vertical-align: bottom; }
+.t-value > [data-roll="up"] > span { transform: translateY(-100%); }
+@keyframes odo-up { from { transform: translateY(0); } }
+@keyframes odo-down { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .t-value > [data-roll="up"] > span { animation: odo-up var(--odo-dur) var(--odo-ease); }
+  .t-value > [data-roll="down"] > span { animation: odo-down var(--odo-dur) var(--odo-ease); }
 }
 ```
-
-**JS, roll only what changed:**
 
 ```js
-function setOdometer(el, next, prev) {
-  el.style.setProperty("--odo-dir", next > prev ? 1 : -1);
-  const a = String(prev).padStart(String(next).length, " ");
-  const b = String(next);
-  el.innerHTML = [...b]
-    .map((d, i) => {
-      const rolling = d !== a[i] ? " data-rolling" : "";
-      return `<span class="t-odo-slot"><span class="t-odo-digit"${rolling}>${d}</span></span>`;
-    })
-    .join("");
+const countFormat = new Intl.NumberFormat('en-US');
+function setCount(odo, next) {
+  const live = odo.querySelector('.t-live');
+  const value = odo.querySelector('.t-value');
+  const text = countFormat.format(next);
+  const old = live.textContent.trim();
+  if (text === old) return;
+  const dir = next > Number(old.replaceAll(',', '')) ? 'up' : 'down';
+  live.textContent = text;
+  // A second step during a roll wins immediately; don't queue or restart travel.
+  if (value.getAnimations({ subtree: true }).length !== 0) {
+    value.textContent = text;
+    return;
+  }
+  const offset = old.length - text.length;
+  value.replaceChildren(...Array.from(text, (char, i) => {
+    const prev = old[i + offset];
+    if (char === ',' || char === prev) return char;
+    const slot = document.createElement('span');
+    slot.dataset.roll = dir;
+    for (const glyph of dir === 'up' ? [prev ?? '\u00A0', char] : [char, prev ?? '\u00A0']) {
+      const row = document.createElement('span');
+      row.textContent = glyph;
+      slot.append(row);
+    }
+    return slot;
+  }));
 }
+// Pass the .t-odo wrapper so .t-live exposes one intact accessible value while .t-value animates.
 ```
 
-The outgoing digit is dropped rather than animated out. At 260ms with the slot clipping, the eye reads the incoming digit as having pushed the old one away; animating both doubles the work for no visible gain.
+Check both directions through `999 ↔ 1,000` and `1,234 → 234`: the unchanged `234` must not roll. Verify the unit and adjacent button stay fixed even when the active number shrinks. If the font lacks tabular figures, measure the widest candidate or use a suitable numeric face.
 
 ---
 

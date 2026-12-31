@@ -29,9 +29,10 @@ const results = await page.evaluate(() => {
     }
     return parts.join(' > ');
   };
+  const vis = { checkOpacity: true, opacityProperty: true, checkVisibilityCSS: true, visibilityProperty: true };
   const out = [];
   for (const el of document.querySelectorAll(SEL)) {
-    if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    if (!el.checkVisibility(vis)) continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;

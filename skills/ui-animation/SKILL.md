@@ -1,12 +1,20 @@
 ---
 name: ui-animation
-description: Builds, reviews, and measures UI motion, including springs, gestures, scroll effects, curve fitting from recordings, and sparse interface sound. Use when asked to "add animation", "match this easing", "reverse engineer this motion", "add a click sound", or find animation opportunities.
+description: Design, implement, review or measure UI motion (动效、跟手、阻尼). Use for micro-interactions, animated counters, springs, gestures, scroll effects, seekable product demos, matching recorded easing, sparse interface sounds or finding animation opportunities. Not for general page styling or video editing.
+metadata:
+  version: "1.0.0"
 ---
 
 # UI Animation
 
 - **IS:** designing, implementing, reviewing, debugging UI motion (springs, gestures, drag, easing, CSS transitions, keyframes, Motion), sweeping an interface for the moments that would genuinely benefit from motion, measuring motion from a recording (extract frames, track, fit curves) to emit code plus a handoff spec, naming a described motion effect (reverse-lookup vocabulary), and gating sparse interface sound.
 - **IS NOT:** choosing visual direction, palettes, or typography, or auditing a whole page's UI quality (use `ui-design`), or named text-effect specs (use the external `animate-text` skill where installed).
+
+## Choose the clock
+
+- **Live UI:** events and confirmed data own the state. Never delay a value, focus, submission or cancellation for a visual beat. For a precision control use [detents](references/gesture-drag.md#detents-and-snapping), not swipe dismissal. For changing labels or digits use [transition recipes](references/transition-recipes.md). On continuous input or a second tap mid-roll, show the latest number directly; leave easing to a secondary highlight.
+- **Authored product demo or frame export:** time owns the picture, not the last interaction. Use [choreography](references/choreography.md) and the [offline seekable example](examples/rail.html). Keep transport controls outside the export crop and simulated input out of live UI. Compare a repeated moving frame after a backward seek; also verify that different beats differ. A live product tour still waits for the real action to succeed.
+- **Match a recording:** measure it via [reverse engineering](references/reverse-engineer.md). Do not infer a spring or frame rate from a still.
 
 ## Reference files
 
@@ -16,7 +24,7 @@ description: Builds, reviews, and measures UI motion, including springs, gesture
 | [references/spring-animations.md](references/spring-animations.md) | Spring physics, Motion `useSpring`, configuring spring params, Apple damping/response values, asymmetric open/close character, interruption mechanics |
 | [references/component-patterns.md](references/component-patterns.md) | Buttons, toasts, crossfades, list stagger and removal, hover, step forms, Motion layout morphs and auto height, 3D |
 | [references/clip-path-techniques.md](references/clip-path-techniques.md) | clip-path for reveals, tabs, hold-to-delete, comparison sliders |
-| [references/gesture-drag.md](references/gesture-drag.md) | Drag, swipe-to-dismiss, momentum, pointer capture, velocity handoff, momentum projection, rotary/knob drag, detents, carousel `touch-action` |
+| [references/gesture-drag.md](references/gesture-drag.md) | Drag, swipe-to-dismiss, momentum, pointer capture, velocity handoff, momentum projection, rotary/knob drag, detents, ambient-to-pointer damping handoff, carousel `touch-action` |
 | [references/scroll-animations.md](references/scroll-animations.md) | Scroll-triggered reveals, scrubbed/scroll-driven animation (`animation-timeline`, `useScroll`), parallax, sticky scrollytelling, and when a scroll animation shouldn't exist |
 | [references/performance-deep-dive.md](references/performance-deep-dive.md) | Jank, looping or drag motion, motion during navigation or data loading, `will-change`, CSS vs JS, WAAPI, CSS variables trap, Motion `x`/`y` vs `transform` |
 | [references/debugging-symptoms.md](references/debugging-symptoms.md) | An animation feels off and the cause isn't named: symptom-indexed tables for sluggish, robotic, cheap, jumpy, and misfiring motion |
@@ -32,21 +40,21 @@ description: Builds, reviews, and measures UI motion, including springs, gesture
 - Animate for feedback, orientation, continuity, or deliberate delight. If it's just "it looks cool" and the user sees it often, don't.
 - Keep keyboard focus and repeated navigation immediate. A state transition may animate if focus and task completion do not wait for it.
 - Prefer CSS transitions for interruptible UI: keyframes restart from zero on interruption, transitions retarget. Use keyframes only for predetermined sequences.
-- Implementation priority: CSS transitions > WAAPI > CSS keyframes > JS (`requestAnimationFrame`); under load CSS stays smooth while JS drops frames.
+- Use CSS transitions for simple state changes, WAAPI for programmatic playback, a spring for physical release and a sampled timeline for authored frames. Measure smoothness under load; no API guarantees it.
 - Asymmetric timing: occasional interactions can enter slightly slower, exit fast. High-frequency ephemeral UI (hover highlights, popovers, panel toggles) inverts this: enter instantly (0ms), exit with a brief fade (100-150ms) so the action feels immediate.
 - Tappable controls press on `:active` at 0ms and set `touch-action: manipulation`.
 - Use `@starting-style` for DOM entry; fall back to a `data-mounted` attribute where unsupported.
-- A small `filter: blur(2px)` hides rough crossfades between swapped content.
+- Lock geometry first: reserve the widest localized label or formatted value, keep units and adjacent controls still, and align nested corners by their actual inset. Do not blur away a layout jump.
 
 ## Motion design principles
 
-- **Continuity over teleportation.** Elements visible in both states transition in place; expand from where elements sit rather than fading in a new instance. Never duplicate a persistent element or hard-cut between views that share components; hard cuts lose spatial context.
+- **Keep the same control.** Preserve identity and focus. Crossfade only noninteractive visual layers in one slot; expose one current label/value. A direct update is better for rapid readings, critical text or reduced motion. Never duplicate a focusable subtree.
 - **Directional motion matches position.** Tab and carousel transitions animate in the direction matching spatial layout (left-to-right forward, right-to-left back).
 - **Emerge from the trigger.** Overlays, trays, and panels animate outward from the element that opened them; generic centre-screen entrances break spatial orientation. Better still where the shapes allow: let the trigger *become* the surface (see the container-morph recipe).
 - **Confirm in place, not in a corner.** An action's result belongs on the control that caused it: the button becomes "Copied", holds, and reverts. A toast in the far corner makes the user's eye leave the thing they just touched to find out whether it worked. Reserve corner toasts for results with no on-screen origin (a background job finishing, an incoming message).
 - **Animate paired states together.** If open animates, close animates. If hover has motion, focus and pressed states get equivalent feedback. Do not polish only one half of a repeated interaction.
 - **Delight scales inversely with frequency.** Rarer interactions get more personality; high-frequency actions must be invisible.
-- **Motion enhances perceived speed.** Smooth transitions feel faster than hard cuts, even at identical load times.
+- **One focal change per beat.** Name the physical cue (a fixed index over a moving scale, for example). Supporting motion should explain that change, not compete with it. Tune one variable at a time against the same trigger.
 
 ## What to animate
 
@@ -103,7 +111,7 @@ High-signal failures not covered above:
 
 - Animating on mount without a user trigger: unexpected motion disorients; the user did nothing to cause it.
 - Animating an icon for flair (hover wiggles, idle loops, nav icons that draw themselves): the icon sits beside its label on every visit, so the motion pulls the eye off the label and reports nothing. An icon moves only to report a change of state, which is the icon swap recipe.
-- Hard stops on drag boundaries feel broken; apply friction/damping so movement diminishes past it (see gesture-drag reference).
+- Letting decorative inertia change the true selection. On a precision scale keep the index fixed, distinguish major/minor ticks and follow input even on reversal. Reversing direction is not cancelling the gesture.
 - Animating both a container and staggering its children: pick one entrance per container. If the panel slides in, its content should already be visible on arrival.
 - Tooltip animation after the first is open: subsequent tooltips in the group open instantly, or the toolbar feels laggy.
 - Scroll-revealing product UI, above-the-fold content, or every section of a page: scroll reveals belong to a few chosen moments on marketing surfaces, run once, and never re-animate on scroll-up (see [references/scroll-animations.md](references/scroll-animations.md)).
@@ -113,29 +121,16 @@ High-signal failures not covered above:
 
 ## Workflow
 
-Copy and track:
-
-```text
-Animation progress:
-- [ ] Step 1: Decide whether the interaction should animate
-- [ ] Step 2: Choose purpose, easing, and duration
-- [ ] Step 3: Pick the implementation style
-- [ ] Step 4: Load the relevant component or technique reference
-- [ ] Step 5: Validate timing, interruption, and device behavior
-```
-
-1. Answer the four questions in [references/decision-framework.md](references/decision-framework.md): animate? purpose? easing? speed?
-2. Pick duration from the easing defaults table above. If the value is contested, dial it live in the DevTools bezier editor (Chrome or Firefox; Safari has none) against the real component, then paste the literal into source beside the other timing constants: a DevTools edit dies on navigation.
-3. Choose implementation by the Core rules priority; springs where motion needs physics.
-4. Load the reference for your component or technique.
-5. When reviewing, apply the strict posture in [references/review-format.md](references/review-format.md): measure against the ten standards, output the Before/After/Why table, then a tiered verdict ending in a Block/Approve decision.
+1. For live UI answer [whether, why, which easing and how fast](references/decision-framework.md). Name the trigger, resting states, fixed anchor, moving part and what happens on reversal, cancellation or failure. Reuse existing motion tokens.
+2. Read only the matching technique. Start with the static endpoints, then tune the path. Keep the chosen parameters in source, not just in DevTools.
+3. For motion reviews, use [review format](references/review-format.md). A motion verdict is not a product ship verdict.
 
 ## Validation
 
 Produce evidence for each check (DevTools observations, not "looks fine"):
 
 - Grep the diff for layout property transitions (`width`, `height`, `top`, `left`) and `transition: all`.
-- Retoggle components rapidly; confirm transitions retarget instead of restarting from zero.
+- Retoggle before completion. Check latest value, focus and stationary neighbors during the change, not just at rest. For web evidence use `ui-verification`’s motion replay probe if available. For authored demos compare nonsequential seeks and watch muted; do not infer real-time FPS from sampled frames.
 - Slow to 10% in the DevTools Animations panel to catch timing and `transform-origin` issues invisible at full speed.
 - Confirm `will-change` is toggled around animations, not permanently set, and looping animations pause off-screen.
 - Test touch interactions on real devices; simulators under-report gesture and hover-on-tap issues.
@@ -151,7 +146,7 @@ To measure an existing animation from a screen recording and emit code plus a ha
 
 ## Related skills
 
-- `product-design`: which states exist, what an action affects, and whether it is reversible. Route here first when a gesture replaces a control, since swipe-to-delete and hold-to-confirm change what the user can do before they change how it moves.
+- `interaction-design`: resolve state, confirmation, recovery and non-drag alternatives first when gestures change what a user can do.
 - `ui-design`: visual direction, palettes, typography, layout, components, and page-level review. Its durations and curves win for routine controls and panels; use this skill for springs, gestures, scroll-linked and measured motion.
 - Optional external `animate-text` skill where installed: curated named text effects (typewriter, line reveal, stagger builds) with exact JSON specs.
 
